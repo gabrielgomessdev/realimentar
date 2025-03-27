@@ -1,6 +1,7 @@
 # Introdução
 
-[Aqui a equipe deve criar um texto descritivo com a visão geral do problema abordado, apresentando o ambiente e as situações envolvidas no problema.]
+
+Ao longo do tempo, as tecnologias, independentemente do modo como se apresentaram, impactaram de forma forte e definitiva a sociedade, sendo capazes até mesmo de alterar as relações interpessoais, os hábitos e o cotidiano dos indivíduos. É tanto verdade que, nos últimos anos, alguns pesquisadores da área têm se dedicado ao campo dos Estudos Sociais da Ciência e da Tecnologia para, como indica o próprio nome, pensar nas relações estabelecidas entre a ciência, a tecnologia e a sociedade. 
 
 ## Problema
 [Aqui a equipe deve fornecer uma descrição detalhada do problema a ser resolvido. Não é o momento adequado para abordar questões técnicas relacionadas ao desenvolvimento da aplicação. O objetivo é compreender e comunicar de maneira precisa qual é o desafio ou necessidade que motiva a criação da aplicação.]
