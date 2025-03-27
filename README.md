@@ -1,25 +1,25 @@
 # Título do Projeto
 
-`CURSO`
+`Análise e Desenvolvimento de Sistemas`
 
-`DISCIPLINA`
+`Projeto: Desenvolvimento de Aplicação Web Front-End`
 
-`SEMESTRE`
+`Eixo 01`
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
-* Nome completo do aluno 5
-* Nome completo do aluno 6
+* Ana Gabriela Fonseca Chaves
+* Caio Rezende Costa
+* Gabriel Gomes de Oliveira
+* Henrique Santos da Silva
+* Igor Roberto Aguiar
+* Karolainy Ribeiro Gomes
 
 ## Orientador
 
-* Nome completo do professor
+* Profª Joyce Christina de Paiva Carvalho
 
 # Documentação
 
