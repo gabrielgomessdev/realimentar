@@ -6,8 +6,8 @@
 
 `Eixo 01 - 1º semestre/2025`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.
-
+Este projeto tem como finalidade desenvolver uma aplicação web para redistribuir excedentes alimentares a famílias em situação de insegurança alimentar.
+ 
 ## Integrantes
 
 * Ana Gabriela Fonseca Chaves
