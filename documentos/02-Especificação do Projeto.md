@@ -97,7 +97,7 @@
 |ID      | Descrição               |Prioridade |
 |--------|-------------------------|----|
 | RNF-01 |A aplicação deve ser publicada em um ambiente acessível público na Internet. |  ALTA   | 
-| RNF-02 |A aplicação deve ser responsiva, garantindo uma experiência de navegação fluida e intuitiva em diferentes dispositivos, como smartphones, tablets e computadores |ALTA | 
+| RNF-02 |A aplicação deve ser responsiva, garantindo uma experiência de navegação fluida e intuitiva em diferentes dispositivos, como smartphones, tablets e computadores. |ALTA | 
 | RNF-03 | A interface deve seguir princípios de acessibilidade, oferecendo um bom nível de contraste entre os elementos da tela para facilitar a leitura e o uso por pessoas com deficiência visual.| MÉDIA |
 | RNF-04 |O tempo de carregamento das páginas deve ser otimizado, três segundos, proporcionando uma experiência rápida e eficiente para o usuário.  | MÉDIA |
 | RNF-05 |A aplicação deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo a privacidade e o tratamento seguro das informações dos usuários.|  ALTA   | 
