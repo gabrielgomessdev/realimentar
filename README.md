@@ -6,7 +6,7 @@
 
 `Eixo 01 - 1º semestre/2025`
 
-Este projeto tem como finalidade desenvolver uma aplicação web para redistribuir excedentes alimentares a famílias em situação de insegurança alimentar.
+Este projeto tem como finalidade desenvolver uma aplicação web para redistribuir excedentes alimentares a indivíduos em situação de insegurança alimentar.
  
 ## Integrantes
 
