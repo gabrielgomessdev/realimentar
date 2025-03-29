@@ -11,8 +11,8 @@ A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM, 
 
 ### Divisão de Papéis
 
-- Scrum Master: Ana Gabriela Fonseca Chaves 
-- Product Owner: Karolainy Ribeiro Gomes
+- Scrum Master: Ana Gabriela Fonseca
+- Product Owner: Karolainy Ribeiro 
 - Equipe de Desenvolvimento: Ana Gabriela, Caio Rezende, Gabriel Gomes, Henrique Santos, Igor Roberto, Karolainy Ribeiro 
 - Equipe de Design: Caio Rezende, Gabriel Gomes, Henrique Santos, Igor Roberto   
 > **Links Úteis**:
