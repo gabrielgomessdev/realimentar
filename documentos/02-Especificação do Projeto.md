@@ -71,16 +71,22 @@
 
 ## Requisitos do Projeto
 
-[Com base nas Histórias de Usuários, enumere os requisitos da solução. Lembre-se que cada requisito deve corresponder a uma, e somente uma, característica alvo da solução. Além disso, certifique-se de que todos os aspectos capturados nas Histórias de Usuário foram cobertos.]
-
 ### Requisitos Funcionais
-
-[Utilize o modelo de tabela abaixo para apresentar os requisitos funcionais]
 
 |ID    | Descrição                | Prioridade |
 |-------|---------------------------------|----|
-| RF-01 |  ...                    | ...   | 
-|  ...  |  ...                    | ...   |
+| RF-01 | A aplicação deve permitir ocadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | ALTA   | 
+| RF-02 | A aplicação deve permitir aos usuários fazerem o login em suas contas.  | ALTA  |
+| RF-03 | A aplicação deve permitir a criação de um post para a doação de alimentos, onde os doadores possam fornecer informações detalhadas, como: tipo de alimento, data de validade, quantidade e local de retirada dos alimentos. | ALTA  |
+| RF-04 | A aplicação deve oferecer uma visualização dos posts de doação disponíveis.  | ALTA  |
+| RF-05 | A aplicação deve permitir que o donatário faça a solicitação de uma doação com base nos posts disponíveis por meio de um botão “Solicitar doação”, recebendo o status de “solicitação enviada” a fim de reservar aquele alimento.  | ALTA  |
+| RF-06 | A aplicação deve permitir que o doador confirme a solicitação de um donatário, por meio de um botão “Confirmar solicitação”, recebendo o status de “doação confirmada” destinando-a para o donatário solicitante.  | ALTA  |
+| RF-07 | A aplicação deve exibir uma lista de doações que possuam os status de “doação confirmada”, para transporte destes alimentos.  | ALTA  |
+| RF-08 | A aplicação deve permitir que o voluntário confirme a conclusão da entrega por meio de um botão “Concluir entrega”, recebendo o status de “doação concluída”.  | BAIXA  |
+| RF-09 | A aplicação deve gerar um histórico referente as doações com status de “doação concluída”, a fim de possibilitar a criação de relatórios externos.  | MÉDIA  |
+| RF-10 | A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.  | MÉDIA  |
+| RF-11 | A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.| MÉDIA  |
+| RF-12 | A aplicação deve possuir a possibilidade de feedback por parte dos donatários em relação a doação recebida.  | MÉDIA  |
 
 **Prioridade: Alta / Média / Baixa. 
 
