@@ -4,7 +4,7 @@
 
 `Desenvolvimento de aplicação web front-end`
 
-`Eixo 01, 1º semestre/2025`
+`Eixo 01 - 1º semestre/2025`
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.
 
