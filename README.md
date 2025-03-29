@@ -1,10 +1,10 @@
 # Projeto ReAlimentar
 
-`Análise e Desenvolvimento de Sistemas`
+`Análise e Desenvolvimento de Sistemas - PUC Minas`
 
-`Projeto: Desenvolvimento de Aplicação Web Front-End`
+`Desenvolvimento de aplicação web front-end`
 
-`Eixo 01`
+`Eixo 01, 1º semestre/2025`
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.
 
