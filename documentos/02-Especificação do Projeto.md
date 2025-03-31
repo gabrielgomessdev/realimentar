@@ -92,7 +92,7 @@
 
 ### Requisitos não Funcionais
 
-[Utilize o modelo de tabela abaixo para apresentar os requisitos não-funcionais]
+
 
 |ID      | Descrição               |Prioridade |
 |--------|-------------------------|----|
