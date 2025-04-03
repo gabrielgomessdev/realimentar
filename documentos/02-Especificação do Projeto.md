@@ -80,10 +80,10 @@
 | RF-03 | A aplicação deve permitir a criação de um post para a doação de alimentos, onde os doadores possam fornecer informações detalhadas, como: tipo de alimento, data de validade, quantidade e local de retirada dos alimentos. | ALTA  |
 | RF-04 | A aplicação deve oferecer uma visualização dos posts de doação disponíveis.  | ALTA  |
 | RF-05 | A aplicação deve permitir que o donatário faça a solicitação de uma doação com base nos posts disponíveis.  | ALTA  |
-| RF-06 | A aplicação deve permitir que o doador confirme a solicitação de um donatário.  | ALTA  |
-| RF-07 | A aplicação deve permitir que o voluntário visualize uma lista de doações que tem sua solicitação confirmada.  | ALTA  |
+| RF-06 | A aplicação deve permitir que o doador confirme a solicitação de doação realizada por um donatário.  | ALTA  |
+| RF-07 | A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.  | ALTA  |
 | RF-08 | A aplicação deve permitir que o voluntário confirme a finalização da entrega.  | BAIXA  |
-| RF-09 | A aplicação deve gerar um histórico referente as doações finalizadas, a fim de possibilitar a criação de relatórios externos.  | MÉDIA  |
+| RF-09 | A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.  | MÉDIA  |
 | RF-10 | A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.  | MÉDIA  |
 | RF-11 | A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.| MÉDIA  |
 | RF-12 | A aplicação deve possuir a possibilidade de feedback por parte dos donatários em relação a doação recebida.  | MÉDIA  |
