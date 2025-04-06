@@ -161,7 +161,47 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
   <hr>
 
  <h3><b>Tela - Cadastrar doação (Doador)</b></h3>
-<p>A tela 'Minha Conta', referente ao doador e acessada pelo menu, apresenta as seguintes funcionalidades:</p>
+<p>A partir da tela 'Minha Conta' do doador, é possível acessar a funcionalidade de doação de alimentos por meio do link 'Cadastrar Doação'. Essa opção permite ao doador criar um post inserindo informações como o título da doação, validade do alimento, peso total, descrição, cidade de origem e a possibilidade de anexar uma imagem do alimento.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastrar%20Doa%C3%A7%C3%A3o.png
+    <figcaption>Figura - Cadastrar doação Doador
+  </figure>
+
+  <hr>
+
+<h3><b>Tela - Doações cadastradas (Doador)</b></h3>
+<p>Assim como a funcionalidade anterior, a opção 'Doações Cadastradas' também está disponível na tela 'Minha Conta' do doador. Essa funcionalidade permite visualizar as doações ativas, com a possibilidade de editá-las ou excluí-las. Além disso, o doador pode acompanhar as solicitações feitas pelos donatários e selecionar, conforme sua preferência, qual deles será beneficiado.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20Cadastradas.png
+    <figcaption>Figura - Doações cadastradas doador
+</figure>
+
+<hr>
+
+ <h3><b>Tela - Minha conta (Voluntário)</b></h3>
+<p>A tela 'Minha Conta', referente ao voluntário e acessada pelo menu, apresenta as seguintes funcionalidades:</p>
+
+<ul>
+  <li>Alterar cadastro;</li>
+  <li>Doações para transporte;</li>
+  <li>Entregas pendentes;</li>
+  <li>Doações entregues;</li>
+  <li>Realizar Depoimento;</li>
+  <li>Solicitar exclusão da conta;</li>
+  <li>Sair;</li>
+</ul>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/MinhaConta_Volunt%C3%A1rio.png
+    <figcaption>Figura - Minha conta voluntário
+</figure>
+
+<hr>
+
+ <h3><b>Tela - Doações para transporte</b></h3>
+<p></p>
 
 > **Links Úteis**:
 > - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
