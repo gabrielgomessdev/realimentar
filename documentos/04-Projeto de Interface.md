@@ -12,13 +12,25 @@ Fluxo de usuário (User Flow) é uma técnica que permite ao desenvolvedor mapea
 > - [User Flow vs Site Maps](http://designr.com.br/sitemap-e-user-flow-quais-as-diferencas-e-quando-usar-cada-um/)
 > - [Top 25 User Flow Tools & Templates for Smooth](https://www.mockplus.com/blog/post/user-flow-tools)
 
-## Protótipo
-
-Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas de validar uma ideia, conceito ou funcionalidade. Isso permite a interação, avaliação, modificação e aprovação das principais características de uma interface antes de entrar na fase de desenvolvimento. Leia o artigo [Protótipos: baixa, média ou alta fidelidade?](https://medium.com/ladies-that-ux-br/prot%C3%B3tipos-baixa-m%C3%A9dia-ou-alta-fidelidade-71d897559135).
-
 <hr>
 
 ### Protótipo de baixa fidelidade
+
+As telas do sistema, em sua maioria, seguem a estrutura apresentada na figura "Modelo". Essa estrutura é composta por três áreas, descritas a seguir:
+
+<ul>
+  <li>Cabeçalho – área onde estão dispostos o logotipo da aplicação web e o menu de navegação do site, além de uma imagem representativa da aba atual.;</li>
+  <li>Conteúdo – área responsável por exibir as informações e funcionalidades específicas da tela em questão.</li>
+  <li>Rodapé – seção onde são exibidas informações sobre os direitos autorais e outros dados institucionais relevantes.</li>
+</ul>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Modelo.png
+    <figcaption>Figura - Modelo
+</figure> 
+
+
+<hr>
 
 <h3><b>Tela - Home page</b></h3>
 <p>A tela da home page apresenta, em seu cabeçalho, um menu com as seguintes funcionalidades: retornar à aba inicial recarregando a página, acessar a seção de doações, minha conta e um link para contato. A aba também apresenta banners e carrosséis que remetem às doações disponíveis no site, às ODS ligadas à nossa causa, depoimentos de usuários da aplicação web e mais informações sobre o projeto.</p>
