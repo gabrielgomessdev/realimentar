@@ -21,6 +21,8 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 <h3><b>Tela - Home page</b></h3>
 <p>A tela da home page apresenta, em seu cabeçalho, um menu com as seguintes funcionalidades: retornar à aba inicial recarregando a página, acessar a seção de doações, minha conta e um link para contato. A aba também apresenta banners e carrosséis que remetem às doações disponíveis no site, às ODS ligadas à nossa causa, depoimentos de usuários da aplicação web e mais informações sobre o nosso trabalho.</p>
 
+![homepage](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/P%C3%A1gina%20Inicial.png)
+
 [Elabore as principais interfaces gráficas da aplicação de modo que os requisitos funcionais sejam contemplados nas telas propostas.]
 
 [Adicione aqui as telas da sua aplicação com seus devidos títulos.] 
