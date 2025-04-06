@@ -32,17 +32,19 @@ Para gerenciar as tarefas a serem desenvolvidas a cada etapa do projeto, a equip
 <p>As tarefas são, ainda, etiquetadas em função da natureza da atividade e seguem o seguinte esquema de cores/categorias:</p>
 
 <ul>
-  <li>Bug (Erro no código)</li>
-  <li>Desenvolvimento (Development)</li>
-  <li>Documentação (Documentation)</li>
-  <li>Gerência de Projetos (Project Management)</li>
-  <li>Infraestrutura (Infrastructure)</li>
-  <li>Projeto de Interface<\li>
-  <li>Testes (Tests)</li>
+  <li>Desenvolvimento (development)</li>
+  <li>Documentação (documentation)</li>
+  <li>Erro de código (bug)</li>
+  <li>Gerência de Projetos (project management)</li>
+  <li>Infraestrutura (infrastructure)</li>
+  <li>Interface (interface)</li>
+  <li>Novo recurso (enhancement)</li>
+  <li>Projeto de Interface (interface)<\li>
+  <li>Testes (tests)</li>
 </ul>
 
 <figure> 
-  <img src="https://user-images.githubusercontent.com/100447878/164068979-9eed46e1-9b44-461e-ab88-c2388e6767a1.png"
+  <img src="https://sgapucminasbr-my.sharepoint.com/personal/1599984_sga_pucminas_br/_layouts/15/guestaccess.aspx?share=EYUDAxK-cbVElzTDpRL_WncBudHbd2Ng5PzPSPz73zXiWg&e=AKSoVh"
     <figcaption>Figura 2 - Tela do esquema de cores e categorias</figcaption>
 </figure> 
   
