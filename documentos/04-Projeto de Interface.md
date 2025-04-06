@@ -53,7 +53,9 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio.png
     <figcaption>Figura - Cadatro donatário instituição
   </figure>
-<p><p>
+
+<hr>
+  
   </figure>
    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio%20-%20PF.png
     <figcaption>Figura - Cadatro donatário pessoa física 
@@ -68,6 +70,9 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Doador%20-%20PJ.png
     <figcaption>Figura - Cadatro doador empresa
   </figure>
+
+  <hr>
+  
   </figure>
    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Doador%20-%20PF.png
     <figcaption>Figura - Cadatro doador pessoa física 
