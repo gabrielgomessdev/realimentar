@@ -21,7 +21,7 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 ### Protótipo de baixa fidelidade
 
 <h3><b>Tela - Home page</b></h3>
-<p>A tela da home page apresenta, em seu cabeçalho, um menu com as seguintes funcionalidades: retornar à aba inicial recarregando a página, acessar a seção de doações, minha conta e um link para contato. A aba também apresenta banners e carrosséis que remetem às doações disponíveis no site, às ODS ligadas à nossa causa, depoimentos de usuários da aplicação web e mais informações sobre o nosso trabalho.</p>
+<p>A tela da home page apresenta, em seu cabeçalho, um menu com as seguintes funcionalidades: retornar à aba inicial recarregando a página, acessar a seção de doações, minha conta e um link para contato. A aba também apresenta banners e carrosséis que remetem às doações disponíveis no site, às ODS ligadas à nossa causa, depoimentos de usuários da aplicação web e mais informações sobre o projeto.</p>
 
 ![homepage](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/P%C3%A1gina%20Inicial.png)
 
@@ -110,7 +110,7 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
   <li>Informar um erro;</li>
   <li>Realizar Depoimento;</li>
   <li>Solicitar exclusão da conta;</li>
-  <li>Sair;</li>
+  <li>Sair.</li>
 </ul>
 
 <figure> 
@@ -150,7 +150,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
   <li>doações cadastradas;</li>
   <li>Realizar Depoimento;</li>
   <li>Solicitar exclusão da conta;</li>
-  <li>Sair;</li>
+  <li>Sair.</li>
 </ul>
 
 <figure> 
@@ -190,7 +190,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
   <li>Doações entregues;</li>
   <li>Realizar Depoimento;</li>
   <li>Solicitar exclusão da conta;</li>
-  <li>Sair;</li>
+  <li>Sair.</li>
 </ul>
 
 <figure> 
@@ -200,15 +200,34 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <hr>
 
- <h3><b>Tela - Doações para transporte</b></h3>
-<p></p>
+ <h3><b>Tela - Doações para transporte (Voluntário)</b></h3>
+<p>Se um voluntário for solicitado por um donatário, a doação em questão será direcionada para o campo 'Doações para Transporte', localizado na aba 'Minha Conta' do voluntário. Nessa seção, o voluntário poderá aceitar a entrega e visualizar informações como endereço de entrega, peso e dimensões da carga.</p>
 
-> **Links Úteis**:
-> - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
->- Ferramentas:
->> - [Pencil](https://pencil.evolus.vn/)
->> - [MarvelApp](https://marvelapp.com/)
->> - [Figma](https://www.figma.com/)
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20para%20transporte.png
+    <figcaption>Figura - Doações para transporte voluntário
+</figure>
+
+<hr>
+
+ <h3><b>Tela - Doações pendentes (Voluntário)</b></h3>
+<p>Após aceitar uma 'Doação para Transporte', ela passa a ser listada como uma 'Doação Pendente', também acessível na aba 'Minha Conta' do voluntário. Nessa seção, o voluntário pode confirmar no sistema a conclusão da entrega após realizá-la, encerrando assim todo o fluxo da doação.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20pendentes.png
+    <figcaption>Figura - Doações pendentes voluntario
+</figure>
+
+<hr>
+
+ <h3><b>Tela - Doações entregues (Voluntário)</b></h3>
+<p>O usuário voluntário também tem acesso a um histórico de suas 'Doações Entregues', onde pode visualizar o comprovante de entrega e relatar eventuais problemas encontrados.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20entregues.png
+    <figcaption>Figura - Doações entregues voluntário
+</figure>
+
 
 
 
