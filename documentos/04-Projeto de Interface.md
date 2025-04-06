@@ -84,8 +84,45 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 
 <hr>
 
- <h3><b>Tela - Home page donatário</b></h3>
-<p></p>
+ <h3><b>Tela - Homepage donatário e doações disponiveis</b></h3>
+<p>A homepage do donatário apresenta as doações disponíveis e oferece a possibilidade de realizar uma pesquisa avançada por meio da ferramenta de filtro.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Pagina%20inicial%20donat%C3%A1rio.png
+    <figcaption>Figura - Homepage donatário
+  </figure>
+
+<p>Ao clicar em uma doação disponível, o donatário terá acesso a mais informações sobre os alimentos e poderá solicitá-los, aguardando posteriormente a confirmação da solicitação.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%A3o.png
+    <figcaption>Figura - Solicitar doação
+  </figure>
+
+<hr>
+
+ <h3><b>Tela - Minha conta donatário</b></h3>
+<p>A tela 'Minha Conta', referente ao donatário e acessada pelo menu, apresenta as seguintes funcionalidades:</p>
+
+<ul>
+  <li>Alterar cadastro;</li>
+  <li>Minhas solicitações;</li>
+  <li>Informar um erro;</li>
+  <li>Realizar Depoimento;</li>
+  <li>Solicitar exclusão da conta;</li>
+  <li>Sair;</li>
+</ul>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/MinhaConta_Donatario.png
+    <figcaption>Figura - Minha conta donatário
+  </figure>
+
+  <hr>
+
+ <h3><b>Tela - Minhas solicitações (Donatário)</b></h3>
+<p>Ao clicar no link 'Minhas Solicitações', dentro da tela 'Minha Conta', é exibida uma lista com as doações solicitadas, incluindo aquelas que aguardam confirmação, estão em andamento ou já foram finalizadas.
+O usuário pode cancelar uma solicitação já enviada, optar por realizar a coleta da doação por conta própria seguindo as instruções de entrega, ou solicitar um voluntário para a coleta. Também é possível gerar um comprovante das entregas já finalizadas.</p>
 
 > **Links Úteis**:
 > - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
