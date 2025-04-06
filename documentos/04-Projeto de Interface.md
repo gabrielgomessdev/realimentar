@@ -32,19 +32,56 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 
 <h3><b>Tela - Login</b></h3>
 <p>A tela de login apresenta os campos para inserção de e-mail e senha. Essa tela também exibe o início do processo de cadastro de contas, oferecendo a possibilidade de se cadastrar como:</p>
+
 <ul>
-  <li>Doador (pessoa fisica ou empresa);</li>
   <li>Donatário (pessoa fisica ou instituição);</li>
+  <li>Doador (pessoa fisica ou empresa);</li>
   <li>Voluntário.</li>
 </ul>
+
 <figure> 
   <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Login.png"
     <figcaption>Figura - Login
 </figure> 
 
+<hr>
 
-[Adicione aqui as telas da sua aplicação com seus devidos títulos.] 
- 
+<h3><b>Tela - Cadastro donatário</b></h3>
+<p>A tela de cadastro do donatário, seja pessoa física ou instituição, apresenta campos para preenchimento do nome (ou nome da instituição), dados de endereço, informações complementares para o registro, termos de aceite e imagem de perfil.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio.png
+    <figcaption>Figura - Cadatro donatário instituição
+  </figure>
+  </figure>
+   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio%20-%20PF.png
+    <figcaption>Figura - Cadatro donatário pessoa física 
+</figure> 
+
+ <hr>
+
+ <h3><b>Tela - Cadastro doador</b></h3>
+<p>A tela de cadastro do doador, seja pessoa física ou empresa, é bastante semelhante à apresentada anteriormente, contendo campos para preenchimento do nome (ou nome da empresa), dados de endereço, informações complementares para o registro, termos de aceite e imagem de perfil.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Doador%20-%20PJ.png
+    <figcaption>Figura - Cadatro doador empresa
+  </figure>
+  </figure>
+   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Doador%20-%20PF.png
+    <figcaption>Figura - Cadatro doador pessoa física 
+</figure> 
+
+<hr>
+
+ <h3><b>Tela - Cadastro Voluntário</b></h3>
+<p>A tela de cadastro do voluntário também segue a mesma lógica das demais, contendo campos para preenchimento do nome, dados de endereço, informações complementares para o registro, termos de aceite e imagem de perfil.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Volunt%C3%A1rio.png
+    <figcaption>Figura - Cadatro voluntário
+  </figure>
+  
 > **Links Úteis**:
 > - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
 >- Ferramentas:
