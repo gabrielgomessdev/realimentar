@@ -23,6 +23,23 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 
 ![homepage](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/P%C3%A1gina%20Inicial.png)
 
+<figure> 
+  <figcaption>Figura - Tela home page
+</figure> 
+<hr>
+
+
+<h3><b>Tela - Login</b></h3>
+<p>A tela login apresenta o campo de login com o email e senha. Essa tela tambem apresenta o inicio do cadastro das contas, dando a possibilidade de se cadastrar como:</p>
+<ul>
+  <li>Doador (pessoa fisica ou empresa);</li>
+  <li>Donatário (pessoa fisica ou instituição);</li>
+  <li>Voluntário.</li>
+</ul>
+<figure> 
+  <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Login.png"
+    <figcaption>Figura - Login
+</figure> 
 [Elabore as principais interfaces gráficas da aplicação de modo que os requisitos funcionais sejam contemplados nas telas propostas.]
 
 [Adicione aqui as telas da sua aplicação com seus devidos títulos.] 
