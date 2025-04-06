@@ -101,7 +101,7 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 
 <hr>
 
- <h3><b>Tela - Minha conta donatário</b></h3>
+ <h3><b>Tela - Minha conta (Donatário)</b></h3>
 <p>A tela 'Minha Conta', referente ao donatário e acessada pelo menu, apresenta as seguintes funcionalidades:</p>
 
 <ul>
@@ -123,6 +123,45 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
  <h3><b>Tela - Minhas solicitações (Donatário)</b></h3>
 <p>Ao clicar no link 'Minhas Solicitações', dentro da tela 'Minha Conta', é exibida uma lista com as doações solicitadas, incluindo aquelas que aguardam confirmação, estão em andamento ou já foram finalizadas.
 O usuário pode cancelar uma solicitação já enviada, optar por realizar a coleta da doação por conta própria seguindo as instruções de entrega, ou solicitar um voluntário para a coleta. Também é possível gerar um comprovante das entregas já finalizadas.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Minhas%20solicita%C3%A7%C3%B5es.png
+    <figcaption>Figura - Minhas solicitações donatário
+  </figure>
+
+ <hr>
+
+ <h3><b>Tela - Entrar em Contato (Donatário)</b></h3>
+<p>Nas opções 'Informar um erro' e 'Realizar depoimento', disponíveis na tela 'Minha Conta', o usuário é direcionado para uma página de contato com a equipe da aplicação web. Essa página contém informações de contato, como número de telefone e e-mail.</p>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Contato.png
+    <figcaption>Figura - Contato
+  </figure>
+
+<hr>
+
+ <h3><b>Tela - Minha conta (Doador)</b></h3>
+<p>A tela 'Minha Conta', referente ao doador e acessada pelo menu, apresenta as seguintes funcionalidades:</p>
+
+<ul>
+  <li>Alterar cadastro;</li>
+  <li>Cadastrar doação;</li>
+  <li>doações cadastradas;</li>
+  <li>Realizar Depoimento;</li>
+  <li>Solicitar exclusão da conta;</li>
+  <li>Sair;</li>
+</ul>
+
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/MinhaConta_Doador.png
+    <figcaption>Figura - Minha conta Doador
+  </figure>
+
+  <hr>
+
+ <h3><b>Tela - Cadastrar doação (Doador)</b></h3>
+<p>A tela 'Minha Conta', referente ao doador e acessada pelo menu, apresenta as seguintes funcionalidades:</p>
 
 > **Links Úteis**:
 > - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
