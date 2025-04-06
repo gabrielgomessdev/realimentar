@@ -44,7 +44,7 @@ Para gerenciar as tarefas a serem desenvolvidas a cada etapa do projeto, a equip
 </ul>
 
 <figure> 
-  <img src="https://github.dev/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/etiquetas%20do%20repositorio.png"
+  <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/etiquetas%20do%20repositorio.png"
     <figcaption>Figura 2 - Tela do esquema de cores e categorias</figcaption>
 </figure> 
   
