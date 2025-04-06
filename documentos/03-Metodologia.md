@@ -23,7 +23,7 @@ Para gerenciar as tarefas a serem desenvolvidas a cada etapa do projeto, a equip
 - Done: composta pelas tarefas que passaram pela elaboração, revisão e testes necessários e estão prontos para ser entregues.
 
 <figure> 
-  <img src=""
+  <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/kanban.png"
     <figcaption>Figura 1 - Kanban do Projeto ReAlimentar</figcaption>
 </figure>
 
