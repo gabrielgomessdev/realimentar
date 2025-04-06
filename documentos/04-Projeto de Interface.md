@@ -28,9 +28,8 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
 </figure> 
 <hr>
 
-
 <h3><b>Tela - Login</b></h3>
-<p>A tela login apresenta o campo de login com o email e senha. Essa tela tambem apresenta o inicio do cadastro das contas, dando a possibilidade de se cadastrar como:</p>
+<p>A tela de login apresenta os campos para inserção de e-mail e senha. Essa tela também exibe o início do processo de cadastro de contas, oferecendo a possibilidade de se cadastrar como:</p>
 <ul>
   <li>Doador (pessoa fisica ou empresa);</li>
   <li>Donatário (pessoa fisica ou instituição);</li>
@@ -40,7 +39,7 @@ Desenvolver um protótipo emerge como uma das maneiras mais ágeis e econômicas
   <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Login.png"
     <figcaption>Figura - Login
 </figure> 
-[Elabore as principais interfaces gráficas da aplicação de modo que os requisitos funcionais sejam contemplados nas telas propostas.]
+
 
 [Adicione aqui as telas da sua aplicação com seus devidos títulos.] 
  
