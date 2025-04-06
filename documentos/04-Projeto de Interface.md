@@ -6,6 +6,13 @@
 O fluxograma apresentado a seguir está dividido em três partes, correspondentes aos três perfis de usuário: donatário, doador e voluntário. Ele está representado de duas formas: fluxos de processo e fluxos de telas.
 
 <figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20donat%C3%A1rio%20imagem.png
+    <figcaption>Figura - Fluxo donatário
+</figure>
+
+<hr>
+
+<figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20voluntario%20imagem.png
     <figcaption>Figura - Fluxo voluntario 
 </figure>
