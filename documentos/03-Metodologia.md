@@ -2,8 +2,9 @@
 # Metodologia
 
 ## Gerenciamento de Projeto
- Como metodologia ágil foi definida o SCRUM;
-Pelo fato em que o foco nas prioridades do projeto, adaptação constante às mudanças de escopo, papéis bem definidos para cada integrante (Product Owner, Scrum Master e equipe de desenvolvimento), incentivando à autonomia e responsabilidade entre os membros, trabalho colaborativo e compartilhamento de conhecimento, ambiente que valoriza a evolução das ideia e promove a transparência no processo.
+A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM, pois como citam Amaral, Fleury e Isoni (2019, p. 68), seus benefícios são a
+
+“visão clara dos resultados a entregar; ritmo e disciplina necessários à execução; definição de papéis e responsabilidades dos integrantes do projeto (Scrum Owner, Scrum Master e Team); empoderamento dos membros da equipe de projetos para atingir o desafio; conhecimento distribuído e compartilhado de forma colaborativa; ambiência favorável para crítica às ideias e não às pessoas.”
 
 ### Divisão de Papéis
 
@@ -11,26 +12,20 @@ Pelo fato em que o foco nas prioridades do projeto, adaptação constante às mu
 - Product Owner: Karolainy Ribeiro 
 - Equipe de Desenvolvimento: Ana Gabriela, Caio Rezende, Gabriel Gomes, Henrique Santos, Igor Roberto, Karolainy Ribeiro 
 - Equipe de Design: Caio Rezende, Gabriel Gomes, Henrique Santos, Igor Roberto   
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu 
-> Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
 
 ### Processo
 
-[Adicione informações sobre detalhes da implementação do Scrum seguido pela equipe. A equipe poderá fazer uso de ferramentas on-line (GitHub Project ou Trello) para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução. O quadro Kanban deverá apresentar a estrutura abaixo. Inserir despois das informações uma imagem do Kanban do projeto.]
+Para gerenciar as tarefas a serem desenvolvidas a cada etapa do projeto, a equipe optou por utilizar o GitHub, categorizando as tarefas da seguinte forma:
 
- O processo ultilizado, GitHub no qual é o mais adequado para o trabalho em equipe e todos podem sempre estar contribuindo, estruturado com as seguintes listas:
-- Backlog: recebe as tarefas a serem trabalhadas e representa o Product Backlog. Todas as atividades identificadas no decorrer do projeto também devem ser incorporadas a esta lista. 
-- To Do: Esta lista representa o Sprint Backlog. Este é o Sprint atual que estamos trabalhando. 
-- Doing: Quando uma tarefa tiver sido iniciada, ela é movida para cá. 
-- Done: nesta lista são colocadas as tarefas que passaram pelos testes e controle de qualidade e estão prontos para ser entregues ao usuário. Não há mais edições ou revisões necessárias, ele está agendado e pronto para a ação.
+- Product Backlog: recebe todas as tarefas a serem realizadas para concluir o Projeto ReAlimentar;
+- To Do: representa o Sprint Backlog, ou seja, são as tarefas, já detalhadas, a serem trabalhadas na etapa vigente do desenvolvimento (Sprint);
+- In Progress: atividades previstas para a Sprint atual e que já começaram a ser trabalhadas pelos responsáveis designados; 
+- Done: composta pelas tarefas que passaram pela elaboração, revisão e testes necessários e estão prontos para ser entregues.
 
-> **Links Úteis**:
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+<figure> 
+  <img src=""
+    <figcaption>Figura 1 - Kanban do Projeto ReAlimentar</figcaption>
+</figure>
 
 
 ### Etiquetas
@@ -42,6 +37,7 @@ Pelo fato em que o foco nas prioridades do projeto, adaptação constante às mu
   <li>Documentação (Documentation)</li>
   <li>Gerência de Projetos (Project Management)</li>
   <li>Infraestrutura (Infrastructure)</li>
+  <li>Projeto de Interface<\li>
   <li>Testes (Tests)</li>
 </ul>
 
