@@ -63,7 +63,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 ![homepage](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/P%C3%A1gina%20Inicial.png)
 
 <figure> 
-  <figcaption>Figura - Tela home page
+  <figcaption>Figura - Tela homepage
 </figure> 
 <hr>
 
@@ -127,13 +127,15 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <hr>
 
- <h3><b>Tela - Homepage donatário e doações disponiveis</b></h3>
+ <h3><b>Tela - Homepage donatário</b></h3>
 <p>A homepage do donatário apresenta as doações disponíveis e oferece a possibilidade de realizar uma pesquisa avançada por meio da ferramenta de filtro.</p>
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Pagina%20inicial%20donat%C3%A1rio.png
     <figcaption>Figura - Homepage donatário
   </figure>
+  
+<h3><b>Tela - Doações disponiveis</b></h3>
 
 <p>Ao clicar em uma doação disponível, o donatário terá acesso a mais informações sobre os alimentos e poderá solicitá-los, aguardando posteriormente a confirmação da solicitação.</p>
 
