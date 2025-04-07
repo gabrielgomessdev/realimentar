@@ -71,8 +71,8 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 <p>A tela de login apresenta os campos para inserção de e-mail e senha. Essa tela também exibe o início do processo de cadastro de contas, oferecendo a possibilidade de se cadastrar como:</p>
 
 <ul>
-  <li>Donatário (pessoa fisica ou instituição);</li>
-  <li>Doador (pessoa fisica ou empresa);</li>
+  <li>Donatário (pessoa física ou instituição);</li>
+  <li>Doador (pessoa física ou empresa);</li>
   <li>Voluntário.</li>
 </ul>
 
