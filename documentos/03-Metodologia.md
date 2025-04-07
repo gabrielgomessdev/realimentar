@@ -53,7 +53,7 @@ Para gerenciar as tarefas a serem desenvolvidas a cada etapa do projeto, a equip
 As ferramentas utilizadas no desenvolvimento do projeto foram:
 
 <ul>
-  <li>Ferramentas de desenho de tela/li>
+  <li>Ferramentas de desenho de tela</li>
 </ul>
 
 
