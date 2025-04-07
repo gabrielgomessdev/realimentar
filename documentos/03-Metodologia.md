@@ -52,15 +52,18 @@ Para gerenciar as tarefas a serem desenvolvidas a cada etapa do projeto, a equip
 
 As ferramentas utilizadas no desenvolvimento do projeto foram:
 
-[Descreva aqui as ferramentas empregadas no projeto e os ambiente de trabalho utilizados pela  equipe para desenvolvê-lo. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).]
+<ul>
+  <li>Ferramentas de desenho de tela/li>
+</ul>
 
-Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a relação dos ambientes com seu respectivo propósito é apresentada na tabela que se segue.
+
 
 | AMBIENTE                            | PLATAFORMA                         | LINK DE ACESSO                         |
 |-------------------------------------|------------------------------------|----------------------------------------|
 | Repositório de código fonte         | GitHub                             | http://....                            |
 | Documentos do projeto               | GitHub                             | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar                            |
 | Projeto de Interface                | Figma                              | https://www.figma.com/design/01T0dwIB8GBuz4P4pzz7hA/ReAlimentar?node-id=0-1&t=tD72mSkNjPNMXOWx-1                         |
+| Projeto de Interface                | Microsoft Visio                    | https://sgapucminasbr-my.sharepoint.com/personal/1597825_sga_pucminas_br/_layouts/15/guestaccess.aspx?share=EQ8r94IvMh1EtOcNZjZKJskBrQXxRmnSbENx_qKozFvMUg&e=S2LwEt                      |
 | Gerenciamento do Projeto            | GitHub Projects                    | https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/1987|
 | Hospedagem                          | GitHub Pages                       | http://....                            |
 
