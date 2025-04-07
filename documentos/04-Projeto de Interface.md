@@ -24,6 +24,7 @@ O fluxograma apresentado a seguir está dividido em três partes, correspondente
 </figure>
 
 <hr>
+<p>A tela da home page apresenta, em seu cabeçalho, um menu com as seguintes funcionalidades: retornar à aba inicial recarregando a página, acessar a seção de doações, minha conta e um link para contato. A aba também apresenta banners e carrosséis que remetem às doações disponíveis no site, às ODS ligadas à nossa causa, depoimentos de usuários da aplicação web e mais informações sobre o projeto.</p>
 
 ### Protótipo de baixa fidelidade
 
