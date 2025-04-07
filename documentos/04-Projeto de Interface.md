@@ -88,7 +88,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio.png
-    <figcaption>Figura - Cadatro donatário instituição
+    <figcaption>Figura - Cadastro donatário instituição
   </figure>
 
 <hr>
