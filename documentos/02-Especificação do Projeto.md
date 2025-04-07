@@ -60,10 +60,12 @@
 |Doador|Receber feedback dos donatários quanto às doações realizadas|Entender se os alimentos estão sendo devidamente aproveitados e em boas condições, além da possibilidade de melhorias no processo|
 |Doador|Gerar relatórios periódicos sobre as doações realizadas e seu impacto| Para acompanhamento e divulgação de suas doações|
 |Doador|Confirmar doação para donatário que a solicitar|Para garantir que a doação será realizada|
+|Doador|Realizar a entrega da doação por conta própria.|
 |Donatário|Visualizar uma lista de doações disponíveis|Coletar itens que seriam descartados em boas condições e reduzir o desperdício|
 |Donatário|Realizar solicitação para recebimento de doações|Garantir a reserva das doações|
 |Donatário|Gerar relatórios periódicos sobre as doações recebidas|Para acompanhar e auxiliar na organização das doações recebidas|
 |Donatário|Fazer pesquisas de doações disponíveis com a possibilidade de filtrar os alimentos desejados e localidades próximas|Otimizar a busca de doações|
+|Donatário|Realizar a coleta da doação solicitada por conta própria.|
 |Voluntário|Visualizar lista de doações que precisam ser transportadas|Para voluntariar e ajudar na logística, otimizando tempo e eliminando custos de deslocamento|
 |Voluntário|Confirmar a finalização da entrega das doações|Garantir que os alimentos foram recebidos corretamente|
 |Voluntário|Visualizar as informações de retirada e entrega|Para realizar o processo logístico de forma efetiva|
@@ -87,6 +89,9 @@
 | RF-10 | A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.  | MÉDIA  |
 | RF-11 | A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.| MÉDIA  |
 | RF-12 | A aplicação deve possuir a possibilidade de feedback por parte dos donatários em relação a doação recebida.  | MÉDIA  |
+| RF-13 | A aplicação deve permitir que o donatário realize a coleta da doação.  | MÉDIA  |
+| RF-14 | A aplicação deve permitir que o doador entregue a doação.  | MÉDIA  |
+
 
 **Prioridade: Alta / Média / Baixa. 
 
