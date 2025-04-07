@@ -10,21 +10,21 @@ O fluxograma apresentado a seguir está dividido em três partes, correspondente
 <h3><b>Fluxograma de telas</b></h3>
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20doador%20imagem.jpg
-    <figcaption>Figura - Fluxo doador
+    <figcaption>Figura 1 - Fluxo doador
 </figure>
 
 <hr>
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20donat%C3%A1rio%20imagem.png
-    <figcaption>Figura - Fluxo donatário
+    <figcaption>Figura 2 - Fluxo donatário
 </figure>
 
 <hr>
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20voluntario%20imagem.png
-    <figcaption>Figura - Fluxo voluntario 
+    <figcaption>Figura 3 - Fluxo voluntario 
 </figure>
 
 <hr>
@@ -51,7 +51,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Modelo.png
-    <figcaption>Figura - Modelo
+    <figcaption>Figura 4 - Modelo
 </figure> 
 
 
@@ -78,7 +78,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Login.png"
-    <figcaption>Figura - Login
+    <figcaption>Figura 5 - Login
 </figure> 
 
 <hr>
@@ -88,14 +88,14 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio.png
-    <figcaption>Figura - Cadastro donatário instituição
+    <figcaption>Figura 6 - Cadastro donatário instituição
   </figure>
 
 <hr>
   
   </figure>
    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Donat%C3%A1rio%20-%20PF.png
-    <figcaption>Figura - Cadatro donatário pessoa física 
+    <figcaption>Figura 7 - Cadatro donatário pessoa física 
 </figure> 
 
  <hr>
@@ -105,14 +105,14 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Doador%20-%20PJ.png
-    <figcaption>Figura - Cadatro doador empresa
+    <figcaption>Figura 8 - Cadatro doador empresa
   </figure>
 
   <hr>
   
   </figure>
    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Doador%20-%20PF.png
-    <figcaption>Figura - Cadatro doador pessoa física 
+    <figcaption>Figura 9 - Cadatro doador pessoa física 
 </figure> 
 
 <hr>
@@ -122,7 +122,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastro%20-%20Volunt%C3%A1rio.png
-    <figcaption>Figura - Cadatro voluntário
+    <figcaption>Figura 10 - Cadatro voluntário
   </figure>
 
 <hr>
@@ -132,7 +132,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Pagina%20inicial%20donat%C3%A1rio.png
-    <figcaption>Figura - Homepage donatário
+    <figcaption>Figura 11 - Homepage donatário
   </figure>
   
 <h3><b>Tela - Doações disponiveis</b></h3>
@@ -141,7 +141,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%A3o.png
-    <figcaption>Figura - Solicitar doação
+    <figcaption>Figura 12 - Solicitar doação
   </figure>
 
 <hr>
@@ -160,7 +160,7 @@ As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa est
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/MinhaConta_Donatario.png
-    <figcaption>Figura - Minha conta donatário
+    <figcaption>Figura 13 - Minha conta donatário
   </figure>
 
   <hr>
@@ -171,7 +171,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Minhas%20solicita%C3%A7%C3%B5es.png
-    <figcaption>Figura - Minhas solicitações donatário
+    <figcaption>Figura 14 - Minhas solicitações donatário
   </figure>
 
  <hr>
@@ -181,7 +181,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Contato.png
-    <figcaption>Figura - Contato
+    <figcaption>Figura 15 - Contato
   </figure>
 
 <hr>
@@ -200,7 +200,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/MinhaConta_Doador.png
-    <figcaption>Figura - Minha conta Doador
+    <figcaption>Figura 16 - Minha conta Doador
   </figure>
 
   <hr>
@@ -210,7 +210,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Cadastrar%20Doa%C3%A7%C3%A3o.png
-    <figcaption>Figura - Cadastrar doação Doador
+    <figcaption>Figura 17 - Cadastrar doação Doador
   </figure>
 
   <hr>
@@ -220,7 +220,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20Cadastradas.png
-    <figcaption>Figura - Doações cadastradas doador
+    <figcaption>Figura 18 - Doações cadastradas doador
 </figure>
 
 <hr>
@@ -240,7 +240,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/MinhaConta_Volunt%C3%A1rio.png
-    <figcaption>Figura - Minha conta voluntário
+    <figcaption>Figura 19 - Minha conta voluntário
 </figure>
 
 <hr>
@@ -250,7 +250,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20para%20transporte.png
-    <figcaption>Figura - Doações para transporte voluntário
+    <figcaption>Figura 20 - Doações para transporte voluntário
 </figure>
 
 <hr>
@@ -260,7 +260,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20pendentes.png
-    <figcaption>Figura - Doações pendentes voluntario
+    <figcaption>Figura 21 - Doações pendentes voluntario
 </figure>
 
 <hr>
@@ -270,7 +270,7 @@ O usuário pode cancelar uma solicitação já enviada, optar por realizar a col
 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Doa%C3%A7%C3%B5es%20entregues.png
-    <figcaption>Figura - Doações entregues voluntário
+    <figcaption>Figura 22 - Doações entregues voluntário
 </figure>
 
 
