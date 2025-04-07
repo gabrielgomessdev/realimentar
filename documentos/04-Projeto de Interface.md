@@ -41,7 +41,7 @@ O fluxograma apresentado a seguir está dividido em três partes, correspondente
 
 ### Protótipo de baixa fidelidade
 
-As telas do sistema, em sua maioria, seguem a estrutura apresentada na figura "Modelo". Essa estrutura é composta por três áreas, descritas a seguir:
+As telas do sistema, seguem a estrutura apresentada na figura "Modelo". Essa estrutura é composta por três áreas, descritas a seguir:
 
 <ul>
   <li>Cabeçalho – área onde estão dispostos o logotipo da aplicação web e o menu de navegação do site, além de uma imagem representativa da aba atual.;</li>
