@@ -19,7 +19,7 @@ Em 2022, segundo a Agência Brasil (2024), relatórios da ONU apontaram que, por
 
 ## Objetivos
 
-Como objetivo geral desse projeto está a intenção de criar uma ferramenta que atue numa etapa importante e frequentemente esquecida dos sistemas alimentares: a redistribuição. Com a visão de que um dos problemas enfrentados nessa fase é uma questão logística, a aplicação visa aproximar os dois polos envolvidos na situação conectando potenciais doadores e potenciais donatários, reduzindo o desperdício de excedentes e combatendo a insegurança alimentar.
+O objetivo geral deste projeto é criar uma ferramenta que atue numa etapa importante e frequentemente esquecida dos sistemas alimentares: a redistribuição. Com a visão de que um dos problemas enfrentados nessa fase é uma questão logística, a aplicação visa aproximar os dois polos envolvidos na situação conectando potenciais doadores e potenciais donatários, reduzindo o desperdício de excedentes e combatendo a insegurança alimentar.
 
 Já os objetivos específicos visam ações como:
 
