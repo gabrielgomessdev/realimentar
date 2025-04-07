@@ -26,9 +26,9 @@ O fluxograma apresentado a seguir está dividido em três partes, correspondente
 <hr>
 
 <ul>
-  <li>Fluxograma doador: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20doador%20imagem.jpg</li>
-  <li>Fluxograma donatário: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20donat%C3%A1rio%20imagem.png</li>
-  <li>Fluxograma voluntário: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20voluntario%20imagem.png</li>
+  <li>Fluxograma doador: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxograma%20-%20Doador.pdf</li>
+  <li>Fluxograma donatário: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxograma%20Donat%C3%A1rio.pdf</li>
+  <li>Fluxograma voluntário: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxograma%20Volunt%C3%A1rio.pdf</li>
 </ul>
 
 <hr>
