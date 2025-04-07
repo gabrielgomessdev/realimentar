@@ -16,14 +16,14 @@ O fluxograma apresentado a seguir está dividido em três partes, correspondente
 <hr>
 
 <figure> 
-  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20donat%C3%A1rio%20imagem.png
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20donat%C3%A1rio%20imagem.jpg
     <figcaption>Figura 2 - Fluxo donatário
 </figure>
 
 <hr>
 
 <figure> 
-  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20voluntario%20imagem.png
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Fluxo%20voluntario%20imagem.jpg
     <figcaption>Figura 3 - Fluxo voluntario 
 </figure>
 
