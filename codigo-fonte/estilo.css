@@ -1,0 +1,228 @@
+.body {
+    display: grid;
+    grid-gap: 5px;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 2fr));
+    grid-template-rows: repeat(2, 100px);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+
+/*inicio pagina inicial*/
+
+/*doações*/
+
+.doacoes {
+    text-align: center;
+}
+
+
+/*ods*/
+
+.ods {
+    text-align: center;
+    background-color: #8CC726;
+    padding: 1rem;
+}
+
+
+/*depoimentos*/
+
+.depoimentos {
+    text-align: center;
+}
+
+/*contato*/
+
+.contato {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 13rem;
+    padding: 2rem 1rem;
+    background-color: #8CC726;
+}
+
+.contato>h2 {
+    font-size: 46px;
+}
+
+.contato-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.contato-formulario input,
+.contato-formulario textarea {
+    border: 1px solid #444343;
+    border-radius: 10px;
+    padding: 0.4rem;
+    width: 350px;
+    resize: none;
+}
+
+.contato-formulario button {
+    width: 100px;
+    padding: 0.3rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #a2a2a2;
+    color: #ffff;
+    background-color: #FF914D;
+}
+
+@media (max-width: 1440px) {
+    .contato {
+        gap: 8rem;
+    }
+}
+
+@media (max-width: 767px) {
+
+    /* até 767px pega essa config*/
+    .contato {
+        flex-direction: column;
+        text-align: justify;
+        align-items: center;
+        gap: 1rem;
+        padding: 4rem;
+    }
+
+    .contato>h2 {
+        text-align: center;
+        font-size: 36px;
+    }
+
+    .contato-formulario input,
+    .contato-formulario textarea {
+        max-width: 250px;
+    }
+
+    .contato-formulario button {
+        align-self: center;
+    }
+}
+
+/*redistribuição*/
+
+.redis {
+    text-align: center;
+}
+
+
+/*sobre nós*/
+
+.sobrenos {
+    background-color: #8CC726;
+    color: #fff;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.sobrenos h2 {
+    margin-bottom: 2rem;
+}
+
+.sobrenos .conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin: 0 auto;
+    padding-right: 2rem;
+}
+
+.sobrenos .img img {
+    width: 150px;
+}
+
+.sobrenos p {
+    max-width: 600px;
+    text-align: justify;
+    padding-left: 2rem;
+}
+
+@media (min-width: 769px) {
+
+    /*a partir de 769px pega essa config*/
+    .sobrenos .conteudo {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .sobrenos p {
+        text-align: justify;
+        max-width: 700px;
+    }
+
+}
+
+/*footer*/
+
+footer {
+    text-align: center;
+    position: relative;
+    background-color: #8CC726;
+    margin-bottom: 0;
+}
+
+
+/*fim pagina inicial*/
+
+
+
+
+/*login*/
+
+
+
+
+/*cadastro*/
+
+
+
+
+/*doacoes*/
+
+
+
+
+/*minha conta*/
+
+
+
+
+/*contato*/
+
+
+
+
+
+
+/*outros*/
+
+.branco {
+    color: #ffff;
+}
+
+#sobrenos {
+    text-align: center;
+    color: #ffff;
+    background-color: #8CC726;
+}
+
+.container>button {
+    width: 100px;
+    padding: 0.3rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #a2a2a2;
+    color: #ffff;
+    background-color: #FF914D;
+}

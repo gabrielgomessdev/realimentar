@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="estilo.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" 
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
     <link rel="icon" type="image/x-icon" href="img/"> <!--adicionar favicon/icone site aqui-->
     <title>ReAlimentar</title>
 </head>
+
 <body>
-    
+
     <header>
         <!--menu-->
         <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #8CC726">
             <a class="navbar-brand" href="#">
-                <img src="/docs/4.1/assets/brand/bootstrap-solid.svg" width="30" height="30" class="d-inline-block align-top" alt="">
+                <img src="" width="30" height="30" class="d-inline-block align-top" alt="">
                 ReAlimentar
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
@@ -35,11 +37,167 @@
     </header>
 
     <main>
+        <!--carrossel-->
+        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="d-block w-100" src="img/carrossel1.jpg" width="800px" height="400px"
+                        alt="Alimentos: Verduras, Frutas.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <p>Reprodução: Freepik</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="img/carrossel2.jpg" width="800px" height="400px"
+                        alt="Alimentos: Verduras, Frutas.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <p>Reprodução: Freepik</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="img/carrosel3.jpg" width="800px" height="400px"
+                        alt="Alimentos: Verduras, Frutas.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <p>Reprodução: Freepik</p>
+                    </div>
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Anterior</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Próximo</span>
+            </a>
+        </div> <br> <br>
 
+
+        <!--doações-->
+        <div class="container doacoes">
+            <h1>Doações</h1>
+            <p>Atualizado recentemente</p> <br>
+
+            <div class="card-deck">
+                <div class="card">
+                    <img class="card-img-top" src="img/carrossel1.jpg" alt="Imagem de capa do card">
+                    <div class="card-body">
+                        <h5 class="card-title">Kit - Alimentos perecíveis</h5>
+                        <p class="card-text">Alimentos próprios para consumo em até 14 dias.</p>
+                        <button type="button" class="btn btn-sucess" style="background-color: #FF914D">Solicitar
+                            doação</button> <br>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Postado há 50 minutos atrás</small>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img-top" src="img/carrossel2.jpg" alt="Imagem de capa do card">
+                    <div class="card-body">
+                        <h5 class="card-title">Kit - Padaria</h5>
+                        <p class="card-text">Alimentos próprios para consumo em até 7 dias.</p>
+                        <button type="button" class="btn btn-sucess" style="background-color: #FF914D">Solicitar
+                            doação</button> <br>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Postado há 3 horas atrás</small>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img-top" src="img/carrosel3.jpg" alt="Imagem de capa do card">
+                    <div class="card-body">
+                        <h5 class="card-title">Kit - Laticínios</h5>
+                        <p class="card-text">Alimentos próprios para consumo em até 14 dias.</p>
+                        <button type="button" class="btn btn-sucess" style="background-color: #FF914D">Solicitar
+                            doação</button> <br>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Postado há 1 dia atrás</small>
+                    </div>
+                </div>
+
+
+                <!--segundo grupo-->
+
+            </div> <br>
+            <button type="button" class="btn btn-sucess" style="background-color: #FF914D">Ver tudo</button> <br>
+        </div> <br> <br>
+        </div>
+
+
+        <!--ODS-->
+        <div class="ods"> <br>
+            <h2 class="branco">Objetivos de Desenvolvimento Sustentável - ONU</h2>
+            <p class="branco">ODS associadas ao projeto</p>
+            <img src="img/SDG-2.svg" width="150px" height="60px" alt="ods" class="img-thumbnail">
+            <img src="img/SDG-9.svg" width="150px" height="60px" alt="ods" class="img-thumbnail">
+            <img src="img/SDG-10.svg" width="150px" height="60px" alt="ods" class="img-thumbnail">
+            <img src="img/SDG-11.svg" width="150px" height="60px" alt="ods" class="img-thumbnail">
+            <img src="img/SDG-12.svg" width="150px" height="60px" alt="ods" class="img-thumbnail">
+            <img src="img/SDG-17.svg" width="150px" height="60px" alt="ods" class="img-thumbnail"> <br> <br>
+        </div>
+
+        <!--depoimentos-->
+        <div class="depoimentos">
+            <h2><br>Depoimentos</h2>
+        </div> <br> <br>
+
+        <!--entre em contato-->
+        <div class="contato">
+            <h2 class="branco">Entre em contato</h2> <br>
+            <form class="contato-formulario" style="color: #fff">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome">
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email">
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+
+
+        <!--redistribuição sustentável-->
+        <div class="redis">
+            <h2><br>Redistribuição Sustentável</h2>
+            <br>
+        </div> <br>
+
+        <!--sobre nós-->
+        <div class="sobrenos">
+            <h2>Sobre nós</h2><br>
+            <div class="conteudo">
+                <div class="img">
+                    <img src="img/SDG-2.svg" width="150px" height="180px" alt="ods">
+                </div>
+                <p>
+                    It is a long established fact that a reader will be distracted by the readable content of a page
+                    when looking
+                    at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of
+                    letters, as
+                    opposed to using 'Content here, content here', making it look like readable English. Many desktop
+                    publishing
+                    packages and web page editors now use Lorem Ipsum as their default model text, and a search for
+                    'lorem ipsum'
+                    will uncover many web sites still in their infancy. Various versions have evolved over the years,
+                    sometimes by
+                    accident, sometimes on purpose (injected humour and the like).
+                </p>
+            </div>
+        </div> <br> <br>
     </main>
 
     <footer>
-
+        <p class="branco">Copyright © 2025 ReAlimentar | Todos os direitos reservados. </p>
     </footer>
 
 
@@ -52,6 +210,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
         integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
         crossorigin="anonymous"></script>
-    
+
 </body>
+
 </html>
