@@ -3,42 +3,89 @@
     grid-gap: 5px;
     grid-template-columns: repeat(auto-fit, minmax(100px, 2fr));
     grid-template-rows: repeat(2, 100px);
-}
-
-body {
+  }
+  
+  body { /*tirando um espaço que tinha debaixo do footer*/
     display: flex;
     flex-direction: column;
     min-height: 100%;
-}
-
-
-/*inicio pagina inicial*/
-
-/*doações*/
-
-.doacoes {
+  }
+  
+  
+  /*inicio pagina inicial*/
+  
+  /*doações*/
+  
+  .doacoes {
     text-align: center;
-}
-
-
-/*ods*/
-
-.ods {
+  }
+  
+  
+  /*ods*/
+  
+  .ods {
     text-align: center;
     background-color: #8CC726;
     padding: 1rem;
-}
-
-
-/*depoimentos*/
-
-.depoimentos {
+  }
+  
+  
+  /*depoimentos*/
+  
+  .depoimentos {
     text-align: center;
-}
-
-/*contato*/
-
-.contato {
+  }
+  
+  
+  .depoimentos-container {  
+    display: flex;
+    gap: 40px;
+    padding: 20px;
+    flex-wrap: wrap; /*faz a quebra de linha*/
+  }
+  
+  .depoimento {  
+    display: flex;
+    flex-direction: row;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 0 1px #000; /*borda fina*/
+  }
+  
+  @media (min-width: 768px) { /*dividir a linha em dois card para telas maiores*/
+    .depoimento {
+      width: calc(50% - 20px);
+    }
+  }
+  
+  .img-depoimento {  /*posição da img*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 20px;
+    min-width: 120px;
+  }
+  
+  .img {
+    width: 100px;
+    height: auto;
+    border-radius: 8px;
+  }
+  
+  .info { /*nome*/
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  .depoimento > p { /*texto depoimento*/
+    text-align: justify;
+    font-size: 14px;
+  }
+  
+  
+  /*contato*/
+  
+  .contato {  /*deixando em linha e alinhados em telas maiores*/
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -46,183 +93,180 @@ body {
     gap: 13rem;
     padding: 2rem 1rem;
     background-color: #8CC726;
-}
-
-.contato>h2 {
+  }
+  
+  .contato>h2 {
     font-size: 46px;
-}
-
-.contato-formulario {
+  }
+  
+  .contato-formulario {
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
-}
-
-.contato-formulario input,
-.contato-formulario textarea {
+  }
+  
+  .contato-formulario input,
+  .contato-formulario textarea { /*controlando tamanho das caixas*/
     border: 1px solid #444343;
     border-radius: 10px;
     padding: 0.4rem;
     width: 350px;
     resize: none;
-}
-
-.contato-formulario button {
+  }
+  
+  .contato-formulario button {  /*arrumando o botão*/
     width: 100px;
     padding: 0.3rem 1rem;
     border-radius: 10px;
     border: 1px solid #a2a2a2;
     color: #ffff;
     background-color: #FF914D;
-}
-
-@media (max-width: 1440px) {
+  }
+  
+  @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
     .contato {
-        gap: 8rem;
+      gap: 8rem;
     }
-}
-
-@media (max-width: 767px) {
-
-    /* até 767px pega essa config*/
+  }
+  
+  @media (max-width: 768px) { /* até 767px pega essa config*/
     .contato {
-        flex-direction: column;
-        text-align: justify;
-        align-items: center;
-        gap: 1rem;
-        padding: 4rem;
+      flex-direction: column;
+      text-align: justify;
+      align-items: center;
+      gap: 1rem;
+      padding: 4rem;
     }
-
+  
     .contato>h2 {
-        text-align: center;
-        font-size: 36px;
+      text-align: center;
+      font-size: 36px;
     }
-
+  
     .contato-formulario input,
     .contato-formulario textarea {
-        max-width: 250px;
+      max-width: 250px;
     }
-
+  
     .contato-formulario button {
-        align-self: center;
+      align-self: center;
     }
-}
-
-/*redistribuição*/
-
-.redis {
+  }
+  
+  /*redistribuição*/
+  
+  .redis {
     text-align: center;
-}
-
-
-/*sobre nós*/
-
-.sobrenos {
+  }
+  
+  
+  /*sobre nós*/
+  
+  .sobrenos {
     background-color: #8CC726;
     color: #fff;
     padding: 3rem 1rem;
     text-align: center;
-}
-
-.sobrenos h2 {
+  }
+  
+  .sobrenos h2 {  
     margin-bottom: 2rem;
-}
-
-.sobrenos .conteudo {
+  }
+  
+  .sobrenos .conteudo {  /*deixando em coluna em telas menores*/
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2rem;
     margin: 0 auto;
     padding-right: 2rem;
-}
-
-.sobrenos .img img {
+  }
+  
+  .sobrenos .img img {
     width: 150px;
-}
-
-.sobrenos p {
+  }
+  
+  .sobrenos p {
     max-width: 600px;
     text-align: justify;
     padding-left: 2rem;
-}
-
-@media (min-width: 769px) {
-
-    /*a partir de 769px pega essa config*/
+  }
+  
+  @media (min-width: 768px) {  /*a partir de 769px pega essa config*/
     .sobrenos .conteudo {
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 9rem;
     }
-
+  
     .sobrenos p {
-        text-align: justify;
-        max-width: 700px;
+      text-align: justify;
+      max-width: 700px;
     }
-
-}
-
-/*footer*/
-
-footer {
+  
+  }
+  
+  /*footer*/
+  
+  footer {
     text-align: center;
     position: relative;
     background-color: #8CC726;
     margin-bottom: 0;
-}
-
-
-/*fim pagina inicial*/
-
-
-
-
-/*login*/
-
-
-
-
-/*cadastro*/
-
-
-
-
-/*doacoes*/
-
-
-
-
-/*minha conta*/
-
-
-
-
-/*contato*/
-
-
-
-
-
-
-/*outros*/
-
-.branco {
+  }
+  
+  
+  /*fim pagina inicial*/
+  
+  
+  
+  
+  /*login*/
+  
+  
+  
+  
+  /*cadastro*/
+  
+  
+  
+  
+  /*doacoes*/
+  
+  
+  
+  
+  /*minha conta*/
+  
+  
+  
+  
+  /*contato*/
+  
+  
+  
+  
+  
+  
+  /*outros*/
+  
+  .branco {
     color: #ffff;
-}
-
-#sobrenos {
+  }
+  
+  #sobrenos {
     text-align: center;
     color: #ffff;
     background-color: #8CC726;
-}
-
-.container>button {
+  }
+  
+  .container>button {
     width: 100px;
     padding: 0.3rem 1rem;
     border-radius: 10px;
     border: 1px solid #a2a2a2;
     color: #ffff;
     background-color: #FF914D;
-}
+  }
