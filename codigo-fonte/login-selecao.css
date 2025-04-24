@@ -1,0 +1,175 @@
+html, body { /* configurações gerais do html e body */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  * { /* reset de estilo */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body { /* corpo do site */
+    background-color: #f4f4f4;
+    color: #333;
+  }
+
+  
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .navbar .logo { /* logo do site e escrita */
+    font-weight: normal;
+    font-size: 1.2em;
+  }
+
+  .navbar .menu { /* menu de navegação */
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+
+  .navbar .menu li a { /* estilo do link do menu */
+    color: black;
+    text-decoration: none;
+  }
+
+  main { /* corpo principal do site */
+    flex: 1;
+  }
+
+  .grid-container { /* container do grid */
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+
+  .grid-item { /* item do grid */
+    padding: 20px;
+    display: flex;
+    flex-direction: column; 
+  }
+
+  .divider { /* divisor entre os dois lados do grid */
+    background-color: #ccc;
+  }
+
+  h2 {  /* título da página */
+    text-align: center;
+    margin-bottom: 20px;
+    color: black;
+  }
+
+  form { /* formulário de login */
+    display: flex;
+    flex-direction: column;
+    
+  }
+  
+
+  label { /* rótulo dos campos do formulário */
+    margin: 10px 0 5px;
+  }
+
+  input { /* campos de entrada do formulário */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .esqueci { /* link para recuperação de senha */
+    text-align: right;
+    margin: 10px 0;
+  }
+
+  .esqueci a { /* estilo do link de recuperação de senha */
+    text-decoration: none;
+    color:  rgb(41, 160, 230);
+  }
+
+  button { /* botão de login */
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #407a44;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .tipos-usuario { /* seção de tipos de usuário */
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+    border: #ddd 1px solid;
+  }
+
+  .tipos-usuario p { /* descrição dos tipos de usuário */
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .tipos-usuario h3 { /* título da seção de tipos de usuário */
+    background-color: #ff914d;
+    width: 100%;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 1px;
+    
+  }
+
+  .opcoes { /* opções de login */
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .opcoes button { /* botões de login */
+    flex: 1 1 45%;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #90ee90;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: black;
+    gap: 1px;
+    margin: 0 auto;
+    width: 90%;
+  }
+  button:hover { /* efeito de hover no botão de login */
+    background-color: #ed5b01;
+  }
+
+  footer {
+    text-align: center;
+    position: relative;
+    background-color: #8CC726;
+    margin-bottom: 0;
+    margin-top: auto;
+    color: white;
+  }
+
+  @media (max-width: 768px) { /* responsividade para telas menores */
+    .grid-container {
+      grid-template-columns: 1fr;
+    }
+
+    .divider {
+      display: none;
+    }
+}
