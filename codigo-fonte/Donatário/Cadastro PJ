@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro - Pessoa Jurídica</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+    }
+
+    /* Cabeçalho */
+    .topbar {
+      background-color: #FFA500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      flex-wrap: wrap;
+    }
+
+    .topbar img {
+      height: 40px;
+    }
+
+    .topbar nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #006400;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #006400;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .terms {
+      margin-top: 30px;
+    }
+
+    .terms label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .terms input[type="checkbox"] {
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background-color: #006400;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #006400;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .grid, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .topbar nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cabeçalho -->
+<div class="topbar">
+  <img src="34def271-ce89-4014-bb72-62418872ccda.png" alt="Logo ReAlimentar" />
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Doações</a>
+    <a href="#">Minha conta</a>
+    <a href="#">Contato</a>
+  </nav>
+</div>
+
+<!-- Conteúdo -->
+<div class="container">
+  <h2>Cadastro de Donatário - Pessoa Jurídica</h2>
+
+  <h3>Dados para Exibição</h3>
+  <label>Upload de imagem:</label>
+  <input type="file" />
+
+  <label>Nome fantasia da instituição:</label>
+  <input type="text" />
+
+  <label>Nome de exibição da instituição no site:</label>
+  <input type="text" />
+
+  <h3>Dados para Registro</h3>
+  <label>Razão social:</label>
+  <input type="text" />
+
+  <label>Nome de registro da instituição:</label>
+  <input type="text" />
+
+  <label>CNPJ:</label>
+  <input type="text" />
+
+  <label>Endereço:</label>
+  <input type="text" placeholder="Logradouro" />
+
+  <div class="grid">
+    <div>
+      <label>Bairro:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>Número:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>Complemento:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>CEP:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>Cidade:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>UF:</label>
+      <select>
+        <option value="">Selecione</option>
+        <option>SP</option><option>RJ</option><option>MG</option>
+        <!-- outros estados -->
+      </select>
+    </div>
+  </div>
+
+  <h3>Contato da Instituição</h3>
+  <label>Telefone da instituição:</label>
+  <input type="text" />
+
+  <label>Email principal:</label>
+  <input type="email" />
+
+  <label>Email do setor responsável:</label>
+  <input type="email" />
+
+  <h3>Responsável pelo Cadastro</h3>
+  <label>Nome do responsável:</label>
+  <input type="text" />
+
+  <div class="grid">
+    <div>
+      <label>Função:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>Telefone do responsável:</label>
+      <input type="text" />
+    </div>
+  </div>
+
+  <h3>Segurança de Acesso</h3>
+  <label>Senha:</label>
+  <input type="password" />
+
+  <label>Confirmar senha:</label>
+  <input type="password" />
+
+  <h3>Termos de Aceite</h3>
+  <div class="terms">
+    <label><input type="checkbox" required /> Declaro estar de acordo com a exibição do nome fantasia e endereço da instituição a todos os usuários da plataforma.</label>
+    <label><input type="checkbox" required /> Permito que a plataforma e seus usuários entrem em contato através dos telefones e e-mails fornecidos.</label>
+    <label><input type="checkbox" required /> Estou ciente da Lei nº 11.305/2006, que regula a doação de alimentos e a política nacional de resíduos sólidos.</label>
+    <label><input type="checkbox" required /> Estou ciente de que a plataforma limitará a quantidade de doações recebidas num determinado tempo para atender a todos os donatários.</label>
+  </div>
+
+  <button type="submit">Cadastrar</button>
+</div>
+
+<footer>
+  2025-2025 ReAlimentar | Todos os direitos reservados
+</footer>
+
+</body>
+</html>
