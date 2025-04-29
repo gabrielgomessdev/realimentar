@@ -1,0 +1,17 @@
+var elem = document.getElementById('btnVideo');
+        elem.addEventListener('click', function () { 
+            var divIframe = document.getElementById("iframe");
+            divIframe.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/st-FWI_G5ks?si=JmZSTO1LwtNo9a6-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> Reprodução: ONU Brasil/YouTube';
+        }, false);
+
+
+var elem = document.getElementById('btnInativo');
+        elem.addEventListener('click', function () {
+            alert ('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.')
+        }, false);
+
+
+var elem = document.getElementById('card-title');
+        elem.addEventListener('click', function () {
+            alert ('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.')
+        }, false);
