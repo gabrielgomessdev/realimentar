@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro - Pessoa Física</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+    }
+
+    /* Cabeçalho */
+    .topbar {
+      background-color: #FFA500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      flex-wrap: wrap;
+    }
+
+    .topbar img {
+      height: 40px;
+    }
+
+    .topbar nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #006400;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #006400;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .terms {
+      margin-top: 30px;
+    }
+
+    .terms label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .terms input[type="checkbox"] {
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background-color: #006400;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #006400;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .topbar nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cabeçalho -->
+<div class="topbar">
+  <img src="34def271-ce89-4014-bb72-62418872ccda.png" alt="Logo ReAlimentar" />
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Doações</a>
+    <a href="#">Minha conta</a>
+    <a href="#">Contato</a>
+  </nav>
+</div>
+
+<!-- Conteúdo -->
+<div class="container">
+  <h2>Cadastro - Pessoa Física</h2>
+
+  <h3>Dados Pessoais</h3>
+  <label>Nome completo:</label>
+  <input type="text" required />
+
+  <label>CPF:</label>
+  <input type="text" required />
+
+  <label>Email:</label>
+  <input type="email" required />
+
+  <label>Telefone:</label>
+  <input type="text" required />
+
+  <h3>Endereço</h3>
+  <div class="grid">
+    <div>
+      <label>Endereço:</label>
+      <input type="text" required />
+    </div>
+    <div>
+      <label>Número:</label>
+      <input type="text" required />
+    </div>
+    <div>
+      <label>Complemento:</label>
+      <input type="text" />
+    </div>
+    <div>
+      <label>Bairro:</label>
+      <input type="text" required />
+    </div>
+    <div>
+      <label>Cidade:</label>
+      <input type="text" required />
+    </div>
+    <div>
+      <label>UF:</label>
+      <select required>
+        <option value="">Selecione</option>
+        <option>SP</option><option>RJ</option><option>MG</option>
+        <!-- outros estados -->
+      </select>
+    </div>
+    <div>
+      <label>CEP:</label>
+      <input type="text" required />
+    </div>
+  </div>
+
+  <h3>Segurança de Acesso</h3>
+  <label>Senha:</label>
+  <input type="password" required />
+
+  <label>Confirmar senha:</label>
+  <input type="password" required />
+
+  <h3>Termos de Aceite</h3>
+  <div class="terms">
+    <label><input type="checkbox" required /> Declaro estar ciente dos termos de uso da plataforma ReAlimentar.</label>
+    <label><input type="checkbox" required /> Permito contato através dos dados fornecidos neste cadastro.</label>
+  </div>
+
+  <button type="submit">Cadastrar</button>
+</div>
+
+<footer>
+  2025-2025 ReAlimentar | Todos os direitos reservados
+</footer>
+
+</body>
+</html>
