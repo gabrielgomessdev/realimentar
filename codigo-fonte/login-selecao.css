@@ -4,13 +4,7 @@ html, body { /* configurações gerais do html e body */
     flex-direction: column;
   }
 
-  * { /* reset de estilo */
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-  }
-
+  
   body { /* corpo do site */
     background-color: #f4f4f4;
     color: #333;
@@ -42,6 +36,7 @@ html, body { /* configurações gerais do html e body */
 
   main { /* corpo principal do site */
     flex: 1;
+    background-color: #8cc7263a
   }
 
   .grid-container { /* container do grid */
@@ -123,11 +118,12 @@ html, body { /* configurações gerais do html e body */
     margin-bottom: 10px;
   }
   .tipos-usuario h3 { /* título da seção de tipos de usuário */
-    background-color: #ff914d;
+    background-color: #8CC726;
     width: 100%;
     padding: 5px;
     border-radius: 8px;
     margin-bottom: 1px;
+    color: white;
     
   }
 
@@ -142,14 +138,14 @@ html, body { /* configurações gerais do html e body */
     flex: 1 1 45%;
     padding: 10px 20px;
     font-size: 16px;
-    background-color: #90ee90;
+    background-color: #8cc7263a;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     color: black;
     gap: 1px;
     margin: 0 auto;
-    width: 90%;
+    width: 95%;
   }
   button:hover { /* efeito de hover no botão de login */
     background-color: #ed5b01;
