@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro - Pessoa Jurídica</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #FFA500;">
+    <a class="navbar-brand" href="#">
+      <img src="34def271-ce89-4014-bb72-62418872ccda.png" height="40" alt="Logo ReAlimentar" />
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Alterna navegação">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Doações</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Minha Conta</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container bg-white mt-5 p-4 rounded shadow">
+    <h2 class="text-center mb-4">Cadastro de Donatário - Pessoa Jurídica</h2>
+
+    <!-- Seção: Dados para Exibição -->
+    <div class="form-section">
+      <h3>Dados para Exibição</h3>
+      <div class="form-group">
+        <label>Upload de imagem:</label>
+        <input type="file" class="form-control-file" />
+      </div>
+      <div class="form-group">
+        <label>Nome fantasia da instituição:</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>Nome de exibição da instituição no site:</label>
+        <input type="text" class="form-control" />
+      </div>
+    </div>
+
+    <!-- Seção: Dados para Registro -->
+    <div class="form-section">
+      <h3>Dados para Registro</h3>
+      <div class="form-group">
+        <label>Razão social:</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>Nome de registro da instituição:</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>CNPJ:</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>Endereço (Logradouro):</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Bairro:</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Número:</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Complemento:</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>CEP:</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Cidade:</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>UF:</label>
+          <select class="form-control">
+            <option value="">Selecione</option>
+            <option>SP</option>
+            <option>RJ</option>
+            <option>MG</option>
+            <!-- outros estados -->
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção: Contato da Instituição -->
+    <div class="form-section">
+      <h3>Contato da Instituição</h3>
+      <div class="form-group">
+        <label>Telefone da instituição:</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>Email principal:</label>
+        <input type="email" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>Email do setor responsável:</label>
+        <input type="email" class="form-control" />
+      </div>
+    </div>
+
+    <!-- Seção: Responsável -->
+    <div class="form-section">
+      <h3>Responsável pelo Cadastro</h3>
+      <div class="form-group">
+        <label>Nome do responsável:</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Função:</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Telefone do responsável:</label>
+          <input type="text" class="form-control" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção: Segurança -->
+    <div class="form-section">
+      <h3>Segurança de Acesso</h3>
+      <div class="form-group">
+        <label>Senha:</label>
+        <input type="password" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>Confirmar senha:</label>
+        <input type="password" class="form-control" />
+      </div>
+    </div>
+
+    <!-- Seção: Termos -->
+    <div class="form-section">
+      <h3>Termos de Aceite</h3>
+      <div class="form-check custom-checkbox">
+        <input class="form-check-input" type="checkbox" required>
+        <label class="form-check-label">Declaro estar de acordo com a exibição do nome fantasia e endereço da instituição a todos os usuários da plataforma.</label>
+      </div>
+      <div class="form-check custom-checkbox">
+        <input class="form-check-input" type="checkbox" required>
+        <label class="form-check-label">Permito que a plataforma e seus usuários entrem em contato através dos telefones e e-mails fornecidos.</label>
+      </div>
+      <div class="form-check custom-checkbox">
+        <input class="form-check-input" type="checkbox" required>
+        <label class="form-check-label">Estou ciente da Lei nº 11.305/2006, que regula a doação de alimentos e a política nacional de resíduos sólidos.</label>
+      </div>
+      <div class="form-check custom-checkbox">
+        <input class="form-check-input" type="checkbox" required>
+        <label class="form-check-label">Estou ciente de que a plataforma limitará a quantidade de doações recebidas num determinado tempo para atender a todos os donatários.</label>
+      </div>
+    </div>
+
+    <!-- Botão -->
+    <button class="btn btn-success btn-block mt-4">Cadastrar</button>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    2025-2025 ReAlimentar | Todos os direitos reservados
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+    integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+    integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
