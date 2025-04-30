@@ -3,14 +3,11 @@
 
 <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="/codigo-fonte/estilo.css">
+    <link rel="stylesheet" href="estilo-doacoes-cadastradas.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="icon" type="image/x-icon" href="img/"> <!--adicionar favicon/icone site aqui-->
-
-    <link rel="stylesheet" href="estilo-doacoes-cadastradas.css"/>
-
+    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/logo.png"> <!--adicionar favicon/icone site aqui-->
     <title>ReAlimentar</title>
 </head>
 
@@ -19,8 +16,8 @@
         <!--menu-->
         <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #8CC726">
             <a class="navbar-brand" href="#">
-                <img src="" width="30" height="30" class="d-inline-block align-top" alt="">
-                ReAlimentar
+                <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="110" height="30" class="d-inline-block align-top" alt="">
+                <!-- ReAlimentar -->
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
                 aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
@@ -29,7 +26,7 @@
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav">
                     <a class="nav-item nav-link" href="index.html">Início
-                        <a class="nav-item nav-link" href="doacoes.html">Doações</a>
+                        <a class="nav-item nav-link disabled" href="#">Doações</a>
                         <a class="nav-item nav-link active" href="minhaconta.html">Minha Conta</a> <span
                             class="sr-only">(Página atual)</span></a>
                     <a class="nav-item nav-link" href="contato.html">Contato</a>
@@ -39,47 +36,246 @@
     </header>
 
     <main>
-        <p class="titulo-pag">Doações Cadastradas</p>
-        <div class="doacao">
-            <img class="foto-doacao" src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação">
-            <div class="descricao">
-                <p class="titulo-doacao">Kit # - Padaria</p>
-                <p class="status">Status: Aguardando verificação da ReAlimentar</p>
-                <div class="acoes">
-                    <button type="button">Editar</button>
-                    <button class="excluir" type="button">Excluir doação</button>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <div class="doacao">
-            <img class="foto-doacao" src="https://foodish-api.com/images/pasta/pasta25.jpg" alt="Imagem da doação">
-            <div class="descricao">
-                <p class="titulo-doacao">Kit 5 - 3 porções de macarronada</p>
-                <p class="status">Status: Aguardando verificação da ReAlimentar</p>
-                <div class="acoes">
-                    <button type="button">Solicitações em aberto</button>
-                    <button class="excluir" type="button">Excluir doação</button>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <div class="doacao">
-            <img class="foto-doacao" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd5sBRt56YUaeN3EO8HtYkPouVUnxvjg6-CA&s" alt="Imagem da doação">
-            <div class="descricao">
-                <p class="titulo-doacao">Kit 9 - Alimentos perecíveis</p>
-                <p class="status">Status: Aguardando entrega ou retirada</p>
-                <div class="acoes">
-                    <button type="button">Solicitações em aberto</button>
-                    <button class="excluir" type="button">Excluir doação</button>
-                </div>
-            </div>
-        </div>
-    </main>
+        <div class="doacadastradas">
+            <h1>Doações cadastradas</h1>
+            <div class="relatorio">
+                <div class="doacao">
+                    <img class="foto-doacao"
+                        src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg"
+                        alt="Imagem da doação">
+                    <div class="descricao">
+                        <p class="titulo-doacao">Kit # - Padaria</p>
+                        <p class="status">Status: Aguardando verificação da ReAlimentar</p>
+                        <div class="acoes">
 
-    <!-- Rodapé -->
+                            <!-- modal -->
+                            <button class="editar" type="button" data-toggle="modal"
+                                data-target="#editar">Editar</button>
+                            <button class="excluir" type="button">Excluir doação</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="doacao">
+                    <img class="foto-doacao" src="https://foodish-api.com/images/pasta/pasta25.jpg"
+                        alt="Imagem da doação">
+                    <div class="descricao">
+                        <p class="titulo-doacao">Kit 5 - 3 porções de macarronada</p>
+                        <p class="status">Status: Aguardando solicitações</p>
+                        <div class="acoes">
+                            <button class="editar" type="button" data-toggle="modal"
+                                data-target="#solicitacoes">Solicitações em aberto</button>
+                            <button class="excluir" type="button">Excluir doação</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="doacao">
+                    <img class="foto-doacao"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd5sBRt56YUaeN3EO8HtYkPouVUnxvjg6-CA&s"
+                        alt="Imagem da doação">
+                    <div class="descricao">
+                        <p class="titulo-doacao">Kit 9 - Alimentos perecíveis</p>
+                        <p class="status">Status: Aguardando entrega ou retirada</p>
+                        <div class="acoes">
+                            <button class="editar" type="button" data-toggle="modal"
+                                data-target="#emandamento">Solicitações em aberto</button>
+                            <button class="excluir" type="button">Excluir doação</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- modal editar -->
+            <div class="modal fade" id="editar" tabindex="-1" role="dialog" aria-labelledby="editar" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editar">Editar doação</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <label>Título:</label>
+                                <input style="width: 70%;" type="text" id="titulo" name="titulo" placeholder="TÍTULO"
+                                    required> <br>
+                                <label>Descrição</label>
+                                <textarea style="width: 70%;" id="descricao" name="descricao" rows="4"
+                                    placeholder="DESCRIÇÃO" required></textarea> <br>
+                                <label>Peso:</label>
+                                <input style="width: 70%;" type="number" id="peso" name="peso" placeholder="PESO"
+                                    required> <br>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" style="background-color: #8CC726; color: white;"
+                                class="btn">Alterar</button>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- modal solicitações em aberto -->
+            <div class="modal fade" id="solicitacoes" tabindex="-1" role="dialog" aria-labelledby="solicitacoes"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="solicitacoes">Solicitações em aberto</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h5 style="text-align: center;">Últimas solicitações:</h5>
+                            <div class="depoimentos">
+                                <div class="depoimentos-container">
+                                    <div class="depoimento">
+                                        <div class="img-depoimento">
+                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
+                                            <div class="info">
+                                                <strong>Nome</strong><br>
+
+                                            </div>
+                                        </div>
+                                        <p>Doação solicitada! <br><span>Cidade: Belo Horizonte-MG</span></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
+                                        class="btn">Aceitar</button>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
+                                        class="btn">Recusar</button><br>
+                                    <span><br>Após o aceite, você terá mais informações do donatário.</span>
+                                </div>
+                            </div>
+                            <hr><!--outra solicitacao-->
+                            <div class="depoimentos">
+                                <div class="depoimentos-container">
+                                    <div class="depoimento">
+                                        <div class="img-depoimento">
+                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
+                                            <div class="info">
+                                                <strong>Nome</strong><br>
+
+                                            </div>
+                                        </div>
+                                        <p>Doação solicitada! <br><span>Cidade: Sabará-MG</span></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
+                                        class="btn">Aceitar</button>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
+                                        class="btn">Recusar</button><br>
+                                    <span><br>Após o aceite, você terá mais informações do donatário.</span>
+                                </div>
+                            </div>
+                            <hr><!--outra solicitacao-->
+                            <div class="depoimentos">
+                                <div class="depoimentos-container">
+                                    <div class="depoimento">
+                                        <div class="img-depoimento">
+                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
+                                            <div class="info">
+                                                <strong>Nome</strong><br>
+
+                                            </div>
+                                        </div>
+                                        <p>Doação solicitada! <br><span>Cidade: Governador Valadares-MG</span></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
+                                        class="btn">Aceitar</button>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
+                                        class="btn">Recusar</button><br>
+                                    <span><br>Após o aceite, você terá mais informações do donatário.</span>
+                                </div>
+                            </div>
+                            <hr>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--modal solicitação em andamento-->
+            <div class="modal fade" id="emandamento" tabindex="-1" role="dialog" aria-labelledby="emandamento"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="emandamento">Solicitações em andamento</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h5 style="text-align: center;">Últimas atualizações:</h5>
+                            <div class="depoimentos">
+                                <div class="depoimentos-container">
+                                    <div class="depoimento">
+                                        <div class="img-depoimento">
+                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
+                                            <div class="info">
+                                                <strong>Nome</strong><br>
+
+                                            </div>
+                                        </div>
+                                        <p>Doação aceita! <br><span>Cidade: Belo Horizonte-MG</span></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn" data-toggle="modal"
+                                    data-target="#info">Instruções de entrega</button> 
+                                    <div class="modal fade" id="info" tabindex="-1" role="dialog" aria-labelledby="info" aria-hidden="true">
+                                        <div class="modal-dialog" role="document">
+                                          <div class="modal-content">
+                                            <div class="modal-header">
+                                              <h5 class="modal-title" id="info">Instruções de entrega</h5>
+                                              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                                <span aria-hidden="true">&times;</span>
+                                              </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div style="text-align: left;">
+                                                <h5>Dados do donatário:</h5> <br>
+                                                <p>Nome completo: </p><br>
+                                                <p>Telefone: </p> <br>
+                                                <p>E-mail: </p> <br>
+                                                <p>Endereço: </p> <br>
+                                                <link rel="stylesheet" href="https://cdn.positus.global/production/resources/robbu/whatsapp-button/whatsapp-button.css">
+                                                    <a id="robbu-whatsapp-button" target="_blank" href="https://api.whatsapp.com/send?phone=55111234567890">
+                                                    <img src="https://cdn.positus.global/production/resources/robbu/whatsapp-button/whatsapp-icon.svg">
+                                                    </a>
+                                                </div>
+                                            </div>                                          
+                                        </div>
+                                        </div>
+                                      </div>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Confirmar entrega</button> 
+                                </div>
+                                <div> <br>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Solicitar voluntário</button>
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Cancelar doação</button>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+    </main> <br> <br> <br>
+
     <footer>
-        <p>Copyright © 2025 ReAlimentar | Todos os direitos reservados.</p>
+        <p style="color: #fff;">Copyright © 2025 ReAlimentar | Todos os direitos reservados. </p>
     </footer>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"

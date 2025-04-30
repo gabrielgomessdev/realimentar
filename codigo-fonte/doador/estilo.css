@@ -1,3 +1,12 @@
+/*paleta de cores
+#8cc726
+#90ee90
+#407a44
+#ff914d
+#ed5b01
+*/
+
+
 .body {
   display: grid;
   grid-gap: 5px;
@@ -122,10 +131,15 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   width: 100px;
   padding: 0.3rem 1rem;
   border-radius: 10px;
-  border: 1px solid #a2a2a2;
-  color: #ffff;
+  border: 1px solid #90ee90;
+  color: #fff;
   background-color: #407a44;
 }
+
+/* .contato-formulario button:hover{
+  background-color: #407a44;
+  color: #ff;
+} */
 
 @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
   .contato {
@@ -292,6 +306,10 @@ footer {
   /* background-color: #8CC726; */
 }
 
+.minhaconta .button:hover {
+  background-color: #8CC726;
+}
+
 @media (max-width:425px) {
   .minhaconta .button {
     width: 130%;
@@ -302,6 +320,11 @@ footer {
   }
 }
 
+.minhaconta input, textarea {
+  padding: 0.3rem;
+  border-radius: 10px;
+  margin-top: 0.4rem;
+}
 
 
 /*cadastro doação perfil doador*/
@@ -315,9 +338,7 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #8CC726;
-  /* background-color: #FF914D; */
-  /* border: 1px solid #000; */
+  background-color: rgba(140, 199, 38, 0.42);
   border-radius: 16px;
   padding: 4rem;
   width: 70%;
@@ -328,7 +349,7 @@ footer {
 
 .doador-formulario label {
   align-self: flex-start;
-  color: #fff;
+  color: #000;
   font-weight: 500;
 }
 
@@ -352,7 +373,7 @@ footer {
 
 .peso-container span {
   margin-left: 0.5rem;
-  color: #fff;
+  color: #000;
 }
 
 .local {
@@ -368,10 +389,13 @@ footer {
   padding: 0.6rem 1.1rem;
   border-radius: 10px;
   border: 1px solid #90ee90;
+  color: #000;
+  background-color: #fff;
+}
+
+.cadastrodoacao button:hover {
+  background-color: #ff914da7;
   color: #fff;
-  background-color: #FF914D;
-  ;
-  /* background-color: #8CC726; */
 }
 
 @media (max-width:350px) {

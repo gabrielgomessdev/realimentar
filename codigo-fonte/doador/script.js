@@ -15,3 +15,15 @@ var elem = document.getElementById('card-title');
         elem.addEventListener('click', function () {
             alert ('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.')
         }, false);
+
+
+var elem = document.getElementById('btnContato');
+        elem.addEventListener('click', function () {
+            alert ('Seu contato foi enviado com sucesso! Em breve te retornaremos.')
+        }, false);
+
+
+function exclusao() {
+    alert("Solicitação concluída, em breve você receberá uma confirmação.");
+    window.location.href = "index.html"
+    }
