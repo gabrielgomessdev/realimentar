@@ -194,6 +194,10 @@ input::placeholder{
     border: 0px;
 }
 
+.modal-body{
+    font-size: 13px;
+}
+
 /* Botão de envio do formulário */
 .enviar{
     width: 30%;
