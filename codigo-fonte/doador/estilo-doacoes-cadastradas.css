@@ -9,24 +9,60 @@ html, body{
 }
 
 body{
-    min-height: 100vh;
     font-family: "Barlow Semi Condensed", sans-serif;
 }
 
-main{
+.depoimentos {
+    text-align: center;
+  }
+  
+  
+  .depoimentos-container {  
+    display: flex;
+    gap: 40px;
+    padding: 20px;
+    flex-direction: column; /*faz a quebra de linha*/
+  }
+  
+  .depoimento {  
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 0 1px #000; /*borda fina*/
+  }
+
+
+  
+.doacadastradas input, textarea {
+    padding: 0.3rem;
+    border-radius: 10px;
+    margin-top: 0.2rem;
+    display: flex;
+    flex-direction: row;
+  }
+
+.doacadastradas > h1{
+    text-align: center;
+    padding-top: 7.5rem;
+  }
+
+.relatorio{
     flex: 1;
     margin: 10% auto;
     border: solid 1px rgb(187, 187, 187);
-    border-radius: 3%;
+    border-radius: 4%;
     width: 60%;
-    background-color: #8cc7263a;
+    background-color: #8cc7261d;
 }
 
+/* 
 .titulo-pag{
     text-align: center;
     font-size: 25px;
     font-weight: 700;
-}
+} */
+
 
 .doacao{
     padding: 10px;
@@ -48,7 +84,7 @@ main{
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 12px;
     margin: auto;
 }
 
@@ -58,6 +94,7 @@ main{
 
 .titulo-doacao{
     font-weight: 600;
+    font-size: 17px;
 }
 
 .status{
@@ -69,8 +106,16 @@ main{
     gap: 13px;
 }
 
-button{
-    font-family: "Barlow Semi Condensed", sans-serif;
+.acoes button {
+    width: 35%;
+    padding: 0.4rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #a2a2a2;
+    color: #ffff;
+    background-color: #FF914D;
+}
+
+/* button{
     font-weight: 450;
     font-size: 13px;
     padding: 5px 10px;
@@ -78,14 +123,16 @@ button{
     cursor: pointer;
     border: solid 1px rgb(187, 187, 187);
     border-radius: 5px;
-}
+} */
 
-button:hover{
+.editar:hover{
     background-color: #8CC726;
+    color: #fff;
 }
 
 .excluir:hover{
-    background-color: #ED5B01;
+    background-color: red;
+    color: #fff;
 }
 
 hr{
@@ -93,59 +140,52 @@ hr{
     border-top: 1px solid #8CC726;
 }
 
-footer{
-    margin: 0;
+footer {
     text-align: center;
-    background-color: rgb(210, 209, 209);
+    position: relative;
+    background-color: #8CC726;
+    margin-bottom: 0;
 }
+  
 
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
 
-    main{
-        width: 80%;
-        border-radius: 10px;
-    }
-
-    .titulo-pag{
-        font-size: 20px;
-    }
+    .doacadastradas > h1{
+        padding-top: 5.5rem;
+      }
 
     .doacao{
         margin: 2%;
         gap: 10px;
+        flex-direction: column;
     }
 
     .foto-doacao{
         margin: auto;
-        max-width: 95px;
-        max-height: 75px;
-        border-radius: 10px;
     }
 
     .descricao{
         gap: 5px;
+        text-align: center;
     }
 
     .titulo-doacao{
-        font-size: 15px;
+        font-size: 18px;
     }
     
     .status{
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .acoes{
         gap: 5px;
+        margin-top: 7px;
     }
 
-    button{
-        font-size: 10px;
-        padding: 2px 3px;
+    .acoes button{
+        width: 50%;
+        font-size: 14px;
     }
-
-    footer{
-        font-size: 9px;
-    }
-
+      
 }
