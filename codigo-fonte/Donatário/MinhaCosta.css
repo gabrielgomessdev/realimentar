@@ -1,0 +1,46 @@
+
+    body {
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: #FFA500;
+    }
+
+    .logo {
+      height: 40px;
+    }
+
+    .nav-link {
+      font-weight: bold;
+      color: black !important;
+    }
+
+    .content-box {
+      background-color: #ddd;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-custom {
+      border-radius: 30px;
+      border: 2px solid #ccc;
+      background-color: white;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .btn-custom:hover {
+      background-color: #eee;
+    }
+
+    footer {
+      background-color: #006400;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
