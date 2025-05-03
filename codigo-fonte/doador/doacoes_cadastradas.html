@@ -7,8 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/logo.png"> <!--adicionar favicon/icone site aqui-->
+    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png">
     <title>ReAlimentar</title>
+    <script>
+        window.onload = function() {
+            let instrucoes = `Seja bem-vindo, usuário!
+Nessa página existem algumas interações para simular o funcionamento real imaginado:
+    - Na primeira doação cadastrada, você pode acessar o menu de edição;
+    - Na segunda, você pode aceitar o pedido de um donatário e ver o status de "aguardando solicitações" atualizar;
+    - Na última, você pode confirmar a entrega.`;
+            alert(instrucoes);
+        };
+    </script>
 </head>
 
 <body>
@@ -16,7 +26,7 @@
         <!--menu-->
         <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #8CC726">
             <a class="navbar-brand" href="#">
-                <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="110" height="30" class="d-inline-block align-top" alt="">
+                <img src="/codigo-fonte/img/letreiro-branco (2).png" width="110" height="30" class="d-inline-block align-top" alt="">
                 <!-- ReAlimentar -->
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
@@ -45,9 +55,9 @@
                         alt="Imagem da doação">
                     <div class="descricao">
                         <p class="titulo-doacao">Kit # - Padaria</p>
-                        <p class="status">Status: Aguardando verificação da ReAlimentar</p>
-                        <div class="acoes">
+                        <p class="status" id="status1">Status: Aguardando verificação da ReAlimentar</p>
 
+                        <div class="acoes" id="botoes1">
                             <!-- modal -->
                             <button class="editar" type="button" data-toggle="modal"
                                 data-target="#editar">Editar</button>
@@ -61,8 +71,9 @@
                         alt="Imagem da doação">
                     <div class="descricao">
                         <p class="titulo-doacao">Kit 5 - 3 porções de macarronada</p>
-                        <p class="status">Status: Aguardando solicitações</p>
-                        <div class="acoes">
+                        <p class="status" id="status2">Status: Aguardando solicitações</p>
+
+                        <div class="acoes" id="botoes2">
                             <button class="editar" type="button" data-toggle="modal"
                                 data-target="#solicitacoes">Solicitações em aberto</button>
                             <button class="excluir" type="button">Excluir doação</button>
@@ -77,10 +88,11 @@
                         alt="Imagem da doação">
                     <div class="descricao">
                         <p class="titulo-doacao">Kit 9 - Alimentos perecíveis</p>
-                        <p class="status">Status: Aguardando entrega ou retirada</p>
-                        <div class="acoes">
+                        <p class="status" id="status3">Status: Aguardando entrega ou retirada</p>
+
+                        <div class="acoes" id="botoes3">
                             <button class="editar" type="button" data-toggle="modal"
-                                data-target="#emandamento">Solicitações em aberto</button>
+                                data-target="#emandamento">Mais opções</button>
                             <button class="excluir" type="button">Excluir doação</button>
                         </div>
                     </div>
@@ -146,7 +158,7 @@
                                 </div>
                                 <div>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn">Aceitar</button>
+                                        class="btn" onclick="aceitarSolicitacao('status2')">Aceitar</button>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;"
                                         class="btn">Recusar</button><br>
                                     <span><br>Após o aceite, você terá mais informações do donatário.</span>
@@ -168,7 +180,7 @@
                                 </div>
                                 <div>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn">Aceitar</button>
+                                        class="btn" onclick="aceitarSolicitacao('status2')">Aceitar</button>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;"
                                         class="btn">Recusar</button><br>
                                     <span><br>Após o aceite, você terá mais informações do donatário.</span>
@@ -190,7 +202,7 @@
                                 </div>
                                 <div>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn">Aceitar</button>
+                                        class="btn" onclick="aceitarSolicitacao('status2')">Aceitar</button>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;"
                                         class="btn">Recusar</button><br>
                                     <span><br>Após o aceite, você terá mais informações do donatário.</span>
@@ -256,7 +268,7 @@
                                         </div>
                                         </div>
                                       </div>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Confirmar entrega</button> 
+                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn" onclick="confirmarEntrega('status3');ocultarBotoes('botoes3')">Confirmar entrega</button> 
                                 </div>
                                 <div> <br>
                                     <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Solicitar voluntário</button>
@@ -287,6 +299,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
         integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
         crossorigin="anonymous"></script>
+    <script src="script-doacoes-cadastradas.js"></script>
 </body>
 
 </html>
