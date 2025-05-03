@@ -4,19 +4,19 @@ body {
 }
 
 h2,
-h3 {
+h3 { /* Títulos do site */
   color: #006400;
 }
 
-.form-section {
+.form-section { /* Seção do formulário */
   margin-top: 30px;
 }
 
-.custom-checkbox label {
+.custom-checkbox label { /* Estilo para o checkbox */
   margin-bottom: 10px;
 }
 
-footer {
+footer { /* Rodapé do site */
   background-color: #006400;
   color: white;
   text-align: center;

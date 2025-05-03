@@ -1,0 +1,66 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Barlow Semi Condensed", sans-serif;;
+  background-color: #8cc7263a !important;
+}
+
+main { /* container principal */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+.d-grid { /* grid para os botões */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  gap: 8px;
+  margin-top: 10px;
+  background-color: #e2e2e2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  font-weight: bold;
+}
+.btn {
+  /* botão de doação */
+  border-color: black !important;
+  background-color: #407a44;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px !important;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  margin: 4px;
+}
+.btn:hover { /* botão de doação */
+  background-color: #ff914d;
+  color: white;
+}
+.btn-out  button { /* botão de sair */
+  
+  background-color: #407a44;
+  color: white;
+  padding: 5px 300px;
+  border-radius: 20px !important;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  margin: 4px;
+}
+.btn-out button:hover { /* botão de sair */
+  background-color: red;
+  color: white;
+}
+footer { /* rodapé */
+  text-align: center;
+  position: relative;
+  background-color: #8CC726;
+  margin-top: auto;
+  color: white;
+}
