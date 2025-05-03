@@ -1,4 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
+
 /* Responsividade */
+
 @media (max-width: 600px) {
   .cabecalho-kit {
     flex-direction: column;
@@ -20,7 +23,7 @@
 /* Estilo compelto da pagina*/
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Barlow Semi Condensed";
   color: #000;
 }
 
@@ -32,31 +35,30 @@ header {
   padding: 0.1rem 2rem;
   border-bottom: 1px solid #ccc;
   background-color: #538b57;
-  border-radius: 20px;
+  position: sticky;
 }
 
 /* Tamanho da logo */
-.logo img {
-  width: 35px;
+
+.navbar-nav .nav-link.active {
+  color: white !important;
+  font-weight: bolder;
 }
 
-/* Listas de navegação */
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
+.navbar-nav .nav-link:hover{
+  color: #ff914d !important;
 }
 
-/* Links da navegação */
-nav a {
-  text-decoration: none;
-  color: #fff;
-  font-size: 0.95rem;
+.navbar-brand img{
+  margin-left: 10px;
 }
 
-/* Efeito de quando passa o mouse */
-nav a:hover {
-  color: #ff914d;
+.nav-item{
+  margin-left: 10px;
+}
+
+.navbar-toggler{
+  margin-right: 10px;
 }
 
 /* Conteúdo principal */
@@ -64,12 +66,8 @@ main {
   text-align: center;
   padding: 3rem 1rem;
   padding-bottom: 80px;
-  margin: 0 0;
-}
-
-h1 {
-  font-size: 2rem;
-  margin-bottom: 3rem;
+  margin-top: 50px;
+  color: #407a44;
 }
 
 /* Painel de doação */
@@ -86,10 +84,10 @@ h1 {
 .painel {
   max-width: 600px;
   margin: 0 auto;
-  border: 1px solid #cccccc00;
+  border: 1px solid #538b57;
   border-radius: 10px;
   padding: 2rem;
-  background-color: #538b57;
+  background-color: #8cc7263a;
 }
 
 /* imagem do painel */
@@ -117,7 +115,7 @@ img.kit {
 .info p {
   flex: 1 1 45%;
   margin: 0.2rem 0;
-  color: #fff;
+  color: #538b57;
   text-align: left;
 }
 
@@ -131,13 +129,14 @@ img.kit {
 
 
 .painel strong {
-  font-size: 1.1rem;
+  font-size: 1.5rem;
+  color: #538b57;
 }
 
 .painel span {
   font-style: italic;
   font-size: 0.95rem;
-  color: #ffb486;
+  color: #ff914d;
 }
 
 .botoes {
@@ -146,11 +145,12 @@ img.kit {
 
 .botoes button {
   background-color: #fff;
-  border: 1px solid #888;
+  border: 1px solid #538b57;
   padding: 0.6rem 1.2rem;
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.3s;
+  color: #407a44;
 }
 
 .botoes button:hover {
@@ -215,7 +215,6 @@ footer {
   font-style: italic;
   color: #fff;
   font-size: 0.9rem;
-  position: fixed;
   background-color: #407a44;
   bottom: 0;
   left: 0;
