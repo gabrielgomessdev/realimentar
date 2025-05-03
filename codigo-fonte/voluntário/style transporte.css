@@ -1,0 +1,229 @@
+/* Responsividade */
+@media (max-width: 600px) {
+  .cabecalho-kit {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info p {
+    flex: none;
+    text-align: center;
+  }
+}
+
+/* Estilo compelto da pagina*/
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #000;
+}
+
+/* Cabeçalho */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.1rem 2rem;
+  border-bottom: 1px solid #ccc;
+  background-color: #538b57;
+  border-radius: 20px;
+}
+
+/* Tamanho da logo */
+.logo img {
+  width: 35px;
+}
+
+/* Listas de navegação */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Links da navegação */
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* Efeito de quando passa o mouse */
+nav a:hover {
+  color: #ff914d;
+}
+
+/* Conteúdo principal */
+main {
+  text-align: center;
+  padding: 3rem 1rem;
+  padding-bottom: 80px;
+  margin: 0 0;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Painel de doação */
+
+.lista-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0 1rem;
+  color: #fff;
+}
+
+
+.painel {
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #cccccc00;
+  border-radius: 10px;
+  padding: 2rem;
+  background-color: #538b57;
+}
+
+/* imagem do painel */
+img.kit {
+  height: 100px;
+  width: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+.conteudokit{
+  text-align: left;
+}
+
+/* informações do conteudo dentro do painel */
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+.info p {
+  flex: 1 1 45%;
+  margin: 0.2rem 0;
+  color: #fff;
+  text-align: left;
+}
+
+/* Agrupamento da imagem + título */
+.cabecalho-kit {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+.painel strong {
+  font-size: 1.1rem;
+}
+
+.painel span {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #ffb486;
+}
+
+.botoes {
+  margin: 2rem 0 1rem;
+}
+
+.botoes button {
+  background-color: #fff;
+  border: 1px solid #888;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.botoes button:hover {
+  background-color: #ff914d;
+  color: #fff;
+  border-color: #ff914d;
+}
+
+/* Overlay inicio do popup */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Mostrar o popup ao clicar */
+.overlay:target {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Janela do popup */
+.popup {
+  background: #fff;
+  width: 90%;
+  max-width: 400px;
+  padding: 20px;
+  margin: 100px auto;
+  border-radius: 10px;
+  position: relative;
+  text-align: center;
+}
+
+.popup a {
+  color: #000;
+}
+
+/* Botão de fechar */
+.fechar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: #aaa;
+}
+
+.fechar:hover {
+  color: #000;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-style: italic;
+  color: #fff;
+  font-size: 0.9rem;
+  position: fixed;
+  background-color: #407a44;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 0.05rem;
+  font-size: 0.7rem;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}

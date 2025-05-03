@@ -4,29 +4,30 @@
 <head>
   <meta charset="UTF-8">
   <title>Doações para Transporte</title>
-  <link rel="stylesheet" href="style2.css">
+  <link rel="stylesheet" href="style transporte.css">
 </head>
 
 <body>
 
   <header>
+    <!-- Cabeçalho de navegação -->
     <div class="logo">
       <img src="img/ReAlimentar - Icone (2).png" alt="Perfil">
     </div>
     <nav>
       <ul>
         <li><a href="#">Início</a></li>
-        <li><a href="#popup1" class="botao">Entregas</a></li>
+        <li><a href="#popup1">Entregas</a></li>
         <div id="popup1" class="overlay">
           <div class="popup">
-            <p><a href="">Doações para transporte</a></p>
-            <p><a href="">Entregas Pendentes</a></p>
-            <p><a href="">Doações entregues</a></p>
+            <p><a href="#">Doações para transporte</a></p>
+            <p><a href="#">Entregas Pendentes</a></p>
+            <p><a href="#">Doações entregues</a></p>
             <a class="fechar" href="#">&times;</a>
           </div>
         </div>
         <li><a href="#">Minha conta</a></li>
-        <li><a href="#">Contato</a></li>
+        <li><a href="contato.html">Contato</a></li>
       </ul>
     </nav>
   </header>
@@ -37,11 +38,11 @@
 
       <!-- Painel de doação individual -->
       <div class="painel">
-        <div>
-          <img src="img/kit açougue.jpg" alt="Imagem do kit" width="100%">
-          <div>
-            <strong>Kit 7 - Açougue</strong><br>
-            <span>Status: Entrega em andamento</span>
+        <div class="cabecalho-kit">
+          <img class="kit" src="img/kit açougue.jpg" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>CARNE MOÍDA</strong><br>
+            <span>Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -56,15 +57,16 @@
         </div>
       </div>
 
+
       <div class="painel">
-        <div>
-          <img src="img/horti-600x300.jpg" alt="Imagem do kit" width="100%">
-          <div>
-            <strong>Kit 8 - Hortifruti</strong><br>
-            <span>Status: Entrega em andamento</span>
+        <div class="cabecalho-kit">
+          <img class="kit" src="img/horti-600x300.jpg" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>LEGUMES E FRUTAS</strong><br>
+            <span>Status: Aguardando entrega</span>
           </div>
         </div>
-        <div>
+        <div class="info">
           <p>Retirar em: Juiz de Fora - MG</p>
           <p>Entregar em: Santos Dumont - MG</p>
           <p>Cubagem: 0,015 m³</p>
@@ -75,9 +77,31 @@
           <button>Aceitar</button>
         </div>
       </div>
+
+      <div class="painel">
+        <div class="cabecalho-kit">
+          <img class="kit" src="" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>PÃES E BOLOS</strong><br>
+            <span>Status: Aguardando entrega</span>
+          </div>
+        </div>
+        <div class="info">
+          <p>Retirar em: Juiz de Fora - MG</p>
+          <p>Entregar em: Santos Dumont - MG</p>
+          <p>Cubagem: 0,015 m³</p>
+          <p>Peso total: 5 kg</p>
+        </div>
+        <div class="botoes">
+          <button>Instruções de entrega</button>
+          <button>Aceitar</button>
+        </div>
+      </div>
+
     </section>
   </main>
   <br>
+  <!-- Rodapé -->
   <footer>
     <p>2025-2025 ReAlimentar | Todos os direitos reservados</p>
   </footer>
