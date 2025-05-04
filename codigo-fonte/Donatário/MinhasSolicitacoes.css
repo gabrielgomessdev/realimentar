@@ -65,6 +65,7 @@ body {
   border-radius: 8px;
   margin-bottom: 80px;
   margin-left: 30px;
+  margin-top: 20px ;
 }
 
 .img button {
@@ -77,7 +78,7 @@ body {
 
 
 .card.mb-3 {
-  max-width: 540px;
+  width: 60%;
   margin: auto;
   border-radius: 5px;
   background-color: #8cc7263a;

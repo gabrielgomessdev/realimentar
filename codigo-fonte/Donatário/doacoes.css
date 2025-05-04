@@ -45,19 +45,19 @@ header {
   font-weight: bolder;
 }
 
-.navbar-nav .nav-link:hover{
+.navbar-nav .nav-link:hover {
   color: #ff914d !important;
 }
 
-.navbar-brand img{
+.navbar-brand img {
   margin-left: 10px;
 }
 
-.nav-item{
+.nav-item {
   margin-left: 10px;
 }
 
-.navbar-toggler{
+.navbar-toggler {
   margin-right: 10px;
 }
 
@@ -81,30 +81,34 @@ main {
 }
 
 
+
 .painel {
-  max-width: 600px;
+  /* painel de doação */
+  width: 60%;
   margin: 0 auto;
   border: 1px solid #538b57;
   border-radius: 10px;
-  padding: 2rem;
+  padding: 40px 20px;
   background-color: #8cc7263a;
+
 }
 
 /* imagem do painel */
 img.kit {
-  height: 100px;
-  width: 100px;
+  height: 150px;
+  width: 150px;
   object-fit: cover;
   border-radius: 8px;
   margin-right: 1rem;
 }
+
 .lista {
   color: #538b57;
   text-align: start;
 }
 
 
-.conteudokit{
+.conteudokit {
   text-align: left;
 }
 
@@ -130,6 +134,7 @@ img.kit {
   align-items: center;
   margin-bottom: 1rem;
 }
+
 .subtitulo {
   font-size: 1.2rem;
   color: #538b57;
@@ -220,18 +225,8 @@ img.kit {
 /* Rodapé */
 footer {
   text-align: center;
-  margin-top: auto !important;
-  font-style: italic;
+  margin-top: auto;
+  background-color: #538b57;
   color: #fff;
-  font-size: 0.9rem;
-  background-color: #407a44;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  padding: 0.05rem;
-  font-size: 0.7rem;
-  color: #fff;
-  margin: 0;
-  padding: 0;
+  padding: 1rem;
 }
