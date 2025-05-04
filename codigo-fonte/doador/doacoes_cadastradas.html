@@ -15,7 +15,8 @@
 Nessa página existem algumas interações para simular o funcionamento real imaginado:
     - Na primeira doação cadastrada, você pode acessar o menu de edição;
     - Na segunda, você pode aceitar o pedido de um donatário e ver o status de "aguardando solicitações" atualizar;
-    - Na última, você pode confirmar a entrega.`;
+    - Na última, você pode confirmar a entrega;
+    - Também é possível excluir alguma delas.`;
             alert(instrucoes);
         };
     </script>
@@ -36,8 +37,8 @@ Nessa página existem algumas interações para simular o funcionamento real ima
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav ml-auto">
                     <a class="nav-item nav-link" href="index.html">Início
-                    <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
-                    <a class="nav-item nav-link active" href="minhaconta.html">Minha Conta</a><span class="sr-only">(Página atual)</span></a>
+                    <a class="nav-item nav-link active" href="#">Doações Cadastradas</a><span class="sr-only">(Página atual)</span></a>
+                    <a class="nav-item nav-link" href="minhaconta.html">Minha Conta</a>
                     <a class="nav-item nav-link" href="contato.html">Contato</a>
                 </div>
             </div>
@@ -47,56 +48,115 @@ Nessa página existem algumas interações para simular o funcionamento real ima
     <main>
         <div class="doacadastradas">
             <h1>Doações cadastradas</h1>
-            <div class="relatorio">
-                <div class="doacao">
-                    <img class="foto-doacao"
+            
+            <div class="doacao" id="doacao1">
+                <img class="foto-doacao"
                         src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg"
                         alt="Imagem da doação">
-                    <div class="descricao">
-                        <p class="titulo-doacao">Kit # - Padaria</p>
-                        <p class="status" id="status1">Status: Aguardando verificação da ReAlimentar</p>
+                <div class="descricao">
+                    <p class="titulo-doacao">Kit # - Padaria</p>
+                    <p class="status" id="status1">Status: Aguardando verificação da ReAlimentar</p>
 
-                        <div class="acoes" id="botoes1">
-                            <!-- modal -->
-                            <button class="editar" type="button" data-toggle="modal"
+                    <div class="acoes" id="botoes1">
+                        <!-- modal -->
+                        <button class="editar" type="button" data-toggle="modal"
                                 data-target="#editar">Editar</button>
-                            <button class="excluir" type="button">Excluir doação</button>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="doacao">
-                    <img class="foto-doacao" src="https://foodish-api.com/images/pasta/pasta25.jpg"
-                        alt="Imagem da doação">
-                    <div class="descricao">
-                        <p class="titulo-doacao">Kit 5 - 3 porções de macarronada</p>
-                        <p class="status" id="status2">Status: Aguardando solicitações</p>
-
-                        <div class="acoes" id="botoes2">
-                            <button class="editar" type="button" data-toggle="modal"
-                                data-target="#solicitacoes">Solicitações em aberto</button>
-                            <button class="excluir" type="button">Excluir doação</button>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-
-                <div class="doacao">
-                    <img class="foto-doacao"
-                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd5sBRt56YUaeN3EO8HtYkPouVUnxvjg6-CA&s"
-                        alt="Imagem da doação">
-                    <div class="descricao">
-                        <p class="titulo-doacao">Kit 9 - Alimentos perecíveis</p>
-                        <p class="status" id="status3">Status: Aguardando entrega ou retirada</p>
-
-                        <div class="acoes" id="botoes3">
-                            <button class="editar" type="button" data-toggle="modal"
-                                data-target="#emandamento">Mais opções</button>
-                            <button class="excluir" type="button">Excluir doação</button>
-                        </div>
+                        <button class="excluir" type="button" data-toggle="modal" data-target="#exclusao1">Excluir doação</button>
                     </div>
                 </div>
             </div>
+            
+            <div class="doacao" id="doacao2">
+                <img class="foto-doacao" src="https://foodish-api.com/images/pasta/pasta25.jpg"
+                        alt="Imagem da doação">
+                <div class="descricao">
+                    <p class="titulo-doacao">Kit 5 - 3 porções de macarronada</p>
+                    <p class="status" id="status2">Status: Aguardando solicitações</p>
+
+                    <div class="acoes" id="botoes2">
+                        <button class="editar" type="button" data-toggle="modal"
+                                data-target="#solicitacoes">Solicitações em aberto</button>
+                        <button class="excluir" type="button" data-toggle="modal" data-target="#exclusao2">Excluir doação</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doacao" id="doacao3">
+                <img class="foto-doacao"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd5sBRt56YUaeN3EO8HtYkPouVUnxvjg6-CA&s"
+                        alt="Imagem da doação">
+                <div class="descricao">
+                    <p class="titulo-doacao">Kit 9 - Alimentos perecíveis</p>
+                    <p class="status" id="status3">Status: Aguardando entrega ou retirada</p>
+
+                    <div class="acoes" id="botoes3">
+                        <button class="editar" type="button" data-toggle="modal"
+                                data-target="#emandamento">Mais opções</button>
+                        <button class="excluir" type="button" data-toggle="modal" data-target="#exclusao3">Excluir doação</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- modais excluir doação -->
+            <div class="modal fade" id="exclusao1" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="exclusao">Excluir doação</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                      Deseja proseguir com a exclusão da doação? Ela não ficará mais disponível para os usuários da plataforma.
+                    </div>
+                    <div class="modal-footer">
+                      <button id="fechar-exclusao" type="button" class="btn btn-primary" data-dismiss="modal">Fechar</button>
+                      <button onclick="excluirDoacao('doacao1')" type="submit" class="btn btn-danger">Excluir</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="modal fade" id="exclusao2" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="exclusao">Excluir doação</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                      Deseja proseguir com a exclusão da doação? Ela não ficará mais disponível para os usuários da plataforma.
+                    </div>
+                    <div class="modal-footer">
+                      <button id="fechar-exclusao" type="button" class="btn btn-primary" data-dismiss="modal">Fechar</button>
+                      <button onclick="excluirDoacao('doacao2')" type="submit" class="btn btn-danger">Excluir</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="modal fade" id="exclusao3" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="exclusao">Excluir doação</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                      Deseja proseguir com a exclusão da doação? Ela não ficará mais disponível para os usuários da plataforma.
+                    </div>
+                    <div class="modal-footer">
+                      <button id="fechar-exclusao" type="button" class="btn btn-primary" data-dismiss="modal">Fechar</button>
+                      <button onclick="excluirDoacao('doacao3')" type="submit" class="btn btn-danger">Excluir</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
             <!-- modal editar -->
             <div class="modal fade" id="editar" tabindex="-1" role="dialog" aria-labelledby="editar" aria-hidden="true">
@@ -280,10 +340,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                 </div>
 
             </div>
-
-
-
-    </main> <br> <br> <br>
+    </main>
 
     <footer>
         <p style="color: #fff;">Copyright © 2025 ReAlimentar | Todos os direitos reservados. </p>
