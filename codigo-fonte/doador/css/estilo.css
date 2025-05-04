@@ -34,6 +34,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .doacoes h1{
   color: #538b57;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 /*ods*/
@@ -42,6 +45,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   text-align: center;
   background-color: #8CC726;
   padding: 1rem;
+}
+
+.ods h2 {
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .ods img {
@@ -54,6 +62,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 .depoimentos h2 {
   text-align: center;
   color: #538b57;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 
@@ -117,6 +127,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .contato>h2 {
   font-size: 46px;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .contato-formulario {
@@ -218,6 +230,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 .principios h2 {
   text-align: center;
   color: #538b57;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 .principios-container{ 
@@ -266,7 +281,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 @media (max-width: 425px) {
   .principios img {
-    margin-left: 18%;
+    margin-left: 10%;
   }
 }
 
@@ -307,6 +322,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 .sobrenos h2 {  
   margin-bottom: 2rem;
   color:#538b57;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .sobrenos .conteudo {  /*deixando em coluna em telas menores*/
@@ -381,6 +398,7 @@ footer {
   text-align: center;
   padding-top: 5.5rem;
   color: #538b57;
+
 }
 
 .minhaconta .menu {
@@ -398,7 +416,7 @@ footer {
 
 .minhaconta .button {
   text-align: center;
-  width: 450px;
+  width: 300px;
   padding: 0.5rem 1.1rem;
   border-radius: 15px;
   border: 1px solid #90ee90;
@@ -418,7 +436,7 @@ footer {
   }
 
   .minhaconta .menu {
-    width: 60%;
+    width: 100%;
   }
 }
 
@@ -434,6 +452,9 @@ footer {
 .cadastrodoacao > h1{
   text-align: center;
   padding-top: 7.5rem;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 .doador-formulario {
