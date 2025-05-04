@@ -1,13 +1,3 @@
-/*paleta de cores
-#8cc726
-#90ee90
-#407a44
-#ff914d
-#ed5b01
-*/
-
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
-
 .body {
   display: grid;
   grid-gap: 5px;
@@ -19,8 +9,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  font-family: "Barlow Semi Condensed";
-  }
+}
 
 
 /*inicio pagina inicial*/
@@ -31,9 +20,6 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   text-align: center;
 }
 
-.doacoes h1{
-  color: #538b57;
-}
 
 /*ods*/
 
@@ -50,9 +36,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*depoimentos*/
 
-.depoimentos h2 {
+.depoimentos {
   text-align: center;
-  color: #538b57;
 }
 
 
@@ -137,16 +122,42 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   width: 100px;
   padding: 0.3rem 1rem;
   border-radius: 10px;
-  border: 1px solid #90ee90;
-  color: #fff;
-  background-color: #407a44;
-  text-decoration: none;
+  border: 1px solid #a2a2a2;
+  color: #ffff;
+  background-color: #407a44;;
 }
 
-/* .contato-formulario button:hover{
-  background-color: #407a44;
-  color: #ff;
-} */
+/* Princípios */
+.principios {
+  text-align: center;
+}
+
+.principios-container{ 
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap; /*faz a quebra de linha*/
+}
+
+.principio-detail{
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 1px #000; /*borda fina*/
+
+}
+
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+}
 
 @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
   .contato {
@@ -191,7 +202,6 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
-  text-decoration: none;
 }
 
 #iframe {
@@ -255,8 +265,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 footer {
   text-align: center;
   position: relative;
-  background-color: #538b57;
-  padding: 5px;
+  background-color: #8CC726;
+  margin-bottom: 0;
 }
 
 
@@ -286,17 +296,18 @@ footer {
 .minhaconta > h1{
   text-align: center;
   padding-top: 5.5rem;
-  color: #538b57;
 }
 
 .minhaconta .menu {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color:#8cc7263a;
+  /* background-color: #e4e0e0; */
+  /* background-color: #FF914D; */
+  border: 1px solid #000;
   border-radius: 16px;
   padding: 3rem;
-  max-width: 50%;
+  width: 50%;
   margin: 0 auto; /* pra centralizar na tela */
   gap: 1rem;
   box-sizing: border-box;
@@ -304,35 +315,25 @@ footer {
 
 .minhaconta .button {
   text-align: center;
-  width: 450px;
+  width: 250px;
   padding: 0.5rem 1.1rem;
-  border-radius: 15px;
-  border: 1px solid #90ee90;
-  color: #000;
-  background-color: #fff;
-  text-decoration: none;
-}
-
-.minhaconta .button:hover {
-  background-color: #FF914D;
+  border-radius: 10px;
+  border: 1px solid #fff;
   color: #fff;
+  background-color: #FF914D;
+  /* background-color: #8CC726; */
 }
 
-@media (max-width:768px) {
+@media (max-width:425px) {
   .minhaconta .button {
-    width: 120%;
+    width: 130%;
   }
 
   .minhaconta .menu {
-    width: 60%;
+    width: 70%;
   }
 }
 
-.minhaconta input, textarea {
-  padding: 0.3rem;
-  border-radius: 10px;
-  margin-top: 0.4rem;
-}
 
 
 /*cadastro doação perfil doador*/
@@ -346,7 +347,9 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #8cc7263a;
+  /*background-color: #eae9e9;*/
+  /* background-color: #FF914D; */
+  border: 1px solid #000;
   border-radius: 16px;
   padding: 4rem;
   width: 70%;
@@ -396,15 +399,10 @@ footer {
   width: 200px;
   padding: 0.6rem 1.1rem;
   border-radius: 10px;
-  border: 1px solid #90ee90;
-  color: #000;
-  background-color: #fff;
-  text-decoration: none;
-}
-
-.cadastrodoacao button:hover {
-  background-color: #ff914da7;
+  border: 1px solid #fff;
   color: #fff;
+  background-color: #FF914D;
+  /* background-color: #8CC726; */
 }
 
 @media (max-width:350px) {
@@ -449,5 +447,4 @@ footer {
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
-  text-decoration: none;
 }
