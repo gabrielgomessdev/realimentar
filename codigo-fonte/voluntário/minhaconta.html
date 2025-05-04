@@ -57,61 +57,62 @@
         <button type="button" class="button" data-toggle="modal" data-target="#depoimento">
           Realizar depoimento
         </button>
-        <div class="modal fade" id="depoimento" tabindex="-1" role="dialog" aria-labelledby="depoimento"
-          aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="depoimento">Realizar depoimento</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <form>
-                  <p>Digite seu depoimento:</p>
-                  <textarea style="width: 80%;" id="descricao" name="descricao" rows="5" placeholder="Digite aqui"
-                    required></textarea>
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
-                <button type="submit" class="btn btn-primary">Enviar</button>
-              </div>
-              </form>
-            </div>
-          </div>
-        </div>
         <!-- Excluir conta modal -->
         <button type="button" class="button" data-toggle="modal" data-target="#exclusao"
           style="margin-bottom: 0.5rem; margin-top: 0.5rem;">
           Solicitar exclusão de conta
         </button>
-
-        <div class="modal fade" id="exclusao" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="exclusao">Solicitar exclusão</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                Deseja proseguir com a solicitação? Nossa equipe te retornará em até 24 horas com a confirmação.
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
-                <button onclick="exclusao()" type="submit" class="btn btn-primary">Solicitar</button>
-              </div>
-            </div>
-          </div>
-        </div>
         <a class="btn btn-outline-dark" href="login.html">
           <img src="img/logout.png" alt="Sair" width="20px"> Sair
         </a>
       </div>
-    </section>
 
+      <!-- Inicio das divs modals -->
+      <div class="modal fade" id="exclusao" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exclusao">Solicitar exclusão</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              Deseja proseguir com a solicitação? Nossa equipe te retornará em até 24 horas com a confirmação.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+              <button onclick="exclusao()" type="submit" class="btn btn-primary">Solicitar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade" id="depoimento" tabindex="-1" role="dialog" aria-labelledby="depoimento"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="depoimento">Realizar depoimento</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form>
+                <p>Digite seu depoimento:</p>
+                <textarea style="width: 80%;" id="descricao" name="descricao" rows="5" placeholder="Digite aqui"
+                  required></textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+              <button type="submit" class="btn btn-primary">Enviar</button>
+            </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    
     <!-- Modal: Alterar cadastro -->
     <div class="modal fade" id="alterarcadastro" tabindex="-1" role="dialog" aria-labelledby="alterarcadastroLabel"
       aria-hidden="true">
