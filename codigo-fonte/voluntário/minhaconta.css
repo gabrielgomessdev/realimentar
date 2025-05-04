@@ -39,7 +39,7 @@ header {
 
 .navbar-nav .nav-link.active {
   color: white !important;
-  font-weight: bolder;
+  font-weight: bold;
 }
 
 .navbar-nav .nav-link:hover {
@@ -69,7 +69,6 @@ nav ul {
 nav a {
   text-decoration: none;
   color: #fff;
-  font-weight: bold;
 }
 
 nav a:focus, button:focus {
@@ -139,6 +138,10 @@ h1 {
 .botoes a img {
   margin-right: 5px;
   vertical-align: middle;
+}
+
+.modal-body{
+  text-align: left;
 }
 
 /* FOOTER */
