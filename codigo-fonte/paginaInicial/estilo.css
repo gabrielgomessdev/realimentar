@@ -14,6 +14,15 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   min-height: 100%;
 }
 
+.navbar-nav .nav-link.active {
+  color: white !important;
+  font-weight: bolder;
+}
+
+.navbar-nav .nav-link:hover{
+  color: #ff914d !important;
+}
+
 
 /*inicio pagina inicial*/
 
@@ -21,6 +30,12 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .doacoes {
   text-align: center;
+}
+
+.doacoes h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 
@@ -32,6 +47,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   padding: 1rem;
 }
 
+.ods h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
 .ods img {
   border-radius: 10px;
 }
@@ -39,8 +59,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*depoimentos*/
 
-.depoimentos {
+.depoimentos h2 {
   text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 
@@ -104,6 +127,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .contato>h2 {
   font-size: 46px;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .contato-formulario {
@@ -165,6 +190,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 .principios h2 {
   text-align: center;
   color: #538b57;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 .principios-container{ 
@@ -254,6 +282,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 .sobrenos h2 {  
   margin-bottom: 2rem;
   color: #fff;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 .sobrenos .conteudo {  /*deixando em coluna em telas menores*/
