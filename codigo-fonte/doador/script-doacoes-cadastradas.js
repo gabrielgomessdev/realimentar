@@ -16,12 +16,3 @@ function excluirDoacao(doacaoId) {
     alert('Doação excluida com sucesso!')
     document.getElementById(doacaoId).style.display = 'none';
 }
-
-window.onload = function() {
-    let instrucoes = `Seja bem-vindo, usuário!
-Nessa página existem algumas interações para simular o funcionamento real imaginado:
-        - Na primeira doação cadastrada, você pode acessar o menu de edição;
-        - Na segunda, você pode aceitar o pedido de um donatário e ver o status de "aguardando solicitações" atualizar;
-        - Na última, você pode confirmar a entrega.`;
-    alert(instrucoes);
-};

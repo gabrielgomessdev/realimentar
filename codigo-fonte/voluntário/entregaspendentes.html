@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Entregas Pendentes</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <link rel="stylesheet" href="entregaspendentes.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body style="background-color: #f0eded">
+  <header>
+    <!-- Cabeçalho de navegação -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #538b57">
+      <a class="navbar-brand" href="#">
+        <img src="img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top" alt="">
+        <!-- ReAlimentar -->
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
+        aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav ml-auto">
+          <a class="nav-item nav-link" href="index.html">Início</a>
+          <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
+          <a class="nav-item nav-link" href="minhaconta.html">Minha conta</a>
+            <a class="nav-item nav-link active" href="#popup1">Entregas</a>
+            <div id="popup1" class="overlay">
+              <div class="popup">
+                <p><a href="doaçõesParaTransporte.html">Doações para transporte</a></p>
+                <p><a href="entregaspendentes.html">Entregas pendentes</a></p>
+                <p><a href="doaçõesentregues.html">Doações entregues</a></p>
+                <a class="fechar" href="#">&times;</a>
+              </div>
+            </div>
+            <span class="sr-only">(Página atual)</span>
+          <a class="nav-item nav-link" href="contato.html">Contato</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Entregas pendentes</h1>
+    <br>
+    <br>
+    <section class="lista-painel">
+
+      <!-- Painel de doação individual -->
+      <div class="painel">
+        <div class="cabecalho-kit">
+          <img class="kit" src="img/AÇOGUE.jpg" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>Carne moída</strong><br>
+            <span>Status: Entrega em andamento</span>
+          </div>
+        </div>
+        <div class="info">
+          <p>Retirar em: Belo Horizonte - MG</p>
+          <p>Entregar em: Contagem - MG</p>
+          <p>Cubagem: 0,020 m³</p>
+          <p>Peso total: 7 kg</p>
+        </div>
+        <div class="botoes">
+          <button>Confirmar entrega</button>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="cabecalho-kit">
+          <img class="kit" src="img/HORTIFRUTI.jpg" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>Legumes e frutas</strong><br>
+            <span>Status: Entrega em andamento</span>
+          </div>
+        </div>
+        <div class="info">
+          <p>Retirar em: Belo Horizonte - MG</p>
+          <p>Entregar em: Contagem - MG</p>
+          <p>Cubagem: 0,020 m³</p>
+          <p>Peso total: 7 kg</p>
+        </div>
+        <div class="botoes">
+          <button>Confirmar entrega</button>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="cabecalho-kit">
+          <img class="kit" src="img/PADARIA.jpg" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>Pães e bolos</strong><br>
+            <span>Status: Entrega em andamento</span>
+          </div>
+        </div>
+        <div class="info">
+          <p>Retirar em: Belo Horizonte - MG</p>
+          <p>Entregar em: Contagem - MG</p>
+          <p>Cubagem: 0,020 m³</p>
+          <p>Peso total: 7 kg</p>
+        </div>
+        <div class="botoes">
+          <button>Confirmar entrega</button>
+        </div>
+      </div>
+
+      
+
+    </section>
+  </main>
+  <!-- Rodapé -->
+  <footer>
+    Copyright © 2025 ReAlimentar | Todos os direitos reservados.
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+    integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+    integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+    crossorigin="anonymous"></script>
+</body>
+</html>
