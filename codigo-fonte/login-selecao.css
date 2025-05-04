@@ -2,12 +2,21 @@ html, body { /* configurações gerais do html e body */
     height: 100%;
     display: flex;
     flex-direction: column;
+    font-family: "Barlow Semi Condensed", sans-serif;
   }
-
+  
   
   body { /* corpo do site */
-    background-color: #f4f4f4;
+    background-color: #f0eded70;
     color: #333;
+  }
+  .navbar-nav .nav-link.active {
+    color: white !important;
+    font-weight: bolder;
+  }
+  
+  .navbar-nav .nav-link:hover{
+    color: #ff914d !important;
   }
 
   
@@ -36,7 +45,7 @@ html, body { /* configurações gerais do html e body */
 
   main { /* corpo principal do site */
     flex: 1;
-    background-color: #8cc7263a
+    background-color: #f0eded70;
   }
 
   .grid-container { /* container do grid */
@@ -48,39 +57,48 @@ html, body { /* configurações gerais do html e body */
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     overflow: hidden;
+    background-color: #8cc7263a;
+    border: 1px solid #538b57;
   }
 
   .grid-item { /* item do grid */
     padding: 20px;
     display: flex;
     flex-direction: column; 
+    
+  }
+  .tipos-usuario {
+    background-color: transparent !important;
   }
 
   .divider { /* divisor entre os dois lados do grid */
-    background-color: #ccc;
+    background-color: #538b57;
   }
 
   h2 {  /* título da página */
     text-align: center;
     margin-bottom: 20px;
-    color: black;
+    color: #538b57 !important;
   }
 
   form { /* formulário de login */
     display: flex;
     flex-direction: column;
     
+    
   }
   
 
   label { /* rótulo dos campos do formulário */
     margin: 10px 0 5px;
+    color: #538b57;
+    
   }
 
   input { /* campos de entrada do formulário */
     padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid #538b57;
+    border-radius: 10px;
   }
 
   .esqueci { /* link para recuperação de senha */
@@ -90,7 +108,7 @@ html, body { /* configurações gerais do html e body */
 
   .esqueci a { /* estilo do link de recuperação de senha */
     text-decoration: none;
-    color:  rgb(41, 160, 230);
+    color:  #ff914d;
   }
 
   button { /* botão de login */
@@ -98,8 +116,8 @@ html, body { /* configurações gerais do html e body */
     padding: 10px;
     background-color: #407a44;
     color: white;
-    border: none;
-    border-radius: 4px;
+    border: 1px solid #538b57;
+    border-radius: 10px !important;
     cursor: pointer;
   }
 
@@ -110,22 +128,23 @@ html, body { /* configurações gerais do html e body */
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     text-align: center;
-    border: #ddd 1px solid;
+    border:  1px solid #538b57;
   }
 
   .tipos-usuario p { /* descrição dos tipos de usuário */
     font-weight: bold;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
+    color: #538b57;
   }
   .tipos-usuario h3 { /* título da seção de tipos de usuário */
-    background-color: #8CC726;
     width: 100%;
     padding: 5px;
     border-radius: 8px;
     margin-bottom: 1px;
-    color: white;
+    color: #538b57;
     
   }
+  
 
   .opcoes { /* opções de login */
     display: flex;
@@ -138,23 +157,24 @@ html, body { /* configurações gerais do html e body */
     flex: 1 1 45%;
     padding: 10px 20px;
     font-size: 16px;
-    background-color: #8cc7263a;
-    border: none;
-    border-radius: 5px;
+    background-color: #f0eded70;
+    border: 1px solid #538b57;
+    border-radius: 10px;
     cursor: pointer;
-    color: black;
+    color: #538b57;
     gap: 1px;
     margin: 0 auto;
     width: 95%;
   }
   button:hover { /* efeito de hover no botão de login */
-    background-color: #ed5b01;
+    background-color: #ff914d;
+    color: white;
   }
 
   footer {
     text-align: center;
     position: relative;
-    background-color: #8CC726;
+    background-color: #538b57;
     margin-bottom: 0;
     margin-top: auto;
     color: white;
