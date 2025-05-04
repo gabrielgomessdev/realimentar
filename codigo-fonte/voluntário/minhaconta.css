@@ -149,9 +149,8 @@ footer {
   text-align: center;
   font-style: italic;
   color: #fff;
-  font-size: 0.9rem;
   background-color: #407a44;
-  padding: 1rem;
+  padding: 5px;
   margin-top: auto;
   position: relative;
 }
