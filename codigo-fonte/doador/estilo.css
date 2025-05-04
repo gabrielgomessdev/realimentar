@@ -181,11 +181,23 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*redistribuição*/
 
-.redis {
+/* .redis {
   text-align: center;
 }
 
-#btnVideo {  /*arrumando o botão*/
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+  margin: 15px;
+}
+
+#btnVideo {  
   width: 200px;
   padding: 0.6rem 1rem;
   border-radius: 10px;
@@ -200,6 +212,86 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   flex-direction: column;
   padding-top: 1rem;
   align-items: center;
+} */
+
+ /* Princípios */
+.principios h2 {
+  text-align: center;
+  color: #538b57;
+}
+
+.principios-container{ 
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap; /*faz a quebra de linha*/
+}
+
+.principio-detail{
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 1px #000; /*borda fina*/
+
+}
+
+@media (min-width: 768px) { /*dividir a linha em dois card para telas maiores*/
+  .principio-detail {
+    width: calc(50% - 20px);
+  }
+}
+
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+}
+
+.principios img {
+  margin-left: 38%;
+  width: 300px;
+}
+
+@media (max-width: 768px) {
+  .principios img {
+    margin-left: 28%;
+  }
+}
+
+@media (max-width: 425px) {
+  .principios img {
+    margin-left: 18%;
+  }
+}
+
+#btnVideo {  /*arrumando o botão*/
+  width: 200px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #a2a2a2;
+  color: #ffff;
+  background-color: #FF914D;
+  margin: auto;
+}
+
+#iframe {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  align-items: center;
+  margin: auto;
+}
+
+@media (max-width: 425px) {
+  #iframe {
+    width: 30%;
+  }
 }
 
 
@@ -214,6 +306,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .sobrenos h2 {  
   margin-bottom: 2rem;
+  color:#538b57;
 }
 
 .sobrenos .conteudo {  /*deixando em coluna em telas menores*/
