@@ -43,6 +43,7 @@ body{
   }
 
 .doacadastradas > h1{
+    color: #538b57;
     text-align: center;
     padding-top: 7.5rem;
   }
@@ -139,13 +140,19 @@ hr{
     border-top: 1px solid #8CC726;
 }
 
-footer {
+footer{
+    padding: 7px 0;
+    display: flex;
+    margin: 0;
+    align-items: center;
     text-align: center;
-    position: relative;
-    background-color: #8CC726;
-    margin-bottom: 0;
+    background-color: #538b57;
+    color: white;
 }
-  
+
+footer p{
+    margin: 0;
+}
 
 
 @media (max-width: 800px) {
