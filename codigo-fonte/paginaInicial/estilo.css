@@ -127,6 +127,38 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   background-color: #407a44;;
 }
 
+/* Princípios */
+.principios {
+  text-align: center;
+}
+
+.principios-container{ 
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap; /*faz a quebra de linha*/
+}
+
+.principio-detail{
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 1px #000; /*borda fina*/
+
+}
+
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+}
+
 @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
   .contato {
     gap: 8rem;
