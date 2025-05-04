@@ -18,6 +18,15 @@ body {
   background-color: #f0eded;
 }
 
+.navbar-nav .nav-link.active {
+  color: white !important;
+  font-weight: bolder;
+}
+
+.navbar-nav .nav-link:hover{
+  color: #ff914d !important;
+}
+
 
 
 /* MAIN */

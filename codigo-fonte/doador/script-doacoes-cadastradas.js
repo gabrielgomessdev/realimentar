@@ -12,6 +12,10 @@ function aceitarSolicitacao(statusId) {
     document.getElementById(statusId).textContent = "Status: Aguardando entrega ou retirada"
 }
 
+function excluirDoacao(doacaoId) {
+    alert('Doação excluida com sucesso!')
+    document.getElementById(doacaoId).style.display = 'none';
+}
 
 window.onload = function() {
     let instrucoes = `Seja bem-vindo, usuário!
