@@ -1,0 +1,102 @@
+html,
+body {
+
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  background-color: #f0eded70;
+}
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: auto;
+}
+.navbar-nav .nav-link.active {
+    color: white !important;
+    font-weight: bolder;
+  }
+  
+  .navbar-nav .nav-link:hover{
+    color: #ff914d !important;
+  }
+  .text-center {
+    color: #538b57;
+    margin-bottom: 20px;
+    margin-top: 20px;
+  }
+  .filtro-btn {
+    /* botão de filtro */
+    background-color: #fff;
+    color: #538b57;
+    border: 1px solid #538b57;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 20px;
+    margin-left: 90%;
+  }
+    .filtro-btn:hover {
+        background-color: #ff914d;
+        color: #fff;
+        border-color: #ff914d;
+    }
+  .card-body {
+    background-color: #8cc7263a;
+  }
+  #card-title {
+    color: #538b57;
+    text-decoration: none;
+    text-align: center;
+  }
+  #card-title:hover {
+    color: #ff914d;
+  }
+
+  .card-text {
+    color:#ff8336;
+    font-style: italic;
+    text-align: center;
+  }
+  .card-text1 {
+    color: #538b57;
+  }
+  .card-img-top {
+    /* imagem do card */
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  footer {
+    /* rodapé */
+    text-align: center;
+    position: relative;
+    background-color: #538b57;
+    margin-top: auto !important;
+    margin-bottom: 0;
+    color: white;
+  }
+  @media screen and (max-width: 768px) {
+    /* Estilos para telas menores */
+    .navbar-nav .nav-link {
+      font-size: 14px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .text-center {
+      font-size: 18px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-title {
+      font-size: 20px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-text {
+      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-text1 {
+      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    
+  }
