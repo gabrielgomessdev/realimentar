@@ -10,6 +10,7 @@ html, body{
 
 body{
     font-family: "Barlow Semi Condensed", sans-serif;
+    background-color: #f0eded;
 }
 
 .navbar-nav .nav-link.active {
@@ -80,7 +81,7 @@ body{
     border: solid 1px rgb(187, 187, 187);
     border-radius: 20px;
     width: 60%;
-    background-color: #8cc7261d;
+    background-color: #8cc7263a;
 }
 
 .foto-doacao{
