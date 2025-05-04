@@ -55,6 +55,26 @@ main {
   .card-body {
     background-color: #8cc7263a;
   }
+  .card {
+    /* card */
+    border: 1px solid #538b57;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+    width: 30%;
+    
+  }
+  .card-deck {
+
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    justify-content: space-between;
+    height: 100%;
+    gap: 20px;
+  }
   #card-title {
     color: #538b57;
     text-decoration: none;
@@ -78,6 +98,10 @@ main {
     height: 200px;
     object-fit: cover;
     border-radius: 5px;
+  }
+  .button {
+    background-color: #f0eded70;;
+    border: 1px solid #538b57;
   }
   
   @media screen and (max-width: 768px) {
