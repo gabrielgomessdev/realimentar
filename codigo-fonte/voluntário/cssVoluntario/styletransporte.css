@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
+
+/* Estilo completo da página */
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  color: #000;
+}
+
+/* Cabeçalho */
+
+
+/* Navbar */
+.navbar-nav .nav-link.active {
+  color: white !important;
+  font-weight: bolder;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ff914d !important;
+}
+
+/* Conteúdo principal */
+main {
+  text-align: center;
+  padding: 3rem 1rem ;
+  margin-top: 70px;
+  color: #407a44;
+}
+
+h1{
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Painel de doação */
+.lista-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0 1rem;
+  color: #fff;
+}
+
+.painel {
+  max-width: 600px;
+  width: 80%;
+  margin: 0 auto;
+  border: 1px solid #538b57;
+  border-radius: 10px;
+  padding: 2rem;
+  background-color: #8cc7263a;
+  box-sizing: border-box;
+}
+
+/* Imagem do painel */
+img.kit {
+  height: 100px;
+  width: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.conteudokit {
+  text-align: left;
+}
+
+/* Informações do conteúdo dentro do painel */
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+.info p {
+  flex: 1 1 45%;
+  margin: 0.2rem 0;
+  color: #538b57;
+  text-align: left;
+}
+
+/* Agrupamento da imagem + título */
+.cabecalho-kit {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.painel strong {
+  font-size: 1.5rem;
+  color: #538b57;
+}
+
+.painel span {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #ff914d;
+}
+
+/* Botões */
+.botoes {
+  margin: 2rem 0 1rem;
+}
+
+.botoes button {
+  background-color: #fff;
+  border: 1px solid #538b57;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  color: #407a44;
+}
+
+.botoes button:hover {
+  background-color: #ff914d;
+  color: #fff;
+  border-color: #ff914d;
+}
+
+/* Overlay - início do popup do cabeçalho*/
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Mostrar o popup ao clicar */
+.overlay:target {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Janela do popup */
+.popup {
+  background: #f0eded;
+  width: 90%;
+  max-width: 400px;
+  padding: 20px;
+  margin: 100px auto;
+  border-radius: 10px;
+  position: relative;
+  text-align: center;
+}
+
+.popup a {
+  color: #538b57;
+  text-decoration: none;
+}
+
+.popup a:hover {
+  color: #ff914d;
+  text-decoration: none;
+}
+
+/* Botão de fechar */
+.fechar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: #aaa;
+}
+
+.fechar:hover {
+  color: #000;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  position: relative;
+  background-color: #538b57;
+  padding: 5px;
+  color: #fff;
+}
+
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .cabecalho-kit {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .conteudokit {
+    text-align: center;
+  }
+
+  .info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .info p {
+    flex: none;
+    text-align: center;
+  }
+
+  .botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .botoes button {
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 0.5rem;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 2rem 1rem;
+  }
+
+  .painel {
+    padding: 1rem;
+    width: 90%;
+    max-width: none;
+  }
+
+  .popup {
+    margin: 60px auto;
+    padding: 1rem;
+  }
+
+  .kit {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* pop up das instruções */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-conteudo {
+  background: #f0eded;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  text-align: left;
+  color: #407a44;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.popup-conteudo h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.popup-conteudo p {
+  margin: 0.5rem 0;
+}
+
+.popup-conteudo .fechar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: #aaa;
+  text-decoration: none;
+}
+
+.popup-conteudo .fechar:hover {
+  color: #000;
+}
