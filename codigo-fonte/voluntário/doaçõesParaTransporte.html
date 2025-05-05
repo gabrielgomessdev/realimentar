@@ -51,12 +51,12 @@
     <section class="lista-painel">
 
       <!-- Painel de doação individual -->
-      <div class="painel">
+      <div class="painel" id="painel1">
         <div class="cabecalho-kit">
           <img class="kit" src="/codigo-fonte/img/AÇOGUE.jpg" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>Carne moída</strong><br>
-            <span>Status: Aguardando entrega</span>
+            <span id="status1">Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -68,7 +68,7 @@
         <!-- Botões com popup -->
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button>Aceitar</button>
+          <button id="idbotao" onclick="mudarTexto('status1'), ocultarBotao('idbotao')">Aceitar</button>
         </div>
 
         <!-- Popup de instruções -->
@@ -93,12 +93,12 @@
       </div>
 
 
-      <div class="painel">
+      <div class="painel" id="painel2">
         <div class="cabecalho-kit">
           <img class="kit" src="/codigo-fonte/img/HORTIFRUTI.jpg" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>Legumes e frutas</strong><br>
-            <span>Status: Aguardando entrega</span>
+            <span id="status2">Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -110,7 +110,7 @@
         <!-- Botões com popup -->
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button>Aceitar</button>
+          <button id="idbotao2" onclick="mudarTexto2('status2'), ocultarBotao2('idbotao2')">Aceitar</button>
         </div>
 
         <!-- Popup de instruções -->
@@ -136,12 +136,12 @@
 
       </div>
 
-      <div class="painel">
+      <div class="painel" id="painel3">
         <div class="cabecalho-kit">
           <img class="kit" src="/codigo-fonte/img/PADARIA.jpg" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>Pães e bolos</strong><br>
-            <span>Status: Aguardando entrega</span>
+            <span id="status3">Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -153,7 +153,7 @@
         <!-- Botões com popup -->
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button>Aceitar</button>
+          <button id="idbotao3" onclick="mudarTexto('status3'), ocultarBotao('idbotao3')">Aceitar</button>
         </div>
 
         <!-- Popup de instruções -->
@@ -203,6 +203,45 @@
     });
   </script>
 
+<!-- script para a atualização de status e remoção do botão -->
+ <!-- painel1 -->
+  <script>
+    function mudarTexto(painelId) {
+      document.getElementById(painelId).textContent = "Status: Entrega em andamento";
+      alert("Status atualizado")
+    }
+  </script>
+  <script>
+    function ocultarBotao(botaoId) {
+      document.getElementById(botaoId).style.display = 'none';
+    }
+  </script>
+
+<!-- painel2 -->
+<script>
+  function mudarTexto2(painelId2) {
+    document.getElementById(painelId2).textContent = "Status: Entrega em andamento";
+    alert("Status atualizado")
+  }
+</script>
+<script>
+  function ocultarBotao2(botaoId2) {
+    document.getElementById(botaoId2).style.display = 'none';
+  }
+</script>
+
+<!-- painel3 -->
+<script>
+  function mudarTexto3(painelId3) {
+    document.getElementById(painelId3).textContent = "Status: Entrega em andamento";
+    alert("Status atualizado")
+  }
+</script>
+<script>
+  function ocultarBotao3(botaoId3) {
+    document.getElementById(botaoId3).style.display = 'none';
+  }
+</script>
 
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
     integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
