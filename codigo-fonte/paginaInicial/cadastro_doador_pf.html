@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/estilo-cadastro-pf.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+        integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png"> 
+    <title>ReAlimentar - Cadastro de Doador</title>
+</head>
+<body style="background-color: #f0eded70;">
+    <header>
+        <!--menu-->
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #538b57">
+            <a class="navbar-brand" href="/codigo-fonte/paginaInicial/index.html">
+                <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="110" height="30" class="d-inline-block align-top" alt="">
+                <!-- ReAlimentar -->
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-item nav-link" href="index.html">Início
+                    <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
+                    <a class="nav-item nav-link active" href="minhaconta.html">Minha Conta</a><span class="sr-only">(Página atual)</span></a>
+                    <a class="nav-item nav-link" href="contato.html">Contato</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Cadastro de doador</h1>
+        <p class="subtitulo">Pessoa física</p>
+
+        <form name="cadastro_doador_pj" action="" method="POST">
+            <div class="titulo-secao">
+                <p class="nome-secao">Dados para exibição</p>
+            </div>
+            
+            <br>
+
+            <fieldset class="foto-perfil">
+                <img id="preview" src="/codigo-fonte/img/user-verde-escuro.png" alt="Prévia da foto de perfil" height="auto" width="200px">
+                <div class="alinhamento"><input type="file" accept="image/*" id="foto-de-perfil" name="foto-de-perfil"></div>
+
+                <script>
+                    const input = document.getElementById('foto-de-perfil');
+                    const preview = document.getElementById('preview');
+                    
+                    input.addEventListener('change', (event) => {
+                      const file = event.target.files[0];
+                      if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                          preview.src = e.target.result;
+                          preview.style.display = 'block';
+                        }
+                        reader.readAsDataURL(file);
+                      } else {
+                        preview.style.display = 'none';
+                      }
+                    });
+                </script>
+
+            </fieldset>
+
+            <fieldset class="dados">
+                <div class="item-form">
+                    <label for="nome-completo">Nome completo</label>
+                    <input type="text" name="nome-completo" placeholder="Nome completo do doador" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="ocupacao">Ocupação</label>
+                    <input type="text" name="ocupacao" placeholder="Profissão">
+                </div>
+
+                <div class="item-form">
+                    <label for="anonimo">Perfil anônimo</label>
+                    <div class="opcoes-radio">
+                        <input type="radio" name="anonimo" value="sim" id="sim">
+                        <label class="opcao" for="sim">Sim</label>
+                        <input type="radio" name="anonimo" value="não">
+                        <label class="opcao" for="nao">Não</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <br>
+            <div class="titulo-secao">
+                <p class="nome-secao">Dados para registro</p>
+            </div>
+            <fieldset class="dados-registro">
+
+                <div class="item-form">
+                    <label for="cpf">CPF</label>
+                    <input type="number " name="cpf" placeholder="CPF" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="email">Endereço de email</label>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="telefone1">Telefone 01</label>
+                    <input type="tel" name="telefone1" placeholder="(xx) xxxx-xxxx" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="wpp1">Tem WhatsApp?</label>
+                    <div class="opcoes-radio">
+                        <input type="radio" name="wpp1" value="sim" id="sim">
+                        <label class="opcao" for="sim">Sim</label>
+                        <input type="radio" name="wpp1" value="não">
+                        <label class="opcao" for="nao">Não</label>
+                    </div>
+                </div>
+
+                <div class="item-form">
+                    <label for="telefone2">Telefone 02</label>
+                    <input type="tel" name="telefone2" placeholder="(xx) xxxx-xxxx">
+                </div>
+    
+                <div class="item-form">
+                    <label for="wpp2">Tem WhatsApp?</label>
+                    <div class="opcoes-radio">
+                        <input type="radio" name="wpp2" value="sim" id="sim">
+                        <label class="opcao" for="sim">Sim</label>
+                        <input type="radio" name="wpp2" value="não">
+                        <label class="opcao" for="nao">Não</label>
+                    </div>
+                </div>
+
+                <div class="item-form">
+                    <label for="logradouro">Endereço</label>
+                    <input type="text" name="logradouro" placeholder="Logradouro">
+                </div>
+
+                <div class="item-form">
+                    <label for="numero">Número</label>
+                    <input type="number" name="numero" placeholder="Número" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="complemento">Complemento</label>
+                    <input type="text" name="complemento" placeholder="Complemento" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="bairro">Bairro</label>
+                    <input class="nome" type="text" name="bairro" placeholder="Bairro" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="cidade">Cidade</label>
+                    <input class="nome" type="text" name="cidade" placeholder="Cidade" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="uf">UF</label>
+                    <select name="uf" id="uf" required>
+                        <option value="">Selecione</option>
+                        <option value="AC">AC</option>
+                        <option value="AL">AL</option>
+                        <option value="AP">AP</option>
+                        <option value="AM">AM</option>
+                        <option value="BA">BA</option>
+                        <option value="CE">CE</option>
+                        <option value="DF">DF</option>
+                        <option value="ES">ES</option>
+                        <option value="GO">GO</option>
+                        <option value="MA">MA</option>
+                        <option value="MT">MT</option>
+                        <option value="MS">MS</option>
+                        <option value="MG">MG</option>
+                        <option value="PA">PA</option>
+                        <option value="PB">PB</option>
+                        <option value="PR">PR</option>
+                        <option value="PE">PE</option>
+                        <option value="PI">PI</option>
+                        <option value="RJ">RJ</option>
+                        <option value="RN">RN</option>
+                        <option value="RS">RS</option>
+                        <option value="RO">RO</option>
+                        <option value="RR">RR</option>
+                        <option value="SC">SC</option>
+                        <option value="SP">SP</option>
+                        <option value="SE">SE</option>
+                        <option value="TO">TO</option>
+                    </select>
+                </div>
+
+                <div class="item-form">
+                    <label for="cep">CEP</label>
+                    <input type="number" name="cep" placeholder="CEP" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" placeholder="Letras, números e caracteres especiais" required>
+                </div>
+
+                <div class="item-form">
+                    <label for="confirma-senha">Confirmar senha</label>
+                    <input type="password" name="confirma-senha" placeholder="Confirme sua senha" required>
+                </div>
+            </fieldset>
+
+           <br>
+            <div class="titulo-secao">
+                <p class="nome-secao">Termos de aceite</p>
+            </div>
+            <fieldset class="termos">
+                <p>Ao clicar no botão abaixo e conflirmar o cadastro, você afirma que leu e concorda com as <a href="#" data-bs-toggle="modal" data-bs-target="#meuModal">regras, normas e legislações que regem as atividades da ReAlimentar</a>.</p>
+                
+                <div class="modal fade" id="meuModal" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="tituloModal">Termos para cadastro no projeto ReAlimentar</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <h6>Sobre o uso das informações cadastradas</h6>
+                            <p>Visando o funcionamento adequado da plataforma, é necessário que o nome autorizado (por extenso ou iniciais, caso seja escolhida a opção de anonimato) e a ocupação sejam exibidos a todos os usuários da plataforma, permitindo alguma identificação do doador para, desse modo, aumentar a confiabilidade do processo de doação dentro da ReAlimentar. Também é essencial que os dados de contato e endereço inseridos, considerados sensíveis, sejam exibidos àqueles que forem selecionados pelo seu perfil para receber as doações sob sua responsabilidade assim como para os voluntários que possam vir a mediar o processo de retirada e entrega.</p>
+                            <h6>Sobre as normas, legislações e responsabilidades</h6>
+                            <p>A iniciativa do projeto ReAlimentar está alinhada com a <a href="https://www.in.gov.br/web/dou/-/lei-n-14.016-de-23-de-junho-de-2020-263187111" target="_blank">Lei nº 14.016 de 23 de junho de 2020</a>, que regulamenta a doação de alimentos no Brasil, com o objetivo de garantir o acesso a alimentos para pessoas em situação de vulnerabilidade econômica e social e, portanto, sem condições de prover alimentos a si ou a seus dependentes. Por meio dessa determinação, os estabelecimentos que atuam na produção e no fornecimento de alimentos passam a ter autorização para realizar a doação dos excedentes não comercializados dentro das disposições da lei, em conformidade com os padrões sanitários:
+                            <ul>
+                                <li>só podem ser doados alimentos dentro da data de validade;</li>
+                                <li>só podem ser doados alimentos conservados nas condições adequadas;</li>
+                                <li>só podem ser doados alimentos cuja integridade não tenha sido comprometida, ainda que com danos nas embalagens;</li>
+                                <li>só podem ser doados alimentos cujas propriedades nutricionais e de segurança sanitária estejam mantidas, ainda que apresentem dano parcial ou aspecto comercialmente indesejável;</li>
+                                <li>a doação sempre será realizada de forma gratuita, sem qualquer incidência de encargo ou ação que configure relação de consumo;</li>
+                                <li>haverá responsabilização de doadores ou intermediários apenas em caso de ações com dolo, do contrário, sua responsibilidade se encerrará no momento em que o alimento for entregue.</li>
+                            </ul></p>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ciente</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+            </fieldset>
+
+            <input class="enviar" type="submit" value="CADASTRAR">
+            <br>
+
+        </form>
+
+
+    </main>
+
+    <footer>
+        <p>Copyright © 2025 ReAlimentar | Todos os direitos reservados.</p>
+    </footer>
+
+<!-- Bootstrap 5.3 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap 5.3 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+        integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+        integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>
