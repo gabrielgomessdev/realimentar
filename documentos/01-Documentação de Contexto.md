@@ -23,9 +23,9 @@ O objetivo geral deste projeto é criar uma ferramenta que atue numa etapa impor
 
 Já os objetivos específicos visam ações como:
 
-• facilitar a doação de alimentos excedentes de mercados, restaurantes, produtores rurais e consumidores finais a pessoas carentes de forma direta ou por meio de instituições de apoio;
-• oferecer uma plataforma de fácil acesso e uso para as organizações e os indivíduos que buscarem combater a dificuldade de acesso a alimentos e o desperdício de comidas ainda próprias para o consumo;
-• promover a redistribuição de alimentos de modo rápido e eficiente, garantindo a minimização do descarte inadequado e ampliando a segurança alimentar;
+• facilitar a doação de alimentos excedentes de mercados, restaurantes, produtores rurais e consumidores finais a pessoas carentes de forma direta ou por meio de instituições de apoio;<br>
+• oferecer uma plataforma de fácil acesso e uso para as organizações e os indivíduos que buscarem combater a dificuldade de acesso a alimentos e o desperdício de comidas ainda próprias para o consumo;<br>
+• promover a redistribuição de alimentos de modo rápido e eficiente, garantindo a minimização do descarte inadequado e ampliando a segurança alimentar;<br>
 • criar um ambiente seguro e transparente para a doação e o recebimento de alimentos, assegurando o máximo proveito dos excedentes alimentares e minimizando os impactos negativos do desperdício.
 
 ## Justificativa
