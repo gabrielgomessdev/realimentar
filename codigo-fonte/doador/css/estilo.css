@@ -6,20 +6,31 @@
 #ed5b01
 */
 
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
 
 .body {
   display: grid;
   grid-gap: 5px;
   grid-template-columns: repeat(auto-fit, minmax(100px, 2fr));
   grid-template-rows: repeat(2, 100px);
+  font-family: "Barlow Semi Condensed", sans-serif;
 }
 
 body { /*tirando um espaço que tinha debaixo do footer*/
   display: flex;
   flex-direction: column;
   min-height: 100%;
-}
+  font-family: "Barlow Semi Condensed", sans-serif;
+  }
 
+.navbar-nav .nav-link.active {
+    color: white !important;
+    font-weight: bolder;
+}
+ 
+.navbar-nav .nav-link:hover{
+    color: #ff914d !important;
+}
 
 /*inicio pagina inicial*/
 
@@ -29,6 +40,12 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   text-align: center;
 }
 
+.doacoes h1{
+  color: #538b57;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
 
 /*ods*/
 
@@ -38,6 +55,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   padding: 1rem;
 }
 
+.ods h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
 .ods img {
   border-radius: 10px;
 }
@@ -45,8 +67,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*depoimentos*/
 
-.depoimentos {
+.depoimentos h2 {
   text-align: center;
+  color: #538b57;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 
@@ -110,6 +135,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .contato>h2 {
   font-size: 46px;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .contato-formulario {
@@ -134,6 +161,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border: 1px solid #90ee90;
   color: #fff;
   background-color: #407a44;
+  text-decoration: none;
 }
 
 /* .contato-formulario button:hover{
@@ -173,8 +201,96 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*redistribuição*/
 
-.redis {
+/* .redis {
   text-align: center;
+}
+
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+  margin: 15px;
+}
+
+#btnVideo {  
+  width: 200px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #a2a2a2;
+  color: #ffff;
+  background-color: #FF914D;
+  text-decoration: none;
+}
+
+#iframe {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  align-items: center;
+} */
+
+ /* Princípios */
+.principios h2 {
+  text-align: center;
+  color: #538b57;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.principios-container{ 
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap; /*faz a quebra de linha*/
+}
+
+.principio-detail{
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 1px #000; /*borda fina*/
+
+}
+
+@media (min-width: 768px) { /*dividir a linha em dois card para telas maiores*/
+  .principio-detail {
+    width: calc(50% - 20px);
+  }
+}
+
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+}
+
+.principios img {
+  margin-left: 38%;
+  width: 300px;
+}
+
+@media (max-width: 768px) {
+  .principios img {
+    margin-left: 28%;
+  }
+}
+
+@media (max-width: 425px) {
+  .principios img {
+    margin-left: 10%;
+  }
 }
 
 #btnVideo {  /*arrumando o botão*/
@@ -184,6 +300,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
+  margin: auto;
 }
 
 #iframe {
@@ -191,6 +308,13 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   flex-direction: column;
   padding-top: 1rem;
   align-items: center;
+  margin: auto;
+}
+
+@media (max-width: 425px) {
+  #iframe {
+    width: 30%;
+  }
 }
 
 
@@ -205,6 +329,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .sobrenos h2 {  
   margin-bottom: 2rem;
+  color:#538b57;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .sobrenos .conteudo {  /*deixando em coluna em telas menores*/
@@ -247,8 +374,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 footer {
   text-align: center;
   position: relative;
-  background-color: #8CC726;
-  margin-bottom: 0;
+  background-color: #538b57;
+  padding: 5px;
 }
 
 
@@ -278,18 +405,18 @@ footer {
 .minhaconta > h1{
   text-align: center;
   padding-top: 5.5rem;
+  color: #538b57;
+
 }
 
 .minhaconta .menu {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* background-color: #90ee90; */
-  background-color:rgba(140, 199, 38, 0.42);
-  /* border: 1px solid #000; */
+  background-color:#8cc7263a;
   border-radius: 16px;
   padding: 3rem;
-  width: 50%;
+  max-width: 50%;
   margin: 0 auto; /* pra centralizar na tela */
   gap: 1rem;
   box-sizing: border-box;
@@ -297,26 +424,27 @@ footer {
 
 .minhaconta .button {
   text-align: center;
-  width: 250px;
+  width: 300px;
   padding: 0.5rem 1.1rem;
-  border-radius: 10px;
+  border-radius: 15px;
   border: 1px solid #90ee90;
-  color: #fff;
-  background-color: #44434360;
-  /* background-color: #8CC726; */
+  color: #000;
+  background-color: #fff;
+  text-decoration: none;
 }
 
 .minhaconta .button:hover {
-  background-color: #8CC726;
+  background-color: #FF914D;
+  color: #fff;
 }
 
-@media (max-width:425px) {
+@media (max-width:768px) {
   .minhaconta .button {
-    width: 130%;
+    width: 120%;
   }
 
   .minhaconta .menu {
-    width: 70%;
+    width: 100%;
   }
 }
 
@@ -332,13 +460,16 @@ footer {
 .cadastrodoacao > h1{
   text-align: center;
   padding-top: 7.5rem;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 .doador-formulario {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: rgba(140, 199, 38, 0.42);
+  background-color: #8cc7263a;
   border-radius: 16px;
   padding: 4rem;
   width: 70%;
@@ -391,6 +522,7 @@ footer {
   border: 1px solid #90ee90;
   color: #000;
   background-color: #fff;
+  text-decoration: none;
 }
 
 .cadastrodoacao button:hover {
@@ -440,4 +572,5 @@ footer {
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
+  text-decoration: none;
 }

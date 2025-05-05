@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
+
+
 .body {
   display: grid;
   grid-gap: 5px;
@@ -11,6 +14,15 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   min-height: 100%;
 }
 
+.navbar-nav .nav-link.active {
+  color: white !important;
+  font-weight: bolder;
+}
+
+.navbar-nav .nav-link:hover{
+  color: #ff914d !important;
+}
+
 
 /*inicio pagina inicial*/
 
@@ -18,6 +30,12 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .doacoes {
   text-align: center;
+}
+
+.doacoes h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 
@@ -29,6 +47,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   padding: 1rem;
 }
 
+.ods h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
 .ods img {
   border-radius: 10px;
 }
@@ -36,8 +59,11 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*depoimentos*/
 
-.depoimentos {
+.depoimentos h2 {
   text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 
@@ -101,6 +127,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .contato>h2 {
   font-size: 46px;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .contato-formulario {
@@ -127,37 +155,6 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   background-color: #407a44;;
 }
 
-/* Princípios */
-.principios {
-  text-align: center;
-}
-
-.principios-container{ 
-  display: flex;
-  gap: 40px;
-  padding: 20px;
-  flex-wrap: wrap; /*faz a quebra de linha*/
-}
-
-.principio-detail{
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 0 1px #000; /*borda fina*/
-
-}
-
-.principio{
-  display: block;
-  font-size: 17px;
-  font-weight: bold;
-  text-align: left;
-}
-
-.principio-descricao{
-  text-align: justify;
-}
 
 @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
   .contato {
@@ -189,10 +186,63 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   }
 }
 
-/*redistribuição*/
-
-.redis {
+/* Princípios */
+.principios h2 {
   text-align: center;
+  color: #538b57;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.principios-container{ 
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap; /*faz a quebra de linha*/
+}
+
+.principio-detail{
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 1px #000; /*borda fina*/
+
+}
+
+@media (min-width: 768px) { /*dividir a linha em dois card para telas maiores*/
+  .principio-detail {
+    width: calc(50% - 20px);
+  }
+}
+
+.principio{
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.principio-descricao{
+  text-align: justify;
+}
+
+.principios img {
+  margin-left: 38%;
+  width: 300px;
+}
+
+@media (max-width: 768px) {
+  .principios img {
+    margin-left: 28%;
+  }
+}
+
+@media (max-width: 425px) {
+  .principios img {
+    margin-left: 18%;
+  }
 }
 
 #btnVideo {  /*arrumando o botão*/
@@ -202,6 +252,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
+  margin: auto;
 }
 
 #iframe {
@@ -209,6 +260,13 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   flex-direction: column;
   padding-top: 1rem;
   align-items: center;
+  margin: auto;
+}
+
+@media (max-width: 425px) {
+  #iframe {
+    width: 30%;
+  }
 }
 
 
@@ -223,6 +281,10 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 .sobrenos h2 {  
   margin-bottom: 2rem;
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
 }
 
 .sobrenos .conteudo {  /*deixando em coluna em telas menores*/
@@ -265,8 +327,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 footer {
   text-align: center;
   position: relative;
-  background-color: #8CC726;
-  margin-bottom: 0;
+  background-color: #538b57;
+  padding: 5px;
 }
 
 

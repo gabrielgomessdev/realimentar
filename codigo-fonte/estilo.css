@@ -9,6 +9,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  background-color: #f0eded70;
 }
 
 
@@ -121,6 +122,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
+  text-decoration: none;
 }
 
 @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
@@ -166,6 +168,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
+  text-decoration: none;
 }
 
 #iframe {
@@ -266,8 +269,6 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* background-color: #e4e0e0; */
-  /* background-color: #FF914D; */
   border: 1px solid #000;
   border-radius: 16px;
   padding: 3rem;
@@ -285,7 +286,7 @@ footer {
   border: 1px solid #fff;
   color: #fff;
   background-color: #FF914D;
-  /* background-color: #8CC726; */
+  text-decoration: none;
 }
 
 @media (max-width:425px) {
@@ -311,8 +312,6 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /*background-color: #eae9e9;*/
-  /* background-color: #FF914D; */
   border: 1px solid #000;
   border-radius: 16px;
   padding: 4rem;
@@ -366,7 +365,7 @@ footer {
   border: 1px solid #fff;
   color: #fff;
   background-color: #FF914D;
-  /* background-color: #8CC726; */
+  text-decoration: none;
 }
 
 @media (max-width:350px) {
@@ -411,4 +410,5 @@ footer {
   border: 1px solid #a2a2a2;
   color: #ffff;
   background-color: #FF914D;
+  text-decoration: none;
 }
