@@ -4,28 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <title>Doações para Transporte</title>
-  <link rel="icon" href="/codigo-fonte/img/favicon.png" type="image/png">
+  <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
     integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
   <link rel="stylesheet" href="style transporte.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <script>
-    window.onload = function() {
-        let instrucoes = `Seja bem-vindo, usuário!
-Nessa página existem algumas interações para simular o funcionamento real imaginado:
-- Atualização de status quando uma entrega é aceita;`
-        alert(instrucoes);
-    };
-</script>
 </head>
 
 <body style="background-color: #f0eded">
   <header>
     <!-- Cabeçalho de navegação -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #538b57">
-      <a class="navbar-brand" href="/codigo-fonte/paginaInicial/index.html">
-        <img/codigo-fonte/img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top" alt="">
+      <a class="navbar-brand" href="#">
+        <img src="img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top" alt="">
         <!-- ReAlimentar -->
       </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
@@ -34,7 +25,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
       </button>
       <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav ml-auto">
-          <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/index.html">Início</a>
+          <a class="nav-item nav-link" href="index.html">Início</a>
           <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
           <a class="nav-item nav-link" href="minhaconta.html">Minha Conta</a>
           <a class="nav-item nav-link active" href="#popup1">Entregas</a>
@@ -47,7 +38,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
             </div>
           </div>
           <span class="sr-only">(Página atual)</span>
-          <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/contato.html">Contato</a>
+          <a class="nav-item nav-link" href="contato.html">Contato</a>
         </div>
       </div>
     </nav>
@@ -60,12 +51,12 @@ Nessa página existem algumas interações para simular o funcionamento real ima
     <section class="lista-painel">
 
       <!-- Painel de doação individual -->
-      <div class="painel" id="painel1">
+      <div class="painel">
         <div class="cabecalho-kit">
-          <img class="kit" src="/codigo-fonte/img/AÇOGUE.jpg" alt="Imagem do kit">
+          <img class="kit" src="img/AÇOGUE.jpg" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>Carne moída</strong><br>
-            <span id="status1">Status: Aguardando entrega</span>
+            <span>Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -77,7 +68,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
         <!-- Botões com popup -->
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button id="idbotao" onclick="mudarTexto('status1'), ocultarBotao('idbotao')">Aceitar</button>
+          <button>Aceitar</button>
         </div>
 
         <!-- Popup de instruções -->
@@ -86,28 +77,28 @@ Nessa página existem algumas interações para simular o funcionamento real ima
             <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-1')">&times;</a>
             <h2>Informações do doador:</h2>
             <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome: Bruce Wayne</p>
-            <p>Email: bruce@wayne.com</p>
-            <p>Telefone de contato: (31) 9 9875-5642</p>
-            <p>Endereço de coleta: Rua Marcelo Coimbra Tavares, 287 - Califórnia - Belo Horizonte/MG</p>
+            <p>Nome:</p>
+            <p>Email:</p>
+            <p>Telefone de contato:</p>
+            <p>Endereço de coleta:</p>
             <h2>Informações do donatário:</h2>
             <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome: Wanda Maximoff</p>
-            <p>Email: maximoff@wanda.com</p>
-            <p>Telefone de contato: (37) 9 9567-1365</p>
-            <p>Endereço de entrega: Rua Bolivar, 859 - União - Belo Horizonte/MG</p>
+            <p>Nome:</p>
+            <p>Email:</p>
+            <p>Telefone de contato:</p>
+            <p>Endereço de entrega:</p>
 
           </div>
         </div>
       </div>
 
 
-      <div class="painel" id="painel2">
+      <div class="painel">
         <div class="cabecalho-kit">
-          <img class="kit" src="/codigo-fonte/img/HORTIFRUTI.jpg" alt="Imagem do kit">
+          <img class="kit" src="img/HORTIFRUTI.jpg" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>Legumes e frutas</strong><br>
-            <span id="status2">Status: Aguardando entrega</span>
+            <span>Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -119,7 +110,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
         <!-- Botões com popup -->
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button id="idbotao2" onclick="mudarTexto2('status2'), ocultarBotao2('idbotao2')">Aceitar</button>
+          <button>Aceitar</button>
         </div>
 
         <!-- Popup de instruções -->
@@ -128,29 +119,29 @@ Nessa página existem algumas interações para simular o funcionamento real ima
             <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-1')">&times;</a>
             <h2>Informações do doador:</h2>
             <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome: Wade Winston</p>
-            <p>Email: dead@pool.com</p>
-            <p>Telefone de contato: (31) 9 9361-5020</p>
-            <p>Endereço de coleta: Rua Dr. Roberto de Las Casas, 699 - Serra Verde, Belo Horizonte/MG</p>
+            <p>Nome:</p>
+            <p>Email:</p>
+            <p>Telefone de contato:</p>
+            <p>Endereço de coleta:</p>
             <br>
             <h2>Informações do donatário:</h2>
             <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome: Peter Parker</p>
-            <p>Email: parkerp@clarimdiario.com</p>
-            <p>Telefone de contato: (19) 9 9527-5624</p>
-            <p>Endereço de entrega: Rua Machado Portela, 912 - Universitario - Belo Horizonte/MG</p>
+            <p>Nome:</p>
+            <p>Email:</p>
+            <p>Telefone de contato:</p>
+            <p>Endereço de entrega:</p>
 
           </div>
         </div>
 
       </div>
 
-      <div class="painel" id="painel3">
+      <div class="painel">
         <div class="cabecalho-kit">
-          <img class="kit" src="/codigo-fonte/img/PADARIA.jpg" alt="Imagem do kit">
+          <img class="kit" src="img/PADARIA.jpg" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>Pães e bolos</strong><br>
-            <span id="status3">Status: Aguardando entrega</span>
+            <span>Status: Aguardando entrega</span>
           </div>
         </div>
         <div class="info">
@@ -162,7 +153,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
         <!-- Botões com popup -->
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button id="idbotao3" onclick="mudarTexto('status3'), ocultarBotao('idbotao3')">Aceitar</button>
+          <button>Aceitar</button>
         </div>
 
         <!-- Popup de instruções -->
@@ -171,17 +162,17 @@ Nessa página existem algumas interações para simular o funcionamento real ima
             <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-1')">&times;</a>
             <h2>Informações do doador:</h2>
             <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome: Maria Hill</p>
-            <p>Email:hill@shield.com</p>
-            <p>Telefone de contato: (31) 9 9936-1422</p>
-            <p>Endereço de coleta: Beco Alvarenga, 166 - Ventosa - Belo Horizonte/MG</p>
+            <p>Nome:</p>
+            <p>Email:</p>
+            <p>Telefone de contato:</p>
+            <p>Endereço de coleta:</p>
             <br>
             <h2>Informações do donatário:</h2>
             <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome: Jessica Jones</p>
-            <p>Email: alias@investigations.com</p>
-            <p>Telefone de contato: Praça Rogers Antônio Resende, 755 - Nova Gameleira - Belo Horizonte/MG</p>
-            <p>Endereço de entrega: (31) 9 8522-6555</p>
+            <p>Nome:</p>
+            <p>Email:</p>
+            <p>Telefone de contato:</p>
+            <p>Endereço de entrega:</p>
 
           </div>
         </div>
@@ -212,45 +203,6 @@ Nessa página existem algumas interações para simular o funcionamento real ima
     });
   </script>
 
-<!-- script para a atualização de status e remoção do botão -->
- <!-- painel1 -->
-  <script>
-    function mudarTexto(painelId) {
-      document.getElementById(painelId).textContent = "Status: Entrega em andamento";
-      alert("Status atualizado")
-    }
-  </script>
-  <script>
-    function ocultarBotao(botaoId) {
-      document.getElementById(botaoId).style.display = 'none';
-    }
-  </script>
-
-<!-- painel2 -->
-<script>
-  function mudarTexto2(painelId2) {
-    document.getElementById(painelId2).textContent = "Status: Entrega em andamento";
-    alert("Status atualizado")
-  }
-</script>
-<script>
-  function ocultarBotao2(botaoId2) {
-    document.getElementById(botaoId2).style.display = 'none';
-  }
-</script>
-
-<!-- painel3 -->
-<script>
-  function mudarTexto3(painelId3) {
-    document.getElementById(painelId3).textContent = "Status: Entrega em andamento";
-    alert("Status atualizado")
-  }
-</script>
-<script>
-  function ocultarBotao3(botaoId3) {
-    document.getElementById(botaoId3).style.display = 'none';
-  }
-</script>
 
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
     integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
