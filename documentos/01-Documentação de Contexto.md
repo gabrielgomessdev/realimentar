@@ -59,16 +59,16 @@ Para conhecer melhor o público-alvo, foram realizadas pesquisas bibliográficas
 
 Daí, foram conhecidos e analisados os perfis dos envolvidos e, a seguir, estão listadas suas características e necessidades comuns observadas:
 
-• Necessidade de um processo simples e rápido para cadastrar doações, com informações claras sobre quem pode receber os alimentos e como será realizada a entrega.
-• Importância de um sistema eficiente para facilitar a comunicação direta com os donatários;
-• Interesse em relatórios detalhados que demonstrem o impacto das doações, especialmente para empresas que promovem ações sociais;
-• Preocupação em garantir que os alimentos doados serão destinados corretamente, evitando desperdícios;
-• Necessidade de ferramentas intuitivas para acessar as doações disponíveis e solicitar os alimentos necessários de maneira prática;
-• Comunicação ágil com doadores e voluntários para organizar a logística da retirada ou entrega dos alimentos;
-• Preferência por sistemas que permitam filtrar as doações com base no tipo de alimento, validade e quantidade;
-• Desejo por relatórios que ajudem no gerenciamento das doações recebidas ao longo do tempo;
-• Necessidade de acesso a informações detalhadas sobre as localizações das doações, prazos para retirada e dados para entrega;
-• Ferramentas que permitam registrar e confirmar a entrega das doações realizadas;
+• Necessidade de um processo simples e rápido para cadastrar doações, com informações claras sobre quem pode receber os alimentos e como será realizada a entrega.<br>
+• Importância de um sistema eficiente para facilitar a comunicação direta com os donatários;<br>
+• Interesse em relatórios detalhados que demonstrem o impacto das doações, especialmente para empresas que promovem ações sociais;<br>
+• Preocupação em garantir que os alimentos doados serão destinados corretamente, evitando desperdícios;<br>
+• Necessidade de ferramentas intuitivas para acessar as doações disponíveis e solicitar os alimentos necessários de maneira prática;<br>
+• Comunicação ágil com doadores e voluntários para organizar a logística da retirada ou entrega dos alimentos;<br>
+• Preferência por sistemas que permitam filtrar as doações com base no tipo de alimento, validade e quantidade;<br>
+• Desejo por relatórios que ajudem no gerenciamento das doações recebidas ao longo do tempo;<br>
+• Necessidade de acesso a informações detalhadas sobre as localizações das doações, prazos para retirada e dados para entrega;<br>
+• Ferramentas que permitam registrar e confirmar a entrega das doações realizadas;<br>
 • Desejo de maior conectividade e coordenação com doadores e donatários para aprimorar a logística.
 
 Além disso, a análise destacou a importância de criar uma rede colaborativa que fortaleça a conexão entre os grupos mencionados, promovendo eficiência e maior impacto positivo no processo de doação e distribuição de alimentos.
