@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="css/estilo.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
-        integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <script defer src="script-cadastrar-docacao.js"></script>
     <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png"> <!--adicionar favicon/icone site aqui-->
     <title>ReAlimentar</title>
 </head>
@@ -37,79 +37,79 @@
     <main>
         <div class="container cadastrodoacao">
             <h1 style="color: #538b57;">Cadastrar doação</h1> <br> <br>
-            <form class="doador-formulario" style="color: #000"> 
-                <label for="nome">Título:</label>
-                <input type="text" id="nome" name="nome" placeholder="Ex: Alimentos perecíveis" required>
+            
+            <div class="doador-formulario">
+                <label for="tituloDoacao">Título:</label>
+                <input type="text" id="tituloDoacao" placeholder="Ex: Alimentos perecíveis" required>
 
-                <label for="data">Validade estimada:</label>
-                <input type="date" id="validade" name="validade" required>
+                <label for="categoriaDoacao">Categoria:</label>
+                <select id="categoriaDoacao" required>
+                    <option value="">Selecione a categoria</option>
+                    <option value="cereaisGraos">Cereais e Grãos</option>
+                    <option value="hortifruti">Hortifruti</option>
+                    <option value="laticinios">Laticínios</option>
+                    <option value="proteinas">Proteínas</option>
+                    <option value="refeicoesProntas">Refeições Prontas</option>
+                    <option value="outros">Outros</option>
+                </select>
 
-                <label for="peso">Peso total:</label>
+                <label for="dataValidade">Validade estimada:</label>
+                <input type="date" id="dataValidade" required>
+
+                <label for="pesoDoacao">Peso total:</label>
                 <div class="peso-container">
-                    <input type="number" id="peso" name="peso" placeholder="Ex: 4,300" required maxlength="7">
+                    <input type="number" id="pesoDoacao" placeholder="Ex: 4.300" required maxlength="7">
                     <span>kg</span>
                 </div>
 
-                <label for="categoria">Categoria:</label>
-                <select name="categoria" required>
-                    <option value="">Selecione a categoria</option>
-                    <option value="carboidratos">Carboidratos</option>
-                    <option value="carnes">Carne e Ovos</option>
-                    <option value="leitederivados">Leite e derivados</option>
-                    <option value="frutas">Frutas</option>
-                    <option value="verduras">Verduras e Legumes</option>
-                </select>
-
-                <label for="descricao">Descrição:</label>
-                <textarea id="descricao" name="descricao" rows="4" placeholder="Ex: A doação contém: 10 ovos, 5 frutas, 8 verduras e 1 peixe inteiro." required></textarea>
+                <label for="detalheDoacao">Descrição:</label>
+                <textarea id="detalheDoacao" rows="4" placeholder="Ex: A doação contém: 10 ovos, 5 frutas, 8 verduras e 1 peixe inteiro." required></textarea>
 
                 <div class="local">
                     <div>
-                      <label for="cidade">Cidade:</label>
-                      <input type="text" id="cidade" name="cidade" placeholder="Ex: Belo Horizonte" required>
+                        <label for="cidadeOrigem">Cidade:</label>
+                        <input type="text" id="cidadeOrigem" placeholder="Ex: Belo Horizonte" required>
                     </div>
 
-                <div>
-                <label for="uf" class="uf">UF:</label>
-                <select name="uf" id="uf" class="uf" required>
-                    <option value="">Selecione a UF</option>
-                    <option value="AC">Acre</option>
-                    <option value="AL">Alagoas</option>
-                    <option value="AP">Amapá</option>
-                    <option value="AM">Amazonas</option>
-                    <option value="BA">Bahia</option>
-                    <option value="CE">Ceará</option>
-                    <option value="DF">Distrito Federal</option>
-                    <option value="ES">Espírito Santo</option>
-                    <option value="GO">Goiás</option>
-                    <option value="MA">Maranhão</option>
-                    <option value="MT">Mato Grosso</option>
-                    <option value="MS">Mato Grosso do Sul</option>
-                    <option value="MG">Minas Gerais</option>
-                    <option value="PA">Pará</option>
-                    <option value="PB">Paraíba</option>
-                    <option value="PR">Paraná</option>
-                    <option value="PE">Pernambuco</option>
-                    <option value="PI">Piauí</option>
-                    <option value="RJ">Rio de Janeiro</option>
-                    <option value="RN">Rio Grande do Norte</option>
-                    <option value="RS">Rio Grande do Sul</option>
-                    <option value="RO">Rondônia</option>
-                    <option value="RR">Roraima</option>
-                    <option value="SC">Santa Catarina</option>
-                    <option value="SP">São Paulo</option>
-                    <option value="SE">Sergipe</option>
-                    <option value="TO">Tocantins</option>
-                </select>
+                    <div>
+                        <label for="ufOrigem" class="uf">UF:</label>
+                        <select id="ufOrigem" class="uf" required>
+                            <option value="">Selecione a UF</option>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                    </div>
                 </div>
-                </div>
-
-                <label for="imagem">Anexar imagem:</label>
-                <input type="file" id="imagem" name="imagem" required>
-
+                <label for="imagemDoacao">Anexar imagem:</label>
+                <input type="file" id="imagemDoacao" required>
                 <br>
-                <button type="submit">Cadastrar nova doação</button>
-            </form>
+                <button onclick="cadastrarDoacao()">Cadastrar nova doação</button>
+            </div>
         </div>
     </main> <br> <br> <br> <br> <br>
 
