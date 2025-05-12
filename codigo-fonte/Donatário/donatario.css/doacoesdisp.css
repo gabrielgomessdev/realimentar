@@ -10,7 +10,7 @@ body {
 }
 footer {
   text-align: center;
-  margin-top: auto;
+  margin-top: auto !important;
   background-color: #538b57;
   color: #fff;
   padding: 1rem;
@@ -22,6 +22,66 @@ main {
     padding: 20px;
     margin-bottom: auto;
 }
+.grid {
+  /* grid de doações */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  justify-items: center;
+  
+  
+}
+.card {
+  /* cartão do kit */
+  background:#8cc7263a !important;
+  border: 1px solid #538b57;
+  padding: 10px;
+  text-align: center;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  color: #538b57;
+  text-decoration: none;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+    
+}
+
+
+
+.card img {
+  /* imagem do kit */
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.card p {
+  /* descrição do kit */
+  font-size: 14px;
+  color: #538b57;
+  font-weight: bold;
+  text-transform: initial;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+.card p :hover {
+  color: #ff914d;
+}
+
+.card p a {
+  /* link do botão */
+  text-decoration: none;
+  color: #538b57;
+}
+
 .navbar-nav .nav-link.active {
     color: white !important;
     font-weight: bolder;
@@ -35,11 +95,11 @@ main {
     margin-bottom: 20px;
     margin-top: 20px;
   }
-  .filtro-btn {
+  .btn {
     /* botão de filtro */
-    background-color: #fff;
-    color: #538b57;
-    border: 1px solid #538b57;
+    background-color: #f0eded70 !important;
+    color: #538b57 !important;
+    border: 1px solid #538b57 !important;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
@@ -47,62 +107,12 @@ main {
     margin-bottom: 20px;
     margin-left: 90%;
   }
-    .filtro-btn:hover {
+    .btn:hover {
         background-color: #ff914d;
         color: #fff;
         border-color: #ff914d;
     }
-  .card-body {
-    background-color: #8cc7263a;
-  }
-  .card {
-    /* card */
-    border: 1px solid #538b57;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s;
-    margin-bottom: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
-    width: 30%;
-    
-  }
-  .card-deck {
-
-    
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    justify-content: space-between;
-    height: 100%;
-    gap: 20px;
-  }
-  #card-title {
-    color: #538b57;
-    text-decoration: none;
-    text-align: center;
-  }
-  #card-title:hover {
-    color: #ff914d;
-  }
-
-  .card-text {
-    color:#ff8336;
-    font-style: italic;
-    text-align: center;
-  }
-  .card-text1 {
-    color: #538b57;
-  }
-  .card-img-top {
-    /* imagem do card */
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 5px;
-  }
-  .button {
-    background-color: #f0eded70;;
-    border: 1px solid #538b57;
-  }
+  
   
   @media screen and (max-width: 768px) {
     /* Estilos para telas menores */
@@ -122,4 +132,20 @@ main {
       font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
     }
     
+  }
+  .filtros {
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+  }
+  
+  .filtros input,
+  .filtros select,
+  .filtros button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .filtros .btn {
+    width: 48%;
+    margin-left: 0;
   }
