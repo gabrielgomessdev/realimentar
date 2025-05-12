@@ -7,9 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/ReAlimentar - Icone.png"> <!--adicionar favicon/icone site aqui-->
-
-    
+    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/ReAlimentar - Icone.png">
 
     <title>ReAlimentar</title>
 </head>
@@ -20,7 +18,6 @@
         <nav class="navbar navbar-expand-lg navbar-dark " style="background-color: #538b57"> 
             <a class="navbar-brand" href="index.html">
               <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150px" height="auto" class="d-inline-block align-top" alt="">
-              
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
               aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
@@ -36,71 +33,126 @@
             </div>
           </nav>
     </header>
-<main>
-    <h1 class="text-center" >Minhas Solicitações</h1> <!-- Título da página -->
-    <div class="card mb-3"  > <!-- Card 1 -->
-        <div class="row g-0">
-          <div class="col-md-4">
-            <img src="/codigo-fonte/img/leite.jpg" class="img-fluid rounded-start" alt="...">
-          </div>
-          <div class="col-md-8">
-            <div class="card-body">
-              <h5 class="card-title">Leite</h5>
-              <p class="card-text">Status: Aguardando aprovação pelo doador.</p>
-              <p class="card-text1"><small class="text-body-secondary">Útima atualização há 1 hora</small></p>
-                <div class="button-grid"> 
-                 <button type="button" class="btn btn-primary btn-sm">Cancelar solicitação</button>
+    <main>
+        <h1 class="text-center">Minhas Solicitações</h1> <!-- Título da página -->
+        
+        <!-- Card 1 -->
+        <div class="card mb-3">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="/codigo-fonte/img/leite.jpg" class="img-fluid rounded-start" alt="...">
                 </div>
-          </div>
-        </div>
-      </div>
-    </div>
-      <div class="card mb-3" > <!-- Card 2 -->
-        <div class="row g-0">
-          <div class="col-md-4">
-            <img src="/codigo-fonte/img/pao.jpeg" class="img-fluid rounded-start" alt="...">
-          </div>
-          <div class="col-md-8">
-            <div class="card-body">
-              <h5 class="card-title">Pães</h5>
-              <p class="card-text">Status: Aguardando retirada ou entrega.</p>
-              <p class="card-text1"><small class="text-body-secondary">Útima atualização há 40 minutos</small></p>
-                <div class="button-grid"> <!-- Botões para o card 2 -->
-                  <button type="button" class="btn btn-primary btn-sm">Instruções de entrega</button>
-                  <button type="button" class="btn btn-secondary btn-sm">Solicitar voluntário</button>
-                  <button type="button" class="btn btn-secondary btn-sm">Confirmar recebimento</button>
-                  <button type="button" class="btn btn-secondary btn-sm">Cancelar solicitação</button>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Leite</h5>
+                        <p class="card-text">Status: Aguardando aprovação pelo doador.</p>
+                        <p class="card-text1"><small class="text-body-secondary">Última atualização há 1 hora</small></p>
+                        <div class="button-grid">
+                            <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#cancelModal">
+                                Cancelar solicitação
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-          </div>
         </div>
-      </div>
-      <div class="card mb-3"> <!-- Card 3 -->
-        <div class="row g-0">
-          <div class="col-md-4">
-            <img src="/codigo-fonte/img/AÇOGUE.jpg " class="img-fluid rounded-start" alt="...">
-          </div>
-          <div class="col-md-8">
-            <div class="card-body">
-              <h5 class="card-title">Carnes </h5>
-              <p class="card-text">Status: Doação finalizada com sucesso.</p>
-              <p class="card-text1"><small class="text-body-secondary">Útima atualização há 2 horas</small></p>
-                <div class="button-grid"> <!-- Botões para o card 3 -->
-                 <button type="button" class="btn btn-primary btn-sm">Comprovente de entrega</button>
-                 <button type="button" class="btn btn-secondary btn-sm">Relatar um problema</button>
-                 <button type="button" class="btn btn-secondary btn-sm">Avaliar</button>
+        
+        <!-- Card 2 -->
+        <div class="card mb-3">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="/codigo-fonte/img/pao.jpeg" class="img-fluid rounded-start" alt="...">
                 </div>
-
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Pães</h5>
+                        <p class="card-text">Status: Aguardando retirada ou entrega.</p>
+                        <p class="card-text1"><small class="text-body-secondary">Última atualização há 40 minutos</small></p>
+                        <div class="button-grid">
+                            <button type="button" class="btn btn-primary btn-sm">Instruções de entrega</button>
+                            <button type="button" class="btn btn-secondary btn-sm">Solicitar voluntário</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#confirmModal">
+                                Confirmar recebimento
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#cancelModal">
+                                Cancelar solicitação
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      
+        
+        <!-- Card 3 -->
+        <div class="card mb-3">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="/codigo-fonte/img/AÇOGUE.jpg" class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Carnes</h5>
+                        <p class="card-text">Status: Doação finalizada com sucesso.</p>
+                        <p class="card-text1"><small class="text-body-secondary">Última atualização há 2 horas</small></p>
+                        <div class="button-grid">
+                            <button type="button" class="btn btn-primary btn-sm">Comprovante de entrega</button>
+                            <button type="button" class="btn btn-secondary btn-sm">Relatar um problema</button>
+                            <button type="button" class="btn btn-secondary btn-sm">Avaliar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
+    
     <!-- Rodapé -->
     <footer>
         <p>Copyright © 2025 ReAlimentar | Todos os direitos reservados.</p>
     </footer>
 
+    <!-- Modal de Cancelamento -->
+    <div class="modal fade" id="cancelModal" tabindex="-1" role="dialog" aria-labelledby="cancelModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cancelModalLabel">Cancelar Solicitação</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Tem certeza que deseja cancelar esta solicitação?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-danger" id="cancelConfirmButton">Sim, cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmar Recebimento -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalLabel">Confirmar Recebimento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Você realmente recebeu este item?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-success" id="confirmButton">Sim, recebi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
         crossorigin="anonymous"></script>
@@ -110,6 +162,20 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
         integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
         crossorigin="anonymous"></script>
+
+    <script>
+        // Lógica para o botão de confirmação de cancelamento
+        document.getElementById('cancelConfirmButton').addEventListener('click', function() {
+            alert("Solicitação cancelada com sucesso!");
+            $('#cancelModal').modal('hide');
+        });
+
+        // Lógica para o botão de confirmação de recebimento
+        document.getElementById('confirmButton').addEventListener('click', function() {
+            alert("Recebimento confirmado com sucesso!");
+            $('#confirmModal').modal('hide');
+        });
+    </script>
 </body>
 
 </html>

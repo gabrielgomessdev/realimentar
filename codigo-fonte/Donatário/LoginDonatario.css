@@ -1,0 +1,151 @@
+
+    html, body {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #006400;
+      padding: 15px 20px;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .navbar .menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar .menu li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .grid-item {
+      padding: 30px;
+    }
+
+    .divider {
+      background-color: #ccc;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: black;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .esqueci {
+      text-align: right;
+      margin: 10px 0;
+    }
+
+    .esqueci a {
+      text-decoration: none;
+      color:  rgb(41, 160, 230);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #006400;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .tipos-usuario {
+      margin-top: 30px;
+    }
+
+    .tipos-usuario p {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .opcoes button {
+      flex: 1 1 45%;
+      padding: 10px;
+      background-color: #90ee90;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 20px;
+      background-color: #006400;
+      text-align: center;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      .divider {
+        display: none;
+      }
+    }
