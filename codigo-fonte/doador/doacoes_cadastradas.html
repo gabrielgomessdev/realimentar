@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
     <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png">
+    <script defer src="script-cadastrar-docacao.js"></script>
     <title>ReAlimentar</title>
-    <script>
+    <!--<script>
         window.onload = function() {
             let instrucoes = `Seja bem-vindo, usuário!
 Nessa página existem algumas interações para simular o funcionamento real imaginado:
@@ -19,7 +20,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
     - Também é possível excluir alguma delas.`;
             alert(instrucoes);
         };
-    </script>
+    </script>-->
 </head>
 
 <body style="background-color: #f0eded70; font-family: Barlow Semi Condensed;">
@@ -48,8 +49,9 @@ Nessa página existem algumas interações para simular o funcionamento real ima
     <main>
         <div class="doacadastradas">
             <h1>Doações cadastradas</h1>
+            <div id="container-doacaoes"></div>
             
-            <div class="doacao" id="doacao1">
+            <!-- <div class="doacao" id="doacao1">
                 <img class="foto-doacao"
                         src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg"
                         alt="Imagem da doação">
@@ -58,7 +60,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                     <p class="status" id="status1">Status: Aguardando verificação da ReAlimentar</p>
 
                     <div class="acoes" id="botoes1">
-                        <!-- modal -->
+                        <!-- modal
                         <button class="editar" type="button" data-toggle="modal"
                                 data-target="#editar">Editar</button>
                         <button class="excluir" type="button" data-toggle="modal" data-target="#exclusao1">Excluir doação</button>
@@ -97,7 +99,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                 </div>
             </div>
 
-            <!-- modais excluir doação -->
+            <!-- modais excluir doação
             <div class="modal fade" id="exclusao1" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                   <div class="modal-content">
@@ -158,7 +160,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                 </div>
               </div>
 
-            <!-- modal editar -->
+            <!-- modal editar
             <div class="modal fade" id="editar" tabindex="-1" role="dialog" aria-labelledby="editar" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
@@ -189,7 +191,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                 </div>
             </div>
 
-            <!-- modal solicitações em aberto -->
+            <!-- modal solicitações em aberto
             <div class="modal fade" id="solicitacoes" tabindex="-1" role="dialog" aria-labelledby="solicitacoes"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
@@ -223,7 +225,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                                     <span><br>Após o aceite, você terá mais informações do donatário.</span>
                                 </div>
                             </div>
-                            <hr><!--outra solicitacao-->
+                            <hr><!--outra solicitacao
                             <div class="depoimentos">
                                 <div class="depoimentos-container">
                                     <div class="depoimento">
@@ -245,7 +247,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                                     <span><br>Após o aceite, você terá mais informações do donatário.</span>
                                 </div>
                             </div>
-                            <hr><!--outra solicitacao-->
+                            <hr><!--outra solicitacao
                             <div class="depoimentos">
                                 <div class="depoimentos-container">
                                     <div class="depoimento">
@@ -273,7 +275,7 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                 </div>
             </div>
 
-            <!--modal solicitação em andamento-->
+            <!--modal solicitação em andamento
             <div class="modal fade" id="emandamento" tabindex="-1" role="dialog" aria-labelledby="emandamento"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
@@ -337,10 +339,10 @@ Nessa página existem algumas interações para simular o funcionamento real ima
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>--->
 
             </div>
-    </main>
+        </main>
 
     <footer>
         <p style="color: #fff;">Copyright © 2025 ReAlimentar | Todos os direitos reservados. </p>
