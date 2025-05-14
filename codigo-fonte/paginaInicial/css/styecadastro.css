@@ -232,13 +232,15 @@ input::placeholder{
 }
 
 /* Rodapé */
-footer {
+footer{
+    padding: 7px 0;
+    display: flex;
+    margin: 0;
+    align-items: center;
     text-align: center;
-    position: relative;
     background-color: #538b57;
-    padding: 5px;
-  }
-  
+    color: white;
+}
 
 footer p{
     margin: 0;
