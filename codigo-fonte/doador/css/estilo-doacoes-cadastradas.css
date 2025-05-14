@@ -102,7 +102,7 @@ body{
     width: 260px;
     margin: auto;
     border-radius: 20px;
-    grid-row: 1/6;
+    grid-row: 1/5;
 }
 
 .exibicaoTituloDoacao{
@@ -211,6 +211,27 @@ body{
     background-color: #8CC726;
 } */
 
+.modal .close{
+    font-size: 20px;
+}
+
+.modal .close:hover{
+    background-color: #8CC726;
+    border-radius: 5px;
+}
+
+.modal button{
+    color: #000;
+}
+
+.modal button:hover{
+    background-color: #8CC726;
+}
+
+#confirmaExclusao:hover{
+    background-color: red;
+}
+
 footer{
     padding: 7px 0;
     display: flex;
@@ -229,7 +250,9 @@ footer p{
 @media (max-width: 800px) {
 
     .doacadastradas > h1{
-        padding-top: 5.5rem;
+        padding-top: 3rem;
+        padding-bottom: 2rem;
+        font-size: 35px;
       }
 
     #container-doacaoes .doacao{
@@ -238,6 +261,15 @@ footer p{
         gap: 10px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
+    }
+
+    .sem-doacao{
+        grid-column: span 4;
+    }
+
+    .msg-sem-doacao{
+        grid-column: span 4;
+        font-size: 14px;
     }
 
     .exibicaoFotoDoacao{
