@@ -71,11 +71,11 @@ body{
 } */
 
 #container-doacaoes .doacao{
-    padding: 10px 10px 10px 10px;
+    padding: 25px 10px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    margin: 30px auto;
+    margin: 50px auto;
     border: solid 1px rgb(187, 187, 187);
     border-radius: 20px;
     width: 60%;
@@ -154,7 +154,6 @@ body{
 }
 
 .doacao button{
-    padding: 0.4rem 1rem;
     border-radius: 10px;
     border: solid 1px rgb(187, 187, 187);
     background-color: #fff;
