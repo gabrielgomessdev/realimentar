@@ -68,15 +68,33 @@ document.getElementById("formAlterarCadastro").addEventListener("submit", functi
 });
 
 
-function logout() {
-  
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
+function excluirCadastro() {
+  const confirmacao = confirm("Tem certeza que deseja excluir seu cadastro? Esta ação é irreversível.");
 
-  sessionStorage.clear();
+  if (!confirmacao) return;
 
-  window.location.href = '/codigo-fonte/paginaInicial/';
+  const userLogado = JSON.parse(localStorage.getItem("userLogado"));
+  let listaDoador = JSON.parse(localStorage.getItem("listaDoador")) || [];
+
+  if (userLogado) {
+    
+    listaDoador = listaDoador.filter(doador => doador.emailUser !== userLogado.emailUser);
+ 
+    localStorage.setItem("listaDoador", JSON.stringify(listaDoador));
+
+    localStorage.removeItem("userLogado");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    sessionStorage.clear();
+
+    alert("Cadastro excluído com sucesso!");
+    window.location.href = "/codigo-fonte/paginaInicial/index.html";
+  } else {
+    alert("Nenhum usuário logado foi encontrado.");
+  }
 }
+
+
 
 
 var elem = document.getElementById("btnVideo");
