@@ -57,12 +57,10 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 }
 
 
-/*depoimentos*/
-
 .depoimentos h2 {
   text-align: center;
+  color: #538b57;
   font-size: 2rem;
-  margin-bottom: 2rem;
   font-weight: bold;
 }
 
@@ -111,7 +109,6 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   text-align: justify;
   font-size: 14px;
 }
-
 
 /*contato*/
 

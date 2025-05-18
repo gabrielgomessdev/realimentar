@@ -8,6 +8,7 @@ html,body{
     flex-direction: column;
 }
 
+
 .nav-item{
     margin-left: 10px;
 }
@@ -24,6 +25,7 @@ html,body{
 .navbar-nav .nav-link:hover{
     color: #ff914d !important;
 }
+
 
 body{
     min-height: 100vh;
