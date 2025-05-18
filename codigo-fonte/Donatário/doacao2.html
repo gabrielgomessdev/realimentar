@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/ReAlimentar - Icone.png"> <!--adicionar favicon/icone site aqui-->
+    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png"> <!--adicionar favicon/icone site aqui-->
 
     
 
@@ -28,14 +28,15 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
               <div class="navbar-nav ml-auto">
-                <a class="nav-item nav-link active" href="index.html">Início <span class="sr-only">(Página atual)</span></a>
-                <a class="nav-item nav-link" href="doacoesdisp.html">Doações</a>
+                <a class="nav-item nav-link " href="index.html">Início <span class="sr-only">(Página atual)</span></a>
+                <a class="nav-item nav-link active" href="doacoesdisp.html">Doações</a>
                 <a class="nav-item nav-link" href="minhaconta.html">Minha Conta</a>
                 <a class="nav-item nav-link" href="contato.html">Contato</a>
               </div>
             </div>
           </nav>
     </header>
+    <button onclick="window.history.back()" class="btn-voltar">← Voltar</button>
     <main>
       <h1>Doação disponível </h1>
       <br>
@@ -64,7 +65,8 @@
           </ul>
           </div>
           <div class="botoes">
-            <button>Solicitar Doação</button>
+            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#confirmModal">Solicitar Doação</button>
+            
             
           </div>
         </div>
@@ -86,6 +88,31 @@
       <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
         integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
         crossorigin="anonymous"></script>
+
+        <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmModalLabel">Confirmação de Solicitação</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Tem certeza de que deseja solicitar esta doação?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-success" id="confirmButton"> Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>  
+    <script>
+      document.getElementById('confirmButton').addEventListener('click', function () {
+        window.location.href = 'MinhasSolicitacoes.html';
+      });
+    </script>
     
     
 </body>
