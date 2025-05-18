@@ -10,11 +10,10 @@ window.onload = function () {
   }
 
   // Preenche os campos com dados atuais
-  document.getElementById("nome").value = userLogado.nomeUser || "";
-  document.getElementById("nomefantasia").value = userLogado.nomefantasiaUser || "";
+  document.getElementById("nomecadastro").value = userLogado.nomeUser || userLogado.nomefantasiaUser || "";
+  // document.getElementById("nomefantasia").value = userLogado.nomefantasiaUser || "";
   document.getElementById("email").value = userLogado.emailUser || "";
   document.getElementById("telefone1").value = userLogado.telefone1User || "";
-
   document.getElementById("logradouro").value = userLogado.logradouroUser || "";
   document.getElementById("numeroend").value = userLogado.numeroendUser || "";
   document.getElementById("bairro").value = userLogado.bairroUser || "";
@@ -51,8 +50,9 @@ function salvarAlteracoes() {
 
   if (userLogado) {
     // Atualiza os dados com os campos novos
-    userLogado.nomeUser = document.getElementById("nome").value;
+    userLogado.nomeUser = document.getElementById("nomecadastro").value;
     userLogado.nomefantasiaUser = document.getElementById("nomefantasia").value;
+    const emailAntigo = userLogado.emailUser;
     userLogado.emailUser = document.getElementById("email").value;
     userLogado.telefone1User = document.getElementById("telefone1").value;
     userLogado.logradouroUser = document.getElementById("logradouro").value;
@@ -93,19 +93,20 @@ function salvarAlteracoes() {
     let listaUsuario = JSON.parse(localStorage.getItem("listaUsuario")) || [];
 
     listaUsuario = listaUsuario.map((user) => {
-      if (user.emailUser === userLogado.emailUser) {
-        return userLogado;
-      }
-      return user;
-    });
+    if (user.emailUser === emailAntigo) {
+      return userLogado;
+    }
+    return user;
+  });
+
 
     localStorage.setItem("listaUsuario", JSON.stringify(listaUsuario));
 
     alert("Dados atualizados com sucesso!");
     window.location.reload();
-  } else {
-    alert("Erro: nenhum usuário logado encontrado.");
-  }
+    } else {
+      alert("Erro: nenhum usuário logado encontrado.");
+    }
 }
 
 // Função para o logout e limpar as credenciais
