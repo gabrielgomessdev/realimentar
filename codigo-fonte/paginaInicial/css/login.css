@@ -1,3 +1,5 @@
+
+
 html, body { /* configurações gerais do html e body */
     height: 100%;
     display: flex;
@@ -102,8 +104,10 @@ html, body { /* configurações gerais do html e body */
   }
 
   .esqueci { /* link para recuperação de senha */
-    text-align: right;
-    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
   }
 
   .esqueci a { /* estilo do link de recuperação de senha */
@@ -123,11 +127,10 @@ html, body { /* configurações gerais do html e body */
     text-decoration: none;
   }
 
-
-  .login-button { /* botão de login */
+.login-button { /* botão de login */
     margin-top: 15px;
     padding: 10px;
-    margin: auto;
+    margin: 40px;
     background-color: #407a44;
     color: white;
     border: 1px solid #538b57;
@@ -137,6 +140,8 @@ html, body { /* configurações gerais do html e body */
     text-decoration: none;
   }
 
+
+  
   .tipos-usuario { /* seção de tipos de usuário */
     margin-top: 30px;
     padding: 20px;

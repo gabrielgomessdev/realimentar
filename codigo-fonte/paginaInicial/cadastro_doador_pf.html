@@ -3,7 +3,10 @@
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="css/estilo-cadastro-pf.css">
-    <script defer src="script_cadastro_pf.js"></script>
+<<<<<<< HEAD
+    <script defer src="script/script_cadastro.js"></script>
+=======
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
@@ -13,31 +16,39 @@
 <body style="background-color: #f0eded70;">
     <header>
         <!--menu-->
-        <nav class="navbar navbar-expand-lg navbar-dark " style="background-color: #538b57"> 
-            <a class="navbar-brand" href="index.html">
-              <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150px" height="auto" class="d-inline-block align-top" alt="">
-              
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #538b57">
+            <a class="navbar-brand" href="/codigo-fonte/paginaInicial/index.html">
+                <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="110" height="30" class="d-inline-block align-top" alt="">
+                <!-- ReAlimentar -->
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
-              aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
-              <span class="navbar-toggler-icon"></span>
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
+                <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+<<<<<<< HEAD
               <div class="navbar-nav ml-auto">
                 <a class="nav-item nav-link" href="index.html">Início</a>
-                <a class="nav-item nav-link" href="login.html">Doações</a>
-                <a class="nav-item nav-link" href="login.html">Minha Conta</a>
+                <a class="nav-item nav-link" href="login.html">Acessar conta</a>
                 <a class="nav-item nav-link" href="contato.html">Contato</a>
               </div>
+=======
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-item nav-link" href="index.html">Início
+                    <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
+                    <a class="nav-item nav-link active" href="minhaconta.html">Minha Conta</a><span class="sr-only">(Página atual)</span></a>
+                    <a class="nav-item nav-link" href="contato.html">Contato</a>
+                </div>
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
             </div>
-          </nav>
+        </nav>
     </header>
 
     <main>
         <h1>Cadastro de doador</h1>
         <p class="subtitulo">Pessoa física</p>
 
-        <form onsubmit="return false" name="formulario">
+        <form name="cadastro_doador_pj" action="" method="POST">
             <div class="titulo-secao">
                 <p class="nome-secao">Dados para exibição</p>
             </div>
@@ -46,16 +57,11 @@
 
             <fieldset class="foto-perfil">
                 <img id="preview" src="/codigo-fonte/img/user-verde-escuro.png" alt="Prévia da foto de perfil" height="auto" width="200px">
-                <div class="alinhamento"><input type="file" accept="image/*" id="fotoPerfil" name="fotoPerfil"></div>
+                <div class="alinhamento"><input type="file" accept="image/*" id="foto-de-perfil" name="foto-de-perfil"></div>
 
                 <script>
-                    const input = document.getElementById('fotoPerfil');
+                    const input = document.getElementById('foto-de-perfil');
                     const preview = document.getElementById('preview');
-
-                    const savedImage = localStorage.getItem("fotoPerfil");
-                    if (savedImage) {
-                        preview.src = savedImage;
-                    }
                     
                     input.addEventListener('change', (event) => {
                       const file = event.target.files[0];
@@ -64,35 +70,36 @@
                         reader.onload = (e) => {
                           preview.src = e.target.result;
                           preview.style.display = 'block';
-
-                          localStorage.setItem("fotoPerfil", e.target.result);
                         }
                         reader.readAsDataURL(file);
                       } else {
                         preview.style.display = 'none';
-                        localStorage.removeItem("fotoPerfil");
                       }
                     });
                 </script>
 
             </fieldset>
 
+            <input type="hidden" name="perfil" value="doador_pf" style="display: none;">
+
             <fieldset class="dados">
                 <div class="item-form">
-                    <label>Nome completo</label>
-                    <input type="text" id="nome" name="nome" placeholder="Nome completo do doador" required>
+                    <label for="nome-completo">Nome completo</label>
+                    <input type="text" name="nome-completo" placeholder="Nome completo do doador" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Ocupação</label>
-                    <input type="text" id="ocupacao" name="ocupacao" placeholder="Profissão">
+                    <label for="ocupacao">Ocupação</label>
+                    <input type="text" name="ocupacao" placeholder="Profissão">
                 </div>
 
                 <div class="item-form">
-                    <label>Perfil anônimo</label>
+                    <label for="anonimo">Perfil anônimo</label>
                     <div class="opcoes-radio">
-                        <input type="radio" name="anonimo" value="sim"><label>Sim</label>
-                        <input type="radio" name="anonimo" value="nao"><label>Não</label>
+                        <input type="radio" name="anonimo" value="sim" id="sim">
+                        <label class="opcao" for="sim">Sim</label>
+                        <input type="radio" name="anonimo" value="não">
+                        <label class="opcao" for="nao">Não</label>
                     </div>
                 </div>
             </fieldset>
@@ -104,68 +111,97 @@
             <fieldset class="dados-registro">
 
                 <div class="item-form">
+<<<<<<< HEAD
                     <label>CPF</label>
-                    <input type="number" id="cpf" name="cpf" placeholder="CPF" required>
+                    <input type="text" id="cpf" name="cpf" maxlength="11" placeholder="CPF" required>
+=======
+                    <label for="cpf">CPF</label>
+                    <input type="number " name="cpf" placeholder="CPF" required>
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
                 </div>
 
                 <div class="item-form">
-                    <label>Endereço de email</label>
-                    <input type="email" id="email" name="email" placeholder="Email" required>
+                    <label for="email">Endereço de email</label>
+                    <input type="email" name="email" placeholder="Email" required>
                 </div>
 
                 <div class="item-form">
+<<<<<<< HEAD
                     <label>Telefone 01</label>
-                    <input type="tel" id="telefone1" name="telefone1" placeholder="(xx) xxxx-xxxx" required>
+                    <input type="text" id="telefone1" name="telefone1" maxlength="15" placeholder="(xx) xxxx-xxxx" required>
+=======
+                    <label for="telefone1">Telefone 01</label>
+                    <input type="tel" name="telefone1" placeholder="(xx) xxxx-xxxx" required>
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
                 </div>
 
                 <div class="item-form">
-                    <label>Tem WhatsApp?</label>
+                    <label for="wpp1">Tem WhatsApp?</label>
                     <div class="opcoes-radio">
-                        <input type="radio" name="whatsapp" value="sim"><label>Sim</label>
-                        <input type="radio" name="whatsapp" value="nao"><label>Não</label>
+                        <input type="radio" name="wpp1" value="sim" id="sim">
+                        <label class="opcao" for="sim">Sim</label>
+                        <input type="radio" name="wpp1" value="não">
+                        <label class="opcao" for="nao">Não</label>
                     </div>
                 </div>
 
                 <div class="item-form">
+<<<<<<< HEAD
                     <label>Telefone 02</label>
-                    <input type="tel" id="telefone2" name="telefone2" placeholder="(xx) xxxx-xxxx">
+                    <input type="text" id="telefone2" name="telefone2" maxlength="15" placeholder="(xx) xxxx-xxxx">
+=======
+                    <label for="telefone2">Telefone 02</label>
+                    <input type="tel" name="telefone2" placeholder="(xx) xxxx-xxxx">
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
                 </div>
     
                 <div class="item-form">
-                    <label>Tem WhatsApp?</label>
+                    <label for="wpp2">Tem WhatsApp?</label>
                     <div class="opcoes-radio">
-                        <input type="radio" name="whatsapp2" value="sim"><label>Sim</label>
-                        <input type="radio" name="whatsapp2" value="nao"><label>Não</label>
+                        <input type="radio" name="wpp2" value="sim" id="sim">
+                        <label class="opcao" for="sim">Sim</label>
+                        <input type="radio" name="wpp2" value="não">
+                        <label class="opcao" for="nao">Não</label>
                     </div>
+                </div>
+
+                <div class="item-form">
+<<<<<<< HEAD
+                    <label>CEP</label>
+                    <input type="text" id="cep" name="cep" maxlength="9" placeholder="CEP" required>
                 </div>
 
                 <div class="item-form">
                     <label>Endereço</label>
                     <input type="text" id="logradouro" name="logradouro" placeholder="Logradouro">
+=======
+                    <label for="logradouro">Endereço</label>
+                    <input type="text" name="logradouro" placeholder="Logradouro">
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
                 </div>
 
                 <div class="item-form">
-                    <label>Número</label>
-                    <input type="number" id="numeroend" name="numeroend" placeholder="Número" required>
+                    <label for="numero">Número</label>
+                    <input type="number" name="numero" placeholder="Número" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Complemento</label>
-                    <input type="text" id="complemento" name="complemento" placeholder="Complemento" required>
+                    <label for="complemento">Complemento</label>
+                    <input type="text" name="complemento" placeholder="Complemento" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Bairro</label>
-                    <input class="nome" id="bairro" type="text" name="bairro" placeholder="Bairro" required>
+                    <label for="bairro">Bairro</label>
+                    <input class="nome" type="text" name="bairro" placeholder="Bairro" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Cidade</label>
-                    <input class="nome" id="cidade" type="text" name="cidade" placeholder="Cidade" required>
+                    <label for="cidade">Cidade</label>
+                    <input class="nome" type="text" name="cidade" placeholder="Cidade" required>
                 </div>
 
                 <div class="item-form">
-                    <label>UF</label>
+                    <label for="uf">UF</label>
                     <select name="uf" id="uf" required>
                         <option value="">Selecione</option>
                         <option value="AC">AC</option>
@@ -199,18 +235,23 @@
                 </div>
 
                 <div class="item-form">
-                    <label>CEP</label>
-                    <input type="number" id="cep" name="cep" placeholder="CEP" required>
-                </div>
-
-                <div class="item-form">
+<<<<<<< HEAD
                     <label>Senha</label>
-                    <input type="password" id="senha" name="senha" placeholder="Letras, números e caracteres especiais" required>
+                    <input type="password" id="senha" name="senha" placeholder="Utilize uma senha forte" required>
+=======
+                    <label for="cep">CEP</label>
+                    <input type="number" name="cep" placeholder="CEP" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Confirmar senha</label>
-                    <input type="password" id="senha2" name="senha2" placeholder="Confirme sua senha" required>
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" placeholder="Letras, números e caracteres especiais" required>
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
+                </div>
+
+                <div class="item-form">
+                    <label for="confirma-senha">Confirmar senha</label>
+                    <input type="password" name="confirma-senha" placeholder="Confirme sua senha" required>
                 </div>
             </fieldset>
 
@@ -248,9 +289,17 @@
                       </div>
                     </div>
                   </div>
+<<<<<<< HEAD
                 </fieldset>    
-            <button type="button" class="enviar" onclick="cadastrar()">Cadastrar</button>
+            <button type="button" class="" onclick="cadastrar()">Cadastrar</button>
             <br> <br>
+=======
+            </fieldset>
+
+            <input class="enviar" type="submit" value="CADASTRAR">
+            <br>
+
+>>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
         </form>
 
 
@@ -275,6 +324,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
         integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
         crossorigin="anonymous"></script>
+
 
 </body>
 </html>

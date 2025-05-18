@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png">
+    <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/ReAlimentar - Icone.png">
     <title>ReAlimentar</title>
 </head>
 
@@ -23,9 +23,9 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav ml-auto">
-                    <a class="nav-item nav-link " href="index.html">Início</a>
+                    <a class="nav-item nav-link active" href="index.html">Início</a>
                     <a class="nav-item nav-link" href="doacoesdisp.html">Doações</a>
-                    <a class="nav-item nav-link active" href="minhaconta.html">Minha Conta</a>
+                    <a class="nav-item nav-link" href="minhaconta.html">Minha Conta</a>
                     <a class="nav-item nav-link" href="contato.html">Contato</a>
                 </div>
             </div>
@@ -68,9 +68,7 @@
                         <p class="card-text">Status: Aguardando retirada ou entrega.</p>
                         <p class="card-text1"><small class="text-body-secondary">Última atualização há 40 minutos</small></p>
                         <div class="button-grid">
-                            <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#deliveryInfoModal">
-                                Instruções de entrega
-                            </button>
+                            <button type="button" class="btn btn-primary btn-sm">Instruções de entrega</button>
                             <button type="button" class="btn btn-secondary btn-sm">Solicitar voluntário</button>
                             <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#confirmModal">
                                 Confirmar recebimento
@@ -203,37 +201,7 @@
             </div>
         </div>
     </div>
-
-    <!-- Modal Informações da Entrega -->
-    <div class="modal fade" id="deliveryInfoModal" tabindex="-1" role="dialog" aria-labelledby="deliveryInfoModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Informações da Entrega</h5>
-                    <button class="close" data-dismiss="modal"><span>&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <p><strong>Nome do Doador:</strong> João da Silva</p>
-                    <p><strong>Endereço para retirada:</strong><br>
-                        Av do Contorno, 123<br>
-                        Bairro Lourdes<br>
-                        Belo Horizonte - MG<br>
-                        CEP: 01010-000
-                    </p>
-                    <p><strong>Horário para retirada:</strong><br>
-                        Segunda a sexta, das 14h às 18h
-                    </p>
-                    <p><strong>Observações:</strong><br>
-                        Apresentar documento com foto.
-                    </p>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" crossorigin="anonymous"></script>
@@ -250,12 +218,14 @@
             $('#confirmModal').modal('hide');
         });
 
+        // Avaliação com estrelas (simples)
         document.getElementById('submitRating').addEventListener('click', function () {
             const comment = document.getElementById('ratingComment').value;
             alert("Avaliação enviada!\nComentário: " + comment);
             $('#ratingModal').modal('hide');
         });
 
+        // Relatar problema
         document.getElementById('submitProblem').addEventListener('click', function () {
             const type = document.getElementById('problemType').value;
             const description = document.getElementById('problemDescription').value;

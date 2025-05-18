@@ -1,21 +1,37 @@
-function cadastrar() {
-  const form = document.forms["formulario"];
-  const nome = form["nome"];
-  const ocupacao = form["ocupacao"];
-  const email = form["email"];
-  const cpf = form["cpf"];
-  const telefone1 = form["telefone1"];
-  const telefone2 = form["telefone2"];
-  const logradouro = form["logradouro"];
-  const numeroend = form["numeroend"];
-  const complemento = form["complemento"];
-  const bairro = form["bairro"];
-  const cidade = form["cidade"];
-  const uf = form["uf"];
-  const cep = form["cep"];
-  const senha = form["senha"];
-  const senha2 = form["senha2"];
-  const fotoPerfilBase64 = localStorage.getItem("fotoPerfil");
+/*função cep*/
+document.addEventListener("DOMContentLoaded", function () {
+    const cepInput = document.getElementById("cep");
+
+    cepInput.addEventListener("blur", function () {
+      const cep = cepInput.value.replace(/\D/g, "");
+
+      if (cep.length !== 8) {
+        alert("CEP inválido!");
+        return;
+      }
+
+      fetch(`https://viacep.com.br/ws/${cep}/json/`)
+        .then((response) => {
+          if (!response.ok) throw new Error("Erro na requisição");
+          return response.json();
+        })
+        .then((data) => {
+          if (data.erro) {
+            alert("CEP não encontrado!");
+            return;
+          }
+
+          document.getElementById("logradouro").value = data.logradouro || "";
+          document.getElementById("bairro").value = data.bairro || "";
+          document.getElementById("cidade").value = data.localidade || "";
+          document.getElementById("uf").value = data.uf || "";
+        })
+        .catch((error) => {
+          console.error("Erro ao buscar o CEP:", error);
+          alert("Erro ao buscar o CEP.");
+        });
+    });
+  });
 
 
 /*função para verificar o cpf*/
@@ -37,6 +53,28 @@ function cadastrar() {
 
     return resto === parseInt(cpf.substring(10, 11));
   }
+
+
+
+function cadastrar() {
+  const form = document.forms["formulario"];
+  const nome = form["nome"];
+  const ocupacao = form["ocupacao"];
+  const email = form["email"];
+  const cpf = form["cpf"];
+  const telefone1 = form["telefone1"];
+  const telefone2 = form["telefone2"];
+  const logradouro = form["logradouro"];
+  const numeroend = form["numeroend"];
+  const complemento = form["complemento"];
+  const bairro = form["bairro"];
+  const cidade = form["cidade"];
+  const uf = form["uf"];
+  const cep = form["cep"];
+  const senha = form["senha"];
+  const senha2 = form["senha2"];
+  const fotoPerfilBase64 = localStorage.getItem("fotoPerfil");
+
 
 
 
@@ -124,10 +162,11 @@ function cadastrar() {
     return;
   }
 
-  let listaDoador = JSON.parse(localStorage.getItem('listaDoador') || '[]');
+  let listaUsuario = JSON.parse(localStorage.getItem('listaUsuario') || '[]');
 
-  listaDoador.push({
+  listaUsuario.push({
     tipoUser: "doador_pf",
+    ativo: true,
     nomeUser: nome.value,
     ocupacaoUser: ocupacao.value,
     emailUser: email.value,
@@ -147,7 +186,7 @@ function cadastrar() {
     fotoPerfil: fotoPerfilBase64 || "",
   });
 
-  localStorage.setItem("listaDoador", JSON.stringify(listaDoador));
+  localStorage.setItem("listaUsuario", JSON.stringify(listaUsuario));
 
   alert(nome.value + " cadastrado(a) com sucesso!");
   form.reset();
