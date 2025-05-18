@@ -559,10 +559,23 @@ footer {
   color: #ffff;
 }
 
+.textodepoimento {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
 #sobrenos {
   text-align: center;
   color: #ffff;
   background-color: #8CC726;
+}
+
+.msg-sem-doacao{
+    text-align: center;
+    margin: auto;
+    font-size: 16px;
+    grid-column: span 3;
 }
 
 .container>button {
