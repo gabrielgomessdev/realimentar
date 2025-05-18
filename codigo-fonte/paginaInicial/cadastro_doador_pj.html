@@ -3,7 +3,6 @@
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="css/estilo-cadastro.css">
-    <script defer src="script/script_cadastro.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
@@ -23,20 +22,12 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-<<<<<<< HEAD
-              <div class="navbar-nav ml-auto">
-                <a class="nav-item nav-link" href="index.html">Início</a>
-                <a class="nav-item nav-link" href="login.html">Acessar conta</a>
-                <a class="nav-item nav-link" href="contato.html">Contato</a>
-              </div>
-=======
                 <div class="navbar-nav ml-auto">
                     <a class="nav-item nav-link" href="index.html">Início
                     <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
                     <a class="nav-item nav-link active" href="minhaconta.html">Minha Conta</a><span class="sr-only">(Página atual)</span></a>
                     <a class="nav-item nav-link" href="contato.html">Contato</a>
                 </div>
->>>>>>> 2f436dcd6e7a8b611d714759fbc337c25280007c
             </div>
         </nav>
     </header>
@@ -45,7 +36,7 @@
         <h1>Cadastro de doador</h1>
         <p class="subtitulo">Registro de instituição</p>
 
-         <form onsubmit="return false" name="formulario">
+        <form name="cadastro_doador_pj" action="" method="POST">
             <div class="titulo-secao">
                 <p class="nome-secao">Dados para exibição</p>
             </div>
@@ -77,17 +68,14 @@
 
             </fieldset>
 
-            <input type="hidden" name="perfil" value="doador_pj" style="display: none;">
-
-
             <fieldset class="dados">
                 <div class="item-form">
-                    <label>Nome fantasia da instituição</label>
-                    <input class="nome" type="text" name="nomefantasia" id="nomefantasia" placeholder="Nome pelo qual a instituição é conhecida" required>
+                    <label for="nome-fantasia">Nome fantasia da instituição</label>
+                    <input class="nome" type="text" name="nome-fantasia" placeholder="Nome pelo qual a instituição é conhecida" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Ramo de atuação</label>
+                    <label for="atuacao">Ramo de atuação</label>
                     <select name="atuacao" id="atuacao" required>
                         <option value="">Selecione</option>
                         <option value="agricultura">Agriultura</option>
@@ -99,37 +87,32 @@
                 </div>
 
                 <div class="item-form">
-                    <label>CEP</label>
-                    <input type="text" id="cep" name="cep" maxlength="9" placeholder="CEP" required>
+                    <label for="logradouro">Endereço da empresa</label>
+                    <input class="nome" type="text" name="logradouro" placeholder="Logradouro" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Endereço</label>
-                    <input type="text" id="logradouro" name="logradouro" placeholder="Logradouro">
+                    <label for="numero">Número</label>
+                    <input type="number " name="numero" placeholder="Número" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Número</label>
-                    <input type="number" id="numeroend" name="numeroend" placeholder="Número" required>
+                    <label for="complemento">Complemento</label>
+                    <input type="text" name="complemento" placeholder="Complemento" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Complemento</label>
-                    <input type="text" id="complemento" name="complemento" placeholder="Complemento" required>
+                    <label for="bairro">Bairro</label>
+                    <input class="nome" type="text" name="bairro" placeholder="Bairro" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Bairro</label>
-                    <input class="nome" id="bairro" type="text" name="bairro" placeholder="Bairro" required>
+                    <label for="cidade">Cidade</label>
+                    <input class="nome" type="text" name="cidade" placeholder="Cidade" required>
                 </div>
 
                 <div class="item-form">
-                    <label>Cidade</label>
-                    <input class="nome" id="cidade" type="text" name="cidade" placeholder="Cidade" required>
-                </div>
-
-                <div class="item-form">
-                    <label>UF</label>
+                    <label for="uf">UF</label>
                     <select name="uf" id="uf" required>
                         <option value="">Selecione</option>
                         <option value="AC">AC</option>
@@ -161,6 +144,11 @@
                         <option value="TO">TO</option>
                     </select>
                 </div>
+
+                <div class="item-form">
+                    <label for="cep">CEP</label>
+                    <input type="number" name="cep" placeholder="CEP" required>
+                </div>
             </fieldset>
 
             <br>
@@ -171,76 +159,76 @@
 
                 <div class="item-form">
                     <label>Razão social</label>
-                    <input class="nome" type="text" name="razaosocial" id="razaosocial" placeholder="Nome de registro da empresa" required>
+                    <input class="nome" type="text" name="razao-social" placeholder="Nome de registro da empresa" required>
                 </div>
 
                 <div class="item-form">
                     <label>Tipo de empresa</label>
-                    <select name="tipoempresa" id="tipoempresa" required>
+                    <select name="" id="" required>
                         <option value="">Selecione</option>
-                        <option value="Restaurante">Restaurante</option>
-                        <option value="Feira">Feira</option>
-                        <option value="Distribuidora">Distribuidora</option>
-                        <option value="Produra de alimentos">Produra de alimentos</option>
-                        <option value="Mercado">Mercado</option>
+                        <option value="">Restaurante</option>
+                        <option value="">Feira</option>
+                        <option value="">Distribuidora</option>
+                        <option value="">Produra de alimentos</option>
+                        <option value="">Mercado</option>
                     </select>
                 </div>
 
                 <div class="item-form">
                     <label>CNPJ</label>
-                    <input type="number" id="cnpj" name="cnpj" placeholder="CNPJ da empresa" required>
+                    <input type="number" name="cnpj" placeholder="CNPJ da empresa" required>
                 </div>
 
                 <div class="item-form">
                     <label>Autorização de funcionamento</label>
-                    <input type="number" id="afe" name="afe" placeholder="AFE - ANVISA">
+                    <input type="number" name="afe" placeholder="AFE - ANVISA">
                 </div>
 
                 <div class="item-form">
                     <label>Responsável pelo cadastro</label>
-                    <input class="nome" type="text" name="responsavel" id="responsavel" placeholder="Nome do responsável para contato" required>
+                    <input class="nome" type="text" name="" value="" placeholder="Nome do responsável para contato" required>
                 </div>
 
                 <div class="item-form">
                     <label>Cargo do responsável</label>
-                    <input class="nome" type="text" name="cargo" id="cargo" placeholder="Cargo do responsável" required>
+                    <input class="nome" type="text" name="" value="" placeholder="Cargo do responsável" required>
                 </div>
             </fieldset>
 
             <fieldset class="tel-contato">
                 <div class="item-form">
                     <label>Telefone principal</label>
-                    <input type="text" maxlength="15" name="telefone1" id="telefone1" placeholder="(xx) xxxx-xxxx" required>
+                    <input type="tel" name="" value="" placeholder="(xx) xxxx-xxxx" required>
                 </div>
                 <div class="item-form">
                     <label>Telefone do setor</label>
-                    <input type="text" maxlength="15" name="telefone2" id="telefone2" placeholder="(xx) xxxx-xxxx" required>
+                    <input type="tel" name="" value="" placeholder="(xx) xxxx-xxxx" required>
                 </div>
                 <div class="item-form">
                     <label>Telefone do responsável</label>
-                    <input type="text" maxlength="15" name="telefone3" id="telefone3" placeholder="(xx) xxxx-xxxx" required>
+                    <input type="tel" name="" value="" placeholder="(xx) xxxx-xxxx" required>
                 </div>
             </fieldset>
 
             <fieldset class="email-senha">
                 <div class="item-form">
                     <label>Email principal</label>
-                    <input type="email" name="email" id="email" placeholder="Email principal da instituição" required>
+                    <input type="email" name="" value="" placeholder="Email principal da instituição" required>
                 </div>
 
                 <div class="item-form">
                     <label>Email do setor responsável</label>
-                    <input type="email" name="emailsetor" id="emailsetor" placeholder="Email do setor responsável" required>
+                    <input type="email" name="" value="" placeholder="Email do setor responsável" required>
                 </div>
 
                 <div class="item-form">
                     <label>Senha</label>
-                    <input type="password" name="senha" id="senha" placeholder="Utilize uma senha forte" required>
+                    <input type="password" name="" value="" placeholder="Use letras, números e caracteres especiais" required>
                 </div>
 
                 <div class="item-form">
                     <label>Confirmar senha</label>
-                    <input type="password" name="senha2" id="senha2" placeholder="Confirme sua senha" required>
+                    <input type="password" name="" value="" placeholder="Confirme sua senha" required>
                 </div>
             
             </fieldset>
@@ -281,9 +269,8 @@
                   </div>
             </fieldset>
 
-            <button type="button" class="enviar" onclick="cadastrar()">Cadastrar</button>
-
-            <br><br>
+            <input class="enviar" type="submit" value="CADASTRAR">
+            <br>
 
         </form>
 
