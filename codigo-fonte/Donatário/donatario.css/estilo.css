@@ -8,11 +8,13 @@
   grid-template-rows: repeat(2, 100px);
 }
 
-body { /*tirando um espaço que tinha debaixo do footer*/
+body {
+  /*tirando um espaço que tinha debaixo do footer*/
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  font-family: "Barlow Semi Condensed", sans-serif;;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  ;
 }
 
 .navbar-nav .nav-link.active {
@@ -20,7 +22,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   font-weight: bolder;
 }
 
-.navbar-nav .nav-link:hover{
+.navbar-nav .nav-link:hover {
   color: #ff914d !important;
 }
 
@@ -68,28 +70,33 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 }
 
 
-.depoimentos-container {  
+.depoimentos-container {
   display: flex;
   gap: 40px;
   padding: 20px;
-  flex-wrap: wrap; /*faz a quebra de linha*/
+  flex-wrap: wrap;
+  /*faz a quebra de linha*/
 }
 
-.depoimento {  
+.depoimento {
   display: flex;
   flex-direction: row;
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 0 1px #000; /*borda fina*/
+  box-shadow: 0 0 1px #000;
+  /*borda fina*/
 }
 
-@media (min-width: 768px) { /*dividir a linha em dois card para telas maiores*/
+@media (min-width: 768px) {
+
+  /*dividir a linha em dois card para telas maiores*/
   .depoimento {
     width: calc(50% - 20px);
   }
 }
 
-.img-depoimento {  /*posição da img*/
+.img-depoimento {
+  /*posição da img*/
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,12 +110,14 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   border-radius: 8px;
 }
 
-.info { /*nome*/
+.info {
+  /*nome*/
   text-align: center;
   margin-top: 10px;
 }
 
-.depoimento > p { /*texto depoimento*/
+.depoimento>p {
+  /*texto depoimento*/
   text-align: justify;
   font-size: 14px;
 }
@@ -116,7 +125,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 
 /*contato*/
 
-.contato {  /*deixando em linha e alinhados em telas maiores*/
+.contato {
+  /*deixando em linha e alinhados em telas maiores*/
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -139,7 +149,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 }
 
 .contato-formulario input,
-.contato-formulario textarea { /*controlando tamanho das caixas*/
+.contato-formulario textarea {
+  /*controlando tamanho das caixas*/
   border: 1px solid #444343;
   border-radius: 10px;
   padding: 0.4rem;
@@ -147,23 +158,29 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   resize: none;
 }
 
-.contato-formulario button {  /*arrumando o botão*/
+.contato-formulario button {
+  /*arrumando o botão*/
   width: 100px;
   padding: 0.3rem 1rem;
   border-radius: 10px;
   border: 1px solid #a2a2a2;
   color: #ffff;
-  background-color: #407a44;;
+  background-color: #407a44;
+  ;
 }
 
 
-@media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
+@media (max-width: 1440px) {
+
+  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
   .contato {
     gap: 8rem;
   }
 }
 
-@media (max-width: 768px) { /* até 767px pega essa config*/
+@media (max-width: 768px) {
+
+  /* até 767px pega essa config*/
   .contato {
     flex-direction: column;
     text-align: justify;
@@ -196,36 +213,40 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   font-weight: bold;
 }
 
-.principios-container{ 
+.principios-container {
   display: flex;
   gap: 40px;
   padding: 20px;
-  flex-wrap: wrap; /*faz a quebra de linha*/
+  flex-wrap: wrap;
+  /*faz a quebra de linha*/
 }
 
-.principio-detail{
+.principio-detail {
   display: flex;
   flex-direction: column;
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 0 1px #000; /*borda fina*/
+  box-shadow: 0 0 1px #000;
+  /*borda fina*/
 
 }
 
-@media (min-width: 768px) { /*dividir a linha em dois card para telas maiores*/
+@media (min-width: 768px) {
+
+  /*dividir a linha em dois card para telas maiores*/
   .principio-detail {
     width: calc(50% - 20px);
   }
 }
 
-.principio{
+.principio {
   display: block;
   font-size: 17px;
   font-weight: bold;
   text-align: left;
 }
 
-.principio-descricao{
+.principio-descricao {
   text-align: justify;
 }
 
@@ -246,7 +267,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   }
 }
 
-#btnVideo {  /*arrumando o botão*/
+#btnVideo {
+  /*arrumando o botão*/
   width: 200px;
   padding: 0.6rem 1rem;
   border-radius: 10px;
@@ -280,7 +302,7 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   text-align: center;
 }
 
-.sobrenos h2 {  
+.sobrenos h2 {
   margin-bottom: 2rem;
   color: #fff;
   font-size: 2rem;
@@ -288,7 +310,8 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   font-weight: bold;
 }
 
-.sobrenos .conteudo {  /*deixando em coluna em telas menores*/
+.sobrenos .conteudo {
+  /*deixando em coluna em telas menores*/
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -307,7 +330,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   padding-left: 2rem;
 }
 
-@media (min-width: 768px) {  /*a partir de 769px pega essa config*/
+@media (min-width: 768px) {
+
+  /*a partir de 769px pega essa config*/
   .sobrenos .conteudo {
     flex-direction: row;
     justify-content: center;
@@ -356,7 +381,7 @@ footer {
 
 /*minha conta ambos perfis*/
 
-.minhaconta > h1{
+.minhaconta>h1 {
   text-align: center;
   padding-top: 5.5rem;
 }
@@ -371,7 +396,8 @@ footer {
   border-radius: 16px;
   padding: 3rem;
   width: 50%;
-  margin: 0 auto; /* pra centralizar na tela */
+  margin: 0 auto;
+  /* pra centralizar na tela */
   gap: 1rem;
   box-sizing: border-box;
 }
@@ -401,7 +427,7 @@ footer {
 
 /*cadastro doação perfil doador*/
 
-.cadastrodoacao > h1{
+.cadastrodoacao>h1 {
   text-align: center;
   padding-top: 7.5rem;
 }
@@ -416,7 +442,8 @@ footer {
   border-radius: 16px;
   padding: 4rem;
   width: 70%;
-  margin: 0 auto; /* pra centralizar na tela */
+  margin: 0 auto;
+  /* pra centralizar na tela */
   gap: 1rem;
   box-sizing: border-box;
 }
@@ -458,7 +485,7 @@ footer {
 }
 
 
-.cadastrodoacao button {  
+.cadastrodoacao button {
   width: 200px;
   padding: 0.6rem 1.1rem;
   border-radius: 10px;
@@ -469,7 +496,7 @@ footer {
 }
 
 @media (max-width:350px) {
-  .cadastrodoacao button {  
+  .cadastrodoacao button {
     width: 150px;
   }
 }
@@ -483,7 +510,7 @@ footer {
 
 /*doações cadastradas perfil doador*/
 
-.doacadastradas > h1{
+.doacadastradas>h1 {
   text-align: center;
   padding-top: 7.5rem;
 }

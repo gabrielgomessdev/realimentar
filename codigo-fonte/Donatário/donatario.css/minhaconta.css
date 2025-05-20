@@ -36,6 +36,7 @@ header {
 .navbar-nav {
   text-align: right;
   margin-right: 10px;
+  font-size:medium ;
 }
 
 .navbar-nav .nav-link:hover {
@@ -62,11 +63,7 @@ nav ul {
   padding: 0;
 }
 
-nav a {
-  text-decoration: none;
-  color: #fff;
-  font-weight: bold;
-}
+
 
 main {
   text-align: center;
