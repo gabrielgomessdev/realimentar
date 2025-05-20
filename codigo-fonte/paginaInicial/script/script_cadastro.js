@@ -92,6 +92,7 @@ function cadastrar() {
   const senha = form["senha"];
   const senha2 = form["senha2"];
   const fotoPerfilBase64 = localStorage.getItem("fotoPerfil");
+  const veiculo = form["veiculo"]
 
   
   if (email.value === "") {
@@ -161,6 +162,7 @@ function cadastrar() {
     cepUser: cep.value,
     senhaUser: btoa(senha.value),
     fotoPerfil: fotoPerfilBase64 || "",
+    veiculoUser: veiculo.value,
   };
 
   // Campos específicos por perfil
@@ -237,6 +239,7 @@ function cadastrar() {
     const ocupacao = form["ocupacao"];
     const anonimo = document.querySelector('input[name="anonimo"]:checked');
     const whatsapp = document.querySelector('input[name="whatsapp"]:checked');
+    const frios = document.querySelector('input[name="frios"]:checked');
 
     if (nome.value === "" || nome.value.length < 4) {
       alert("Preencha o nome corretamente!");

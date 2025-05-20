@@ -15,9 +15,9 @@
   <header>
     <!-- Cabeçalho de navegação -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #538b57">
-      <a class="navbar-brand" href="#">
-        <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top" alt="">
-        <!-- ReAlimentar -->
+      <a class="navbar-brand" href="/codigo-fonte/paginaInicial/index.html">
+        <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top"
+          alt="">
       </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
         aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
@@ -25,20 +25,36 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav ml-auto">
-          <a class="nav-item nav-link" href="index.html">Início</a>
+          <!-- botão de inicio -->
+          <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/index.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house"
+              viewBox="0 0 16 16" style="margin-top: -2px;">
+              <path
+                d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" />
+            </svg>
+            Início
+          </a>
           <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
-          <a class="nav-item nav-link" href="#">Minha conta</a>
-            <a class="nav-item nav-link" href="#popup1">Entregas</a>
-            <div id="popup1" class="overlay">
-              <div class="popup">
-                <p><a href="doaçõesParaTransporte.html">Doações para transporte</a></p>
-                <p><a href="entregaspendentes.html">Entregas Pendentes</a></p>
-                <p><a href="doaçõesentregues.html">Doações entregues</a></p>
-                <a class="fechar" href="#">&times;</a>
-              </div>
-            </div>
-            <span class="sr-only">(Página atual)</span>
-          <a class="nav-item nav-link active" href="/codigo-fonte/contato.html">Contato</a>
+           <!-- botão de acesso a minha conta -->
+          <a class="nav-item nav-link" href="minhaconta.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person"
+              viewBox="0 0 16 16" style="margin-top: -2px;">
+              <path
+                d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+            </svg>
+            Voluntário
+          </a>
+          <!-- botão de contato -->
+          <a class="nav-item nav-link active" href="/codigo-fonte/paginaInicial/contato.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-chat-left-dots" viewBox="0 0 16 16">
+              <path
+                d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+              <path
+                d="M5 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+            </svg>
+            Contato
+          </a>
         </div>
       </div>
     </nav>
