@@ -190,16 +190,12 @@ html,body {
     width: 95%;
 }
 
-.btn-nao-fez-acao:hover {
-    color: red !important;
-}
-
-.btn-fez-acao {
+.btn-seguro {
     background-color: #8cc726;
     border: solid 1px rgb(187, 187, 187);
 }
 
-.btn-fez-acao:hover {
+.btn-seguro:hover {
     background-color: #538b57;
     border: solid 1px rgb(187, 187, 187);
 }
@@ -286,6 +282,98 @@ html,body {
 .btn-atencao:hover {
     background-color: red;
     border: solid 1px #9c0d22;
+}
+
+/* Modal de visualizar solicitações */
+.container-solicitacoes > h5 {
+    color: #538b57;
+    text-align: center;
+    margin: 0 auto 5px;
+}
+
+.solicitacao {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    margin-bottom: 35px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.exib-padrao-donatario {
+    grid-column: span 6;
+    text-align: center;
+    padding: 15px 0 0 0;
+    margin: 0;
+}
+
+.exib-padrao-donatario > img {
+    width: 80px;
+    height: 80px;
+}
+
+.nome-solicitante {
+    grid-column: span 6;
+    font-weight: bold;
+    font-size: 17px;
+    text-align: center;
+    margin: 0;
+}
+
+.intro-solicitante {
+    grid-column: span 6;
+    margin: 0;
+    text-align: center;
+}
+
+.info-solicitante {
+    grid-column: span 2;
+    display: block;
+    align-items: center;
+    text-align: center;
+}
+
+.info-solicitante > .rotulo {
+    margin: 0 0 5px 0;
+    color: #538b57;
+    font-weight: 500;
+}
+
+.info-solicitante > .conteudo {
+    margin: 0 0 10px 0;
+}
+
+.acao-solicitante {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding-bottom: 15px;
+}
+
+.acao-solicitante > button {
+    margin: auto;
+    width: 80%;
+    padding: 5px 0;
+}
+
+.acao-solicitante > .interacaoDoacao:first-of-type {
+    background-color: #8cc7263a;
+}
+
+.acao-solicitante > .interacaoDoacao:last-of-type {
+    background-color: #ed5b013a;
+}
+
+.acao-solicitante > .interacaoDoacao:first-of-type:hover {
+    background-color: #8cc726;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+.acao-solicitante > .interacaoDoacao:last-of-type:hover {
+    background-color: #ed5b01;
+    border: solid 1px rgb(187, 187, 187);
+    color: white;
 }
 
 
