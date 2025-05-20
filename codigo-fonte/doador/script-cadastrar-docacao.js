@@ -383,7 +383,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                                 </div>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-primary btn-fez-acao" data-dismiss="modal" onclick="revisarDoacao(${indiceDoacao})">Pronta para doação!</button>
+                                <button type="button" class="btn btn-primary btn-seguro" data-dismiss="modal" onclick="revisarDoacao(${indiceDoacao})">Pronta para doação!</button>
                             </div>
                             </div>
                         </div>
@@ -446,7 +446,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                                 <textarea id="justExclusaoDoacao_${indiceDoacao}" placeholder="Ex: item foi descartado e não é mais possível realizar a doação / item se tornou inapropriado para consumo antes da data prevista"></textarea>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary btn-fez-acao" data-dismiss="modal">Fechar</button>
+                                <button type="button" class="btn btn-secondary btn-seguro" data-dismiss="modal">Fechar</button>
                             <button type="button" class="btn btn-primary btn-atencao" onclick="excluirDoacao(${indiceDoacao})">Excluir doação</button>
                             </div>
                             </div>
@@ -471,7 +471,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                     <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>
 
 
-                    <!-- MODAL DE EXIBIÇÃO DE VISUALIZAÇÕES -->
+                    <!-- MODAL DE EXIBIÇÃO DE SOLICITAÇÕES -->
                     <div class="modal fade" id="mostrarSolicitacoes_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="mostrarSolicitacoes_${indiceDoacao}Label" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">
@@ -482,94 +482,134 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <h5>Últimas solicitações:</h5>
-                                    <div class="container-solicitações">
-                                        <!-- Será trocado por geração através de JS -->
+                                    <div class="container-solicitacoes">
+                                        <h5>Solicitações em aberto</h5>
+                                        <p class="info-destaque">Após o aceite você terá acesso a mais informações do donatário</p>
+                                        <!-- Será trocado por geração através de JS (COMO??) -->
+
                                         <div class="solicitacao">
-                                            <img scr="/codigo-fonte/img/profile.png">
-                                            <p class="nome-solicitante">Nome</p>
-                                            <p>Doação Solicitada!</p>
+                                            <figure class="exib-padrao-donatario">
+                                                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
+                                            </figure>
+                                            <p class="nome-solicitante">Luke Skywalker</p>
+                                            <p class= "intro-solicitante">solicitou essa doação!</p>
+                                            
+                                            <div class="info-solicitante">
+                                                <p class="rotulo">Solicitação</p>
+                                                <p class="conteudo">dd/mm/aa - hh:mm</p>
+                                            </div>
+
+                                            <div class="info-solicitante">
+                                                <p class="rotulo">Localização</p>
+                                                <p class="conteudo">Cidade/UF</p>
+                                            </div>
+
+                                            <div class="info-solicitante">
+                                                <p class="rotulo">Reputação</p>
+                                                <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
+                                            </div>
+
+                                            <div class="acao-solicitante">
+                                                <button class="interacaoDoacao">Aceitar</button>
+                                                <button class="interacaoDoacao">Recusar</button>
+                                            </div>
                                         </div>
 
                                         <div class="solicitacao">
-                                        </div>
+                                            <figure class="exib-padrao-donatario">
+                                                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
+                                            </figure>
+                                            <p class="nome-solicitante">Rey</p>
+                                            <p class= "intro-solicitante">solicitou essa doação!</p>
+                                            
+                                            <div class="info-solicitante">
+                                                <p class="rotulo">Solicitação</p>
+                                                <p class="conteudo">dd/mm/aa - hh:mm</p>
+                                            </div>
 
+                                            <div class="info-solicitante">
+                                                <p class="rotulo">Localização</p>
+                                                <p class="conteudo">Cidade/UF</p>
+                                            </div>
+
+                                            <div class="info-solicitante">
+                                                <p class="rotulo">Reputação</p>
+                                                <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
+                                            </div>
+
+                                            <div class="acao-solicitante">
+                                                <button class="interacaoDoacao">Aceitar</button>
+                                                <button class="interacaoDoacao">Recusar</button>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                    <button type="button" class="btn btn-primary">Save changes</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
 
-
-
-
                     <!-- MODAL EXCLUIR DOAÇÃO -->
                     <div class="modal fade" id="modalExcluirDoacao_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalExcluirDoacaoLabel_${indiceDoacao}" aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="modalExcluirDoacaoLabel_${indiceDoacao}">Excluir doação</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <p>
-                                    Ao excluir essa doação, ela não ficará visível para nenhum outro usuário da ReAlimentar.<br>
-                                    Se tiver certeza de que deseja continuar, justifique a exclusão no campo abaixo. A doação será removida em seguida.
-                                </p>
-
-                                <p class="info-destaque">Caso apenas tenha detectado um erro no cadastro da doação, use o botão "Disponibilizar" na tela de doações cadastradas para editá-la.</p>
-
-                                <div class="doacao-a-excluir">
-                                    <h6>Doação a ser excluída</h6>
-                                    <div class="item-visualizacao-exclusao">
-                                        <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Foto da doação cadastrada" height="auto" width="200px">
-                                    </div>
-                                    
-                                    <div class="item-visualizacao-exclusao">
-                                        <p class="rotulo">Título:</p>
-                                        <p class="conteudo">${doacao.titulo}</p>
-                                    </div>
-
-                                    <div class="item-visualizacao-exclusao">
-                                        <p class="rotulo">Categoria:</p>
-                                        <p class="conteudo">${nomeCategoria}</p>
-                                    </div>
-
-                                    <div class="item-visualizacao-exclusao">
-                                        <p class="rotulo">Validade:</p>
-                                        <p class="conteudo">${doacao.validade}</p>
-                                    </div>
-
-                                    <div class="item-visualizacao-exclusao">
-                                        <p class="rotulo">Peso:</p>
-                                        <p class="conteudo">${doacao.peso} Kg</p>
-                                    </div>
-
-                                    <div class="item-visualizacao-exclusao">
-                                        <p class="rotulo">Descrição:</p>
-                                        <p class="conteudo">${doacao.descricao}</p>
-                                    </div>
-
-                                </div>
-
-                                <div class="form-exclusao">
-                                    <label for="justExlusaoDoacao_${indiceDoacao}" class="rotulo">Justifique a exclusão da doação:</label>
-                                    <textarea id="justExclusaoDoacao_${indiceDoacao}" placeholder="Ex: item foi descartado e não é mais possível realizar a doação / item se tornou inapropriado para consumo antes da data prevista"></textarea>
-                                </div>
-
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary btn-fez-acao" data-dismiss="modal">Fechar</button>
-                                <button type="button" class="btn btn-primary btn-atencao" onclick="excluirDoacao(${indiceDoacao})">Excluir doação</button>
-                            </div>
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalExcluirDoacaoLabel_${indiceDoacao}">Excluir doação</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                            </button>
                         </div>
+                        <div class="modal-body">
+                            <p>
+                                Ao excluir essa doação, ela não ficará visível para nenhum outro usuário da ReAlimentar.<br>
+                                Se tiver certeza de que deseja continuar, justifique a exclusão no campo abaixo. A doação será removida em seguida.
+                            </p>
+
+                            <div class="doacao-a-excluir">
+                                <h6>Doação a ser excluída</h6>
+                                <div class="item-visualizacao-exclusao">
+                                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Foto da doação cadastrada" height="auto" width="200px">
+                                </div>
+                                
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Título:</p>
+                                    <p class="conteudo">${doacao.titulo}</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Categoria:</p>
+                                    <p class="conteudo">${nomeCategoria}</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Validade:</p>
+                                    <p class="conteudo">${doacao.validade}</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Peso:</p>
+                                    <p class="conteudo">${doacao.peso} Kg</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Descrição:</p>
+                                    <p class="conteudo">${doacao.descricao}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="form-exclusao">
+                                <label for="justExlusaoDoacao_${indiceDoacao}" class="rotulo">Justifique a exclusão da doação:</label>
+                                <textarea id="justExclusaoDoacao_${indiceDoacao}" placeholder="Ex: item foi descartado e não é mais possível realizar a doação / item se tornou inapropriado para consumo antes da data prevista"></textarea>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-seguro" data-dismiss="modal">Fechar</button>
+                            <button type="button" class="btn btn-primary btn-atencao" onclick="excluirDoacao(${indiceDoacao})">Excluir doação</button>
+                        </div>
+                        </div>
+                    </div>
                     </div>
                 `
                 containerExibirDoacoes.appendChild(div);
@@ -588,19 +628,19 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    ...
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                    <button type="button" class="btn btn-primary">Save changes</button>
-                                </div>
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                ...
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary">Save changes</button>
+                            </div>
                             </div>
                         </div>
                     </div>
