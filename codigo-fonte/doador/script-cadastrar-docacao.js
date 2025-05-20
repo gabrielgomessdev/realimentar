@@ -1,11 +1,15 @@
+/* FUNCIONALIDADES DO DOADOR */
+
+/* FUNÇÃO - Alterar o cadastro da doação */
+/* CADASTRO DE DOAÇÕES */
 function cadastrarDoacao(){
 
-    /* ATRIBUI ID ÀS DOAÇÕES CADASTRADAS */
+    /* Atribui id às doações cadastradas */
     let ultimoId = parseInt(localStorage.getItem("ultimoIdDoacao")) || 0;
     let novoId = ultimoId + 1;
     localStorage.setItem("ultimoIdDoacao", novoId);
 
-    /* PARA CONFERIR DATA DE VALIDADE INSERIDA */
+    /* Parâmetros para conferir a data de validade inserida */
     let dataAtual = new Date();
     let dataInserida = dataValidade.value;
     let dataLimite = new Date(dataInserida);
@@ -14,48 +18,48 @@ function cadastrarDoacao(){
     console.log(`Data inserida pelo usuário: ${dataInserida}`);
     console.log(`Data considerada limite: ${dataLimite}`);
 
-    /* CONFERÊNCIA DO PREENCHIMENTO */
+    /* Confere o preenchimento do formulário */
     if (tituloDoacao.value == "" || tituloDoacao.value.length < 2) {
         tituloDoacao.focus();
-        alert('Escolha um título válido para a doação.');
+        alert('CADASTRO NÃO REALIZADO!\nEscolha um título válido para a doação.');
     } else if (categoriaDoacao.value == "") {
         categoriaDoacao.focus();
-        alert('Selecione uma categoria para a doação.');
+        alert('CADASTRO NÃO REALIZADO!\nSelecione uma categoria para a doação.');
     } else if (dataValidade.value == "") {
         dataValidade.focus();
-        alert('Informe a data de validade da doação.');
+        alert('CADASTRO NÃO REALIZADO!\nInforme a data de validade da doação.');
     } else if (dataAtual.getTime() > dataLimite.getTime()){
         dataValidade.focus();
-        alert('Você não pode inserir uma doação com data de validade expirada.');
+        alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada.');
     } else if (pesoDoacao.value == "") {
         pesoDoacao.focus();
-        alert('Informe o peso da doação.');
+        alert('CADASTRO NÃO REALIZADO!\nInforme o peso da doação.');
     } else if (cidadeOrigem.value == "") {
         cidadeOrigem.focus();
-        alert('Informe a cidade de retirada da doação.');
+        alert('CADASTRO NÃO REALIZADO!\nInforme a cidade de retirada da doação.');
     } else if (ufOrigem.value == "") {
         ufOrigem.focus();
-        alert('Informe o estado de retirada da doação.');
+        alert('CADASTRO NÃO REALIZADO!\nInforme o estado de retirada da doação.');
     } else {
-        /* SE TUDO CERTO, LÊ INFOS INSERIDAS NO HTML E FORMA O OBJETO A INTEGRAR A LISTA */
+        /* Se estiver tudo certo, lê infos inseridas no HTML e forma o objeto da doação a integrar a lista simulação de bd */
         let novaDoacao = {
             titulo: document.getElementById('tituloDoacao').value,
             categoria: document.getElementById('categoriaDoacao').value,
             validade: document.getElementById('dataValidade').value,
             peso: document.getElementById('pesoDoacao').value,
             descricao: document.getElementById('detalheDoacao').value,
-            cidade: document.getElementById('cidadeOrigem').value,
-            uf: document.getElementById('ufOrigem').value,
+            cidadeOrigem: document.getElementById('cidadeOrigem').value,
+            ufOrigem: document.getElementById('ufOrigem').value,
             imagem: document.getElementById('imagemDoacao').value,
             id: novoId,
             situacao: 'ativa',
-            status: 'Aguardando verificação da ReAlimentar',
+            status: 'Aguardando confirmação do doador',
             /* doador: puxar email p/ vincular a conta */
             /* donatario: deixar vazio até atribuir a um email */
             /* voluntario: deixar vazio até atribuir a um email */
         };
 
-        /* ACRESCENTA NA LISTA E SALVA NO LOCAL STORAGE */
+        /* Acrescente a doação na lista simulação de bd e salva no local storage*/
         doacoes.push(novaDoacao);
         localStorage.setItem('doacoes', JSON.stringify(doacoes));
 
@@ -63,35 +67,176 @@ function cadastrarDoacao(){
         console.log('Doação cadastrada: ', novaDoacao);
         console.log('Todas as doações: ', doacoes)
 
-        alert('Sua doação foi cadastrada com sucesso! Agradecemos pela parceria.')
+        alert('DOAÇÃO CADASTRADA COM SUCESSO!\nAgradecemos pela parceria.\n\nNão se esqueça de revisar e confirmar a publicação da doação para que ela se torne visível aos donatários da ReAlimentar')
+        window.location.href = 'doacoes_cadastradas.html' /* CORRIGIR LINK */
 
     }
     
 };
 
-/* INICIA A LISTA QUE IRÁ ARMAZENAR AS DOAÇÕES */
+function revisarDoacao(index) {
+
+    /* Puxa a lista com as doações para acesso */
+    const listaDoacoes = JSON.parse(localStorage.getItem('doacoes'));
+
+    /* Coleta os itens que podem ter sido alterados no modal */
+    let novoTitulo = document.getElementById(`tituloDoacaoEditado_${index}`).value;
+    let novaCategoria = document.getElementById(`categoriaDoacaoEditado_${index}`).value;
+    let novaValidade = document.getElementById(`dataValidadeEdicao_${index}`).value;
+    let novoPeso = document.getElementById(`pesoDoacaoEditado_${index}`).value;
+    let novaDescricao = document.getElementById(`detalheDoacaoEditado_${index}`).value;
+    let novaCidadeOrigem = document.getElementById(`cidadeOrigemEditado_${index}`).value;
+    let novaUFOrigem = document.getElementById(`ufOrigemEditado_${index}`).value;
+    let novaImagem = document.getElementById(``); /* NECESSÁRIO CORRIGIR NA EXIBIÇÃO */
+
+    /* Modifica os valores caso haja alteração */
+    if (novoTitulo !== "") {
+        listaDoacoes[index].titulo = novoTitulo;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+
+    if (novaCategoria !== "") {
+        listaDoacoes[index].categoria = novaCategoria;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+    
+    if (novaValidade !== "") {
+        listaDoacoes[index].validade = novaValidade;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+    
+    if (novoPeso !== "") {
+        listaDoacoes[index].peso = novoPeso;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+    
+    if (novaDescricao !== "") {
+        listaDoacoes[index].descricao = novaDescricao;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+    
+    if (novaCidadeOrigem !== "") {
+        listaDoacoes[index].cidadeOrigem = novaCidadeOrigem;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+    
+    if (novaUFOrigem !== "") {
+        listaDoacoes[index].ufOrigem = novaUFOrigem;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+    
+    if (novaImagem !== "") {
+        listaDoacoes[index].imagem = novaImagem;
+        /* Atualiza o local storage */
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    }
+
+
+
+    /* PARA TESTE, REMOVER DEPOIS */
+    let simulacaoSolicitacoes = [
+        {
+            nome: 'Darth Vader',
+            dataPedido: new Date('Maio 19, 2025 19:00:05'),
+            localizacao: 'Estrela da Morte'
+        },
+
+        {
+            nome: 'R2D2',
+            dataPedido: new Date('Maio 19, 2025 19:15:45'),
+            localizacao: 'Tatooine'
+        },
+
+        {
+            nome: 'Padmé Amidala',
+            dataPedido: new Date('Maio 19, 2025 19:07:05'),
+            localizacao: 'Naboo'
+        },
+
+        {
+            nome: 'Luke Skywalker',
+            dataPedido: new Date('Maio 19, 2025 19:00:05'),
+            localizacao: 'Tatooine'
+        }
+    ];
+
+    listaDoacoes[index].pedidos = simulacaoSolicitacoes;
+    localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
+
+
+    listaDoacoes[index].status = "Disponível para solicitações";
+    localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
+
+    location.reload();
+    alert('Doação disponibilizada para os donatários da ReAlimentar!');
+    
+
+}
+
+function excluirDoacao(index) {
+
+    /* Puxa a lista com as doações para acesso */
+    const listaDoacoes = JSON.parse(localStorage.getItem('doacoes'));
+    /* Coleta a justificativa inserida no modal */
+    let justificativa = document.getElementById(`justExclusaoDoacao_${index}`).value;
+
+    /* Confere o preenchimento do formulário */
+    if (justificativa.length < 5) {
+        alert('EXCLUSÃO NÃO REALIZADA!\nApresente uma justificativa para a exclusão.')
+
+    } else {
+        /* Acrescenta a informação de exclusão ao objeto e atualiza seu status na lista que simula o bd */
+        listaDoacoes[index].justExclusao = justificativa;
+        listaDoacoes[index].situacao = "inativa";
+        listaDoacoes[index].status = "Excluída pelo doador";
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
+        alert('DOAÇÃO EXCLUÍDA COM SUCESSO!\NA doação excluída da ReAlimentar e não está mais disponível para os donatários.');
+        location.reload();
+    }
+    
+}
+
+
+/* DOADOR - EXIBIÇÃO DOS ITENS NA TELA DO DOADOR */
+
+/* Inicia a lista que irá armazenar as doações */
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
+/* Identifica o espaço em que elas devem ser inseridas */
+const containerExibirDoacoes = document.getElementById('container-doacoes');
 
-/* EXIBIÇÃO DOS ITENS NA TELA */
-const containerExibirDoacoes = document.getElementById('container-doacaoes');
-
-if (doacoes.length === 0) {
-    const div = document.createElement('div');
-    div.classList.add('doacao');
+/* Critérios de exibição */
+/* ESSE CRITÉRIO IRÁ MUDAR QUANDO ACRESCENTAR O DADO DE LOGIN */
+if(doacoes.length === 0) { /* Caso não exista nada no local storage */
+    const div = document.createElement('div'); /* Informa qual elemento será criado */
+    div.classList.add('doacao'); /* Atribui classe ao elemento criado */
+    /* Informa o conteúdo contido na div criada */
     div.innerHTML = `
         <p class="msg-sem-doacao">
-            <span class="sem-doacao">Você ainda não cadastrou nenhuma doação.</span><br><br>
-            Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu 'Doador' da barra de navegação e, em seguida, acesse a opção 'Cadastrar Doação'.<br><br>
-            Sua doação será submetida a uma avaliação da nossa equipe e depois disso ficará disponível para os donatários.<br><br>
+            <span class="sem-doacao">Você ainda não cadastrou nenuma doação.</span><br><br>
+            Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
+            Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
             Sua ajuda faz a diferença na vida de outras pessoas!
         </p>
     `;
-    containerExibirDoacoes.appendChild(div);
-} else {
+    containerExibirDoacoes.appendChild(div); /* Coloca a div criada dentro da existente no HTML */
+} else { /* Caso existam dados no local storage */
 
+    /* Percorre os itens da lista de doações */
     doacoes.forEach(doacao => {
 
+        /* Permite nomear cada modal individualmente para poder acessar os itens específicos */
+        let indiceDoacao = doacoes.indexOf(doacao);
+
+        
+        /* Trata a informação da cateria de cada doação para exibir corretamente */
         let nomeCategoria = '';
 
         if (doacao.categoria == "cereaisGraos") {
@@ -108,312 +253,370 @@ if (doacoes.length === 0) {
             nomeCategoria = "Outros";
         }
 
-
-        var indiceDoacao = doacoes.indexOf(doacao);
-        numeroDoacaoExibida = indiceDoacao + 1;
-        classeBotaoAcao = 'acaoDoacao' + numeroDoacaoExibida;
-        classeDivDoacao = 'doacao' + numeroDoacaoExibida; /* Forma de numerar cada div para controlar exibição - Necessário? */
-
-
+        /* Cria e dá classe para cada div de exibição das doações mostradas */
         const div = document.createElement('div');
         div.classList.add('doacao');
 
+        /* Trata a informação do status para controlar a exibição */
+        if (doacao.situacao == 'ativa') {
+
+            if (doacao.status == "Aguardando confirmação do doador") {
+                div.innerHTML = `
+                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
+                    <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
+                    <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+            
+
+                    <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalRevisarDoacao_${indiceDoacao}">Disponibilizar</button>
+
+                    <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#excluiDoacao_${indiceDoacao}">Excluir</button>
 
 
-        /* Tratar info da categoria para exibição */
-
-        if (doacao.status == "Aguardando verificação da ReAlimentar") {
-            div.innerHTML = `
-                <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
-                <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
-                <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
-                <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
-                <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
-                
-                <button onclick="" data-toggle="modal" data-target="#editar" id="botaoEditarDoacao">Editar</button>
-                <button onclick="" id="botaoExcluir" data-toggle="modal" data-target="#exclusao1">Excluir doação</button>
-
-
-
-                <!-- Modal 'excluir' doação -->
-                <div class="modal fade" id="exclusao1" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                  <div class="modal-content rounded-3">
-                    <div class="modal-header">
-                      <h5 class="modal-title" id="exclusao">Excluir doação</h5>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                    </div>
-                    <div class="modal-body">
-                      <p>Deseja proseguir com a exclusão da doação? Ela não ficará mais disponível para os usuários da plataforma.</p>
-                    </div>
-                    <div class="modal-footer">
-                      <button id="fechar-exclusao" type="button" class="btn btn-primary" data-dismiss="modal">Fechar</button>
-                      <button onclick="excluirDoacao('doacao1')" type="submit" class="btn btn-danger" id="confirmaExclusao">Excluir</button>
-                    </div>
-                  </div>
-                </div>
-            `;
-
-            /* EXCLUIR DOAÇÃO: */
-            /* Conferir situação do data-target do elemento button */
-            /* Fazer não exibir apenas aquela doação + Mudar o status */
-
-            /* EDITAR DOAçÂO: */
-            /* Inserir modal de editar a doação puxando os dados inseridos naquela doação em específico - Não permitir modificar a validade */
-            /* Simular atualização do status como se fosse ok da plataforma? */
-
-            containerExibirDoacoes.appendChild(div);
-
-        } else if (doacao.status == "Disponível para solicitações") {
-            div.innerHTML = `
-                <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
-                <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
-                <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
-                <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
-                <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
-                
-                <button onclick="" data-toggle="modal" data-target="#solicitacoes" id="botaoVerSolicitacoes">Solicitações</button>
-                <button onclick="" id="botaoExcluir" data-toggle="modal" data-target="#exclusao1">Excluir doação</button>
-
-
-
-                <!-- Modal 'excluir' doação -->
-                <div class="modal fade" id="exclusao1" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                  <div class="modal-content rounded-3">
-                    <div class="modal-header">
-                      <h5 class="modal-title" id="exclusao">Excluir doação</h5>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                    </div>
-                    <div class="modal-body">
-                      <p>Deseja proseguir com a exclusão da doação? Ela não ficará mais disponível para os usuários da plataforma.</p>
-                    </div>
-                    <div class="modal-footer">
-                      <button id="fechar-exclusao" type="button" class="btn btn-primary" data-dismiss="modal">Fechar</button>
-                      <button onclick="excluirDoacao('doacao1')" type="submit" class="btn btn-danger" id="confirmaExclusao">Excluir</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Modal Visualizar Solcitações -->
-                <div class="modal fade" id="solicitacoes" tabindex="-1" role="dialog" aria-labelledby="solicitacoes"
-                aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="solicitacoes">Solicitações em aberto</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                   <!-- MODAL EDITAR DOAÇÃO -->
+                    <div class="modal fade" id="modalRevisarDoacao_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalRevisarDoacao_${indiceDoacao}Label" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="modalRevisarDoacao_${indiceDoacao}Label">Revisar e disponibilizar sua doação</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-                            <h5 style="text-align: center;">Últimas solicitações:</h5>
-                            <div class="depoimentos">
-                                <div class="depoimentos-container">
-                                    <div class="depoimento">
-                                        <div class="img-depoimento">
-                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
-                                            <div class="info">
-                                                <strong>Nome</strong><br>
-
-                                            </div>
-                                        </div>
-                                        <p>Doação solicitada! <br><span>Cidade: Belo Horizonte-MG</span></p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn" onclick="aceitarSolicitacao('status2')">Aceitar</button>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn">Recusar</button><br>
-                                    <span><br>Após o aceite, você terá mais informações do donatário.</span>
-                                </div>
+                                </button>
                             </div>
-                            <hr>
-                            <!--outra solicitacao -->
-                            <div class="depoimentos">
-                                <div class="depoimentos-container">
-                                    <div class="depoimento">
-                                        <div class="img-depoimento">
-                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
-                                            <div class="info">
-                                                <strong>Nome</strong><br>
-
-                                            </div>
-                                        </div>
-                                        <p>Doação solicitada! <br><span>Cidade: Sabará-MG</span></p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn" onclick="aceitarSolicitacao('status2')">Aceitar</button>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn">Recusar</button><br>
-                                    <span><br>Após o aceite, você terá mais informações do donatário.</span>
-                                </div>
-                            </div>
-                            <hr>
-                            <!--outra solicitacao-->
-                            <div class="depoimentos">
-                                <div class="depoimentos-container">
-                                    <div class="depoimento">
-                                        <div class="img-depoimento">
-                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
-                                            <div class="info">
-                                                <strong>Nome</strong><br>
-
-                                            </div>
-                                        </div>
-                                        <p>Doação solicitada! <br><span>Cidade: Governador Valadares-MG</span></p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn" onclick="aceitarSolicitacao('status2')">Aceitar</button>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;"
-                                        class="btn">Recusar</button><br>
-                                    <span><br>Após o aceite, você terá mais informações do donatário.</span>
-                                </div>
-                            </div>
-                            <hr>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            `;
-
-            /* EXCLUIR DOAÇÃO: */
-            /* Conferir situação do data-target do elemento button */
-            /* Fazer não exibir apenas aquela doação + Mudar o status */
-
-            containerExibirDoacoes.appendChild(div);
-
-        } else if (doacao.status == "Aguardando entrega ou retirada") {
-             div.innerHTML = `
-                <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
-                <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
-                <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
-                <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
-                <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+                            <div class="modal-body">
+                                <p>Antes de a sua doação ficar disponível na ReAlimentar você precisa conferir e confirmar as informações da doação que você cadastrou.<br>Caso seja necessário, faça as alterações por aqui.</p>
                 
-                <button onclick="" data-toggle="modal" data-target="#emandamento" id="botaoMaisOps">Mais opções</button>
-                <button onclick="" id="botaoExcluir" data-toggle="modal" data-target="#exclusao1">Excluir doação</button>
-
-
-                <!-- Modal 'excluir' doação -->
-                <div class="modal fade" id="exclusao1" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                  <div class="modal-content rounded-3">
-                    <div class="modal-header">
-                      <h5 class="modal-title" id="exclusao">Excluir doação</h5>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                    </div>
-                    <div class="modal-body">
-                      <p>Deseja proseguir com a exclusão da doação? Ela não ficará mais disponível para os usuários da plataforma.</p>
-                    </div>
-                    <div class="modal-footer">
-                      <button id="fechar-exclusao" type="button" class="btn btn-primary" data-dismiss="modal">Fechar</button>
-                      <button onclick="excluirDoacao('doacao1')" type="submit" class="btn btn-danger" id="confirmaExclusao">Excluir</button>
-                    </div>
-                  </div>
-                </div>
-
-
-                <!-- Modal Solicitações em andamento -->
-                <div class="modal fade" id="emandamento" tabindex="-1" role="dialog" aria-labelledby="emandamento"
-                aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="emandamento">Solicitações em andamento</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-                            <h5 style="text-align: center;">Últimas atualizações:</h5>
-                            <div class="depoimentos">
-                                <div class="depoimentos-container">
-                                    <div class="depoimento">
-                                        <div class="img-depoimento">
-                                            <img src="/codigo-fonte/img/profile.png" width="100px" height="100px" class="img">
-                                            <div class="info">
-                                                <strong>Nome</strong><br>
-
-                                            </div>
+                                <div class="formEditarDoacao">
+                                    <h6>Essa é a sua doação:</h6>
+                                    <fieldset id="espaco-foto-doacao" class="foto-doacao-revisar">
+                                        <img id="imagemDoacaoAtual" src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Prévia da foto de perfil" height="auto" width="200px">
+                                        <div class="alinhamento">
+                                            <input type="file" accept="image/*" id="imagemDoacaoEditado" name="imagemDoacaoEditado">
                                         </div>
-                                        <p>Doação aceita! <br><span>Cidade: Belo Horizonte-MG</span></p>
+                                        <script>
+                                            const input = document.getElementById('espaco-foto-doacao');
+                                            const preview = document.getElementById('imagemDoacaoAtual');
+                
+                                            input.addEventListener('change', (event) => {
+                                            const file = event.target.files[0];
+                                            if (file) {
+                                                const reader = new FileReader();
+                                                reader.onload = (e) => {
+                                                preview.src = e.target.result;
+                                                preview.style.display = 'block';
+                                                }
+                                                reader.readAsDataURL(file);
+                                            } else {
+                                                preview.style.display = 'none';
+                                            }
+                                            });
+                                        </script>
+                                    </fieldset>
+                                    <div class="itemEdicao">
+                                        <label for="tituloDoacaoEditado_${indiceDoacao}">Título:</label>
+                                        <input type="text" id="tituloDoacaoEditado_${indiceDoacao}" placeholder="${doacao.titulo}">
+                                    </div>
+                                    <div class="itemEdicao">
+                                        <label for="categoriaDoacaoEditado_${indiceDoacao}">Categoria:</label>
+                                        <select id="categoriaDoacaoEditado_${indiceDoacao}">
+                                            <option value="">${nomeCategoria}</option>
+                                            <option value="cereaisGraos">Cereais e Grãos</option>
+                                            <option value="hortifruti">Hortifruti</option>
+                                            <option value="laticinios">Laticínios</option>
+                                            <option value="proteinas">Proteínas</option>
+                                            <option value="refeicoesProntas">Refeições Prontas</option>
+                                            <option value="outros">Outros</option>
+                                        </select>
+                                    </div>
+                                    <div class="itemEdicao">
+                                        <label for="dataValidadeEdicao_${indiceDoacao}">Data de validade:</label>
+                                        <input type="date" id="dataValidadeEdicao_${indiceDoacao}" data-toggle="tooltip" data-placement="top" title="Validade informada no cadastro: ${doacao.validade}">
+                                    </div>
+                
+                                    <div class="itemEdicao">
+                                        <label for="pesoDoacaoEditado_${indiceDoacao}">Peso total:</label>
+                                        <input type="number" id="pesoDoacaoEditado_${indiceDoacao}" placeholder="${doacao.peso} Kg">
+                                    </div>
+                                    <div class="itemEdicao">
+                                        <label for="cidadeOrigemEditado_${indiceDoacao}">Cidade:</label>
+                                        <input type="text" id="cidadeOrigemEditado_${indiceDoacao}" placeholder="${doacao.cidade}">
+                                    </div>
+                                    <div class="itemEdicao">
+                                        <label for="ufOrigemEditado_${indiceDoacao}">UF:</label>
+                                        <select id="ufOrigemEditado_${indiceDoacao}" placeholder="teste">
+                                            <option value="">${doacao.uf}</option>
+                                            <option value="AC">Acre</option>
+                                            <option value="AL">Alagoas</option>
+                                            <option value="AP">Amapá</option>
+                                            <option value="AM">Amazonas</option>
+                                            <option value="BA">Bahia</option>
+                                            <option value="CE">Ceará</option>
+                                            <option value="DF">Distrito Federal</option>
+                                            <option value="ES">Espírito Santo</option>
+                                            <option value="GO">Goiás</option>
+                                            <option value="MA">Maranhão</option>
+                                            <option value="MT">Mato Grosso</option>
+                                            <option value="MS">Mato Grosso do Sul</option>
+                                            <option value="MG">Minas Gerais</option>
+                                            <option value="PA">Pará</option>
+                                            <option value="PB">Paraíba</option>
+                                            <option value="PR">Paraná</option>
+                                            <option value="PE">Pernambuco</option>
+                                            <option value="PI">Piauí</option>
+                                            <option value="RJ">Rio de Janeiro</option>
+                                            <option value="RN">Rio Grande do Norte</option>
+                                            <option value="RS">Rio Grande do Sul</option>
+                                            <option value="RO">Rondônia</option>
+                                            <option value="RR">Roraima</option>
+                                            <option value="SC">Santa Catarina</option>
+                                            <option value="SP">São Paulo</option>
+                                            <option value="SE">Sergipe</option>
+                                            <option value="TO">Tocantins</option>
+                                        </select>
+                                    </div>
+                                    <div class="itemEdicao">
+                                        <label for="detalheDoacaoEditado_${indiceDoacao}">Descrição:</label>
+                                        <textarea id="detalheDoacaoEditado_${indiceDoacao}" placeholder="${doacao.descricao}"></textarea>
                                     </div>
                                 </div>
-                                <div>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn" data-toggle="modal"
-                                    data-target="#info">Instruções de entrega</button> 
-                                    <div class="modal fade" id="info" tabindex="-1" role="dialog" aria-labelledby="info" aria-hidden="true">
-                                        <div class="modal-dialog" role="document">
-                                          <div class="modal-content">
-                                            <div class="modal-header">
-                                              <h5 class="modal-title" id="info">Instruções de entrega</h5>
-                                              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                                                <span aria-hidden="true">&times;</span>
-                                              </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <div style="text-align: left;">
-                                                <h5>Dados do donatário:</h5> <br>
-                                                <p>Nome completo: </p><br>
-                                                <p>Telefone: </p> <br>
-                                                <p>E-mail: </p> <br>
-                                                <p>Endereço: </p> <br>
-                                                <link rel="stylesheet" href="https://cdn.positus.global/production/resources/robbu/whatsapp-button/whatsapp-button.css">
-                                                    <a id="robbu-whatsapp-button" target="_blank" href="https://api.whatsapp.com/send?phone=55111234567890">
-                                                    <img src="https://cdn.positus.global/production/resources/robbu/whatsapp-button/whatsapp-icon.svg">
-                                                    </a>
-                                                </div>
-                                            </div>                                          
-                                        </div>
-                                        </div>
-                                      </div>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn" onclick="confirmarEntrega('status3');ocultarBotoes('botoes3')">Confirmar entrega</button> 
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary btn-fez-acao" data-dismiss="modal" onclick="revisarDoacao(${indiceDoacao})">Pronta para doação!</button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- MODAL EXCLUIR DOAÇÃO -->
+                    <div class="modal fade" id="excluiDoacao_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="excluiDoacao_${indiceDoacao}Label" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="excluiDoacao_${indiceDoacao}Label">Excluir doação</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p>
+                                Ao excluir essa doação, ela não ficará visível para nenhum outro usuário da ReAlimentar.<br>
+                                Se tiver certeza de que deseja continuar, justifique a exclusão no campo abaixo. A doação será removida em seguida.
+                            </p>
+
+                            <p class="info-destaque">Caso apenas tenha detectado um erro no cadastro da doação, use o botão "Disponibilizar" na tela de doações cadastradas para editá-la.</p>
+
+                            <div class="doacao-a-excluir">
+                                <h6>Doação a ser excluída</h6>
+                                <div class="item-visualizacao-exclusao">
+                                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Foto da doação cadastrada" height="auto" width="200px">
                                 </div>
-                                <div> <br>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Solicitar voluntário</button>
-                                    <button type="submit" style="background-color: #ccc9c9; color: #000;" class="btn">Cancelar doação</button>
+                                
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Título:</p>
+                                    <p class="conteudo">${doacao.titulo}</p>
                                 </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Categoria:</p>
+                                    <p class="conteudo">${nomeCategoria}</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Validade:</p>
+                                    <p class="conteudo">${doacao.validade}</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Peso:</p>
+                                    <p class="conteudo">${doacao.peso} Kg</p>
+                                </div>
+
+                                <div class="item-visualizacao-exclusao">
+                                    <p class="rotulo">Descrição:</p>
+                                    <p class="conteudo">${doacao.descricao}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="form-exclusao">
+                                <label for="justExlusaoDoacao_${indiceDoacao}" class="rotulo">Justifique a exclusão da doação:</label>
+                                <textarea id="justExclusaoDoacao_${indiceDoacao}" placeholder="Ex: item foi descartado e não é mais possível realizar a doação / item se tornou inapropriado para consumo antes da data prevista"></textarea>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary btn-fez-acao" data-dismiss="modal">Fechar</button>
+                            <button type="button" class="btn btn-primary btn-atencao" onclick="excluirDoacao(${indiceDoacao})">Excluir doação</button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            
+                containerExibirDoacoes.appendChild(div);
+
+            } else if (doacao.status == "Disponível para solicitações") {
+                div.innerHTML = `
+                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
+                    <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
+                    <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+
+
+                    <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#mostrarSolicitacoes_${indiceDoacao}">Ver solicitações</button>
+
+                    <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>
+
+
+                    <!-- MODAL DE EXIBIÇÃO DE VISUALIZAÇÕES -->
+                    <div class="modal fade" id="mostrarSolicitacoes_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="mostrarSolicitacoes_${indiceDoacao}Label" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="mostrarSolicitacoes_${indiceDoacao}Label">Solicitações recebidas</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <h5>Últimas solicitações:</h5>
+                                    <div class="container-solicitações">
+                                        <!-- Será trocado por geração através de JS -->
+                                        <div class="solicitacao">
+                                            <img scr="/codigo-fonte/img/profile.png">
+                                            <p class="nome-solicitante">Nome</p>
+                                            <p>Doação Solicitada!</p>
+                                        </div>
+
+                                        <div class="solicitacao">
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary">Save changes</button>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            `;
-            /* EXCLUIR DOAÇÃO: */
-            /* Conferir situação do data-target do elemento button */
-            /* Fazer não exibir apenas aquela doação + Mudar o status */
 
-            containerExibirDoacoes.appendChild(div);
 
-        } else if (doacao.status == "Doação finalizada") {
-            div.innerHTML = `
-                <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
-                <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
-                <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
-                <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
-                <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
-            `;
 
-            containerExibirDoacoes.appendChild(div);
+
+
+                    <!-- MODAL EXCLUIR DOAÇÃO -->
+                    <div class="modal fade" id="modalExcluirDoacao_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalExcluirDoacaoLabel_${indiceDoacao}" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="modalExcluirDoacaoLabel_${indiceDoacao}">Excluir doação</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p>
+                                    Ao excluir essa doação, ela não ficará visível para nenhum outro usuário da ReAlimentar.<br>
+                                    Se tiver certeza de que deseja continuar, justifique a exclusão no campo abaixo. A doação será removida em seguida.
+                                </p>
+
+                                <p class="info-destaque">Caso apenas tenha detectado um erro no cadastro da doação, use o botão "Disponibilizar" na tela de doações cadastradas para editá-la.</p>
+
+                                <div class="doacao-a-excluir">
+                                    <h6>Doação a ser excluída</h6>
+                                    <div class="item-visualizacao-exclusao">
+                                        <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Foto da doação cadastrada" height="auto" width="200px">
+                                    </div>
+                                    
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Título:</p>
+                                        <p class="conteudo">${doacao.titulo}</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Categoria:</p>
+                                        <p class="conteudo">${nomeCategoria}</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Validade:</p>
+                                        <p class="conteudo">${doacao.validade}</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Peso:</p>
+                                        <p class="conteudo">${doacao.peso} Kg</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Descrição:</p>
+                                        <p class="conteudo">${doacao.descricao}</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-exclusao">
+                                    <label for="justExlusaoDoacao_${indiceDoacao}" class="rotulo">Justifique a exclusão da doação:</label>
+                                    <textarea id="justExclusaoDoacao_${indiceDoacao}" placeholder="Ex: item foi descartado e não é mais possível realizar a doação / item se tornou inapropriado para consumo antes da data prevista"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary btn-fez-acao" data-dismiss="modal">Fechar</button>
+                                <button type="button" class="btn btn-primary btn-atencao" onclick="excluirDoacao(${indiceDoacao})">Excluir doação</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+                containerExibirDoacoes.appendChild(div);
+            } else if (doacao.status == "Aguardando entrega ou retirada") {
+                 div.innerHTML = `
+                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
+                    <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
+                    <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Launch demo modal</button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    ...
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+                containerExibirDoacoes.appendChild(div);
+            } else if (doacao.status == "Doação finalizada") {
+                div.innerHTML = `
+                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
+                    <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
+                    <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+                `;
+                containerExibirDoacoes.appendChild(div);
+            }
         }
     });
-
-
-}
-/* MODAL DE EXCLUIR DOAÇÃO PRECISA DE JUSTIFICATIVA */
+}    
