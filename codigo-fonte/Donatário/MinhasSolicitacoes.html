@@ -114,7 +114,7 @@
         <p>Copyright © 2025 ReAlimentar | Todos os direitos reservados.</p>
     </footer>
 
-    <!-- Modal Cancelar -->
+    <!--  Cancelar -->
     <div class="modal fade" id="cancelModal" tabindex="-1" role="dialog" aria-labelledby="cancelModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -131,7 +131,7 @@
         </div>
     </div>
 
-    <!-- Modal Confirmar Recebimento -->
+    <!--  Confirmar Recebimento -->
     <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -148,7 +148,7 @@
         </div>
     </div>
 
-    <!-- Modal Avaliação -->
+    <!--  Avaliação -->
     <div class="modal fade" id="ratingModal" tabindex="-1" role="dialog" aria-labelledby="ratingModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -170,7 +170,7 @@
         </div>
     </div>
 
-    <!-- Modal Relatar Problema -->
+    <!--  Relatar Problema -->
     <div class="modal fade" id="problemModal" tabindex="-1" role="dialog" aria-labelledby="problemModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -220,7 +220,7 @@
             $('#confirmModal').modal('hide');
         });
 
-        // Avaliação com estrelas (simples)
+        // Avaliação com estrelas (ainda sem funcionar)
         document.getElementById('submitRating').addEventListener('click', function () {
             const comment = document.getElementById('ratingComment').value;
             alert("Avaliação enviada!\nComentário: " + comment);
@@ -241,7 +241,65 @@
             $('#problemModal').modal('hide');
             document.getElementById('problemForm').reset();
         });
+
+        
     </script>
+    <script>
+    function removerCard(botao) {
+        const card = botao.closest('.card');
+        if (card) {
+            card.remove();
+        }
+    }
+
+    document.getElementById('cancelConfirmButton').addEventListener('click', function () {
+        $('#cancelModal').modal('hide');
+        // remover o card 
+        setTimeout(() => {
+            const activeCard = document.querySelector('#cancelModal').relatedCard;
+            removerCard(activeCard);
+        }, 300);
+    });
+
+    document.getElementById('submitRating').addEventListener('click', function () {
+        const comment = document.getElementById('ratingComment').value;
+        alert("Avaliação enviada!\nComentário: " + comment);
+        $('#ratingModal').modal('hide');
+        setTimeout(() => {
+            const activeCard = document.querySelector('#ratingModal').relatedCard;
+            removerCard(activeCard);
+        }, 300);
+    });
+
+    document.getElementById('submitProblem').addEventListener('click', function () {
+        const type = document.getElementById('problemType').value;
+        const description = document.getElementById('problemDescription').value;
+
+        if (!type || !description) {
+            alert("Preencha todos os campos.");
+            return;
+        }
+
+        alert("Problema relatado com sucesso!\nTipo: " + type + "\nDescrição: " + description);
+        $('#problemModal').modal('hide');
+        document.getElementById('problemForm').reset();
+
+        setTimeout(() => {
+            const activeCard = document.querySelector('#problemModal').relatedCard;
+            removerCard(activeCard);
+        }, 300);
+    });
+
+    //  botão que abriu o modal para saber de qual card ele veio
+    document.querySelectorAll('[data-target="#cancelModal"], [data-target="#ratingModal"], [data-target="#problemModal"]').forEach(button => {
+        button.addEventListener('click', function () {
+            const modalId = this.getAttribute('data-target');
+            const modal = document.querySelector(modalId);
+            modal.relatedCard = this.closest('.card');
+        });
+    });
+</script>
+
 </body>
 
 </html>
