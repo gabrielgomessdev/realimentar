@@ -457,6 +457,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                 containerExibirDoacoes.appendChild(div);
 
             } else if (doacao.status == "Disponível para solicitações") {
+
                 div.innerHTML = `
                     <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
@@ -482,67 +483,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <div class="container-solicitacoes">
-                                        <h5>Solicitações em aberto</h5>
-                                        <p class="info-destaque">Após o aceite você terá acesso a mais informações do donatário</p>
-                                        <!-- Será trocado por geração através de JS (COMO??) -->
-
-                                        <div class="solicitacao">
-                                            <figure class="exib-padrao-donatario">
-                                                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
-                                            </figure>
-                                            <p class="nome-solicitante">Luke Skywalker</p>
-                                            <p class= "intro-solicitante">solicitou essa doação!</p>
-                                            
-                                            <div class="info-solicitante">
-                                                <p class="rotulo">Solicitação</p>
-                                                <p class="conteudo">dd/mm/aa - hh:mm</p>
-                                            </div>
-
-                                            <div class="info-solicitante">
-                                                <p class="rotulo">Localização</p>
-                                                <p class="conteudo">Cidade/UF</p>
-                                            </div>
-
-                                            <div class="info-solicitante">
-                                                <p class="rotulo">Reputação</p>
-                                                <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
-                                            </div>
-
-                                            <div class="acao-solicitante">
-                                                <button class="interacaoDoacao">Aceitar</button>
-                                                <button class="interacaoDoacao">Recusar</button>
-                                            </div>
-                                        </div>
-
-                                        <div class="solicitacao">
-                                            <figure class="exib-padrao-donatario">
-                                                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
-                                            </figure>
-                                            <p class="nome-solicitante">Rey</p>
-                                            <p class= "intro-solicitante">solicitou essa doação!</p>
-                                            
-                                            <div class="info-solicitante">
-                                                <p class="rotulo">Solicitação</p>
-                                                <p class="conteudo">dd/mm/aa - hh:mm</p>
-                                            </div>
-
-                                            <div class="info-solicitante">
-                                                <p class="rotulo">Localização</p>
-                                                <p class="conteudo">Cidade/UF</p>
-                                            </div>
-
-                                            <div class="info-solicitante">
-                                                <p class="rotulo">Reputação</p>
-                                                <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
-                                            </div>
-
-                                            <div class="acao-solicitante">
-                                                <button class="interacaoDoacao">Aceitar</button>
-                                                <button class="interacaoDoacao">Recusar</button>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <div class="container-solicitacoes"></div>
                                 </div>
                             </div>
                         </div>
@@ -613,6 +554,80 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                     </div>
                 `
                 containerExibirDoacoes.appendChild(div);
+
+
+
+                /* Para preencher o modal de solicitações em aberto */
+
+                /* Identifica o espaço em que as solicitações devem ser inseridas */
+                const modalSolicitacoes = document.getElementById(`mostrarSolicitacoes_${indiceDoacao}`);
+                const containerExibirSolicitacoes = modalSolicitacoes.querySelector('.container-solicitacoes');
+
+
+                /* Cria e dá classe para a div de cabeçalho das dolicitações recebdias */
+                const divCabecalho = document.createElement('div');
+                divCabecalho.classList.add('cabecalho-container-solicitacoes');
+
+
+             
+                if (Array.isArray(doacao.pedidos) && doacao.pedidos.length > 0) {
+
+                    divCabecalho.innerHTML = `
+                            <h5>Solicitações em aberto</h5>
+                            <p class="info-destaque">Após o aceite você terá acesso a mais informações do donatário</p>
+                        `;
+                    containerExibirSolicitacoes.appendChild(divCabecalho);
+
+                    doacao.pedidos.forEach(pedido => {
+
+                        /* Cria e dá classe para cada div de exibição das solicitações recebidas */
+                        const divPedido = document.createElement('div');
+                        divPedido.classList.add('solicitacao');
+
+                        divPedido.innerHTML = `
+                            <figure class="exib-padrao-donatario">
+                                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
+                            </figure>
+                            <p class="nome-solicitante">${pedido.nome}</p>
+                            <p class= "intro-solicitante">solicitou essa doação!</p>
+                                            
+                            <div class="info-solicitante">
+                                <p class="rotulo">Solicitação</p>
+                                <p class="conteudo">${pedido.dataPedido}</p>
+                            </div>
+
+                            <div class="info-solicitante">
+                                <p class="rotulo">Localização</p>
+                                <p class="conteudo">${pedido.localizacao}</p>
+                            </div>
+
+                            <div class="info-solicitante">
+                                <p class="rotulo">Reputação</p>
+                                <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
+                            </div>
+
+                            <div class="acao-solicitante">
+                                <button class="interacaoDoacao">Aceitar</button>
+                                <button class="interacaoDoacao">Recusar</button>
+                            </div>
+                        `;
+
+                    containerExibirSolicitacoes.appendChild(divPedido);
+
+                    });
+
+                } else {
+
+                    divCabecalho.innerHTML = `
+                            <h5 style="padding-bottom: 16px">Recebendo solicitações</h5>
+                            <p class="info-destaque">Sua doação já está disponível para os donatários, mas ainda não houve nenhuma solicitação. Confira novamente mais tarde.</p>
+                        `;
+                    containerExibirSolicitacoes.appendChild(divCabecalho);
+                    console.log(`<h5>Recebendo solicitações</h5>
+                    <p class="info-destaque">Sua doação já está disponível para os donatários, mas ainda não houve nenhuma solicitação. Confira novamente mais tarde.</p>`);
+                }
+
+
             } else if (doacao.status == "Aguardando entrega ou retirada") {
                  div.innerHTML = `
                     <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
