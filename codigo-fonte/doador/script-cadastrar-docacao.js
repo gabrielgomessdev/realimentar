@@ -9,6 +9,19 @@ function cadastrarDoacao(){
     let novoId = ultimoId + 1;
     localStorage.setItem("ultimoIdDoacao", novoId);
 
+    /* Verificar imagem*/
+    let fileInput = document.getElementById('imagemDoacao');
+    let file = fileInput.files[0];
+
+    if (!file) {
+        alert('Por favor, selecione uma imagem.');
+        return;
+    }
+
+    let reader = new FileReader();
+        reader.onload = function (e) {
+        let imagemBase64 = e.target.result;
+
     /* Parâmetros para conferir a data de validade inserida */
     let dataAtual = new Date();
     let dataInserida = dataValidade.value;
@@ -40,7 +53,7 @@ function cadastrarDoacao(){
     } else if (ufOrigem.value == "") {
         ufOrigem.focus();
         alert('CADASTRO NÃO REALIZADO!\nInforme o estado de retirada da doação.');
-    } else {
+    } else {  
         /* Se estiver tudo certo, lê infos inseridas no HTML e forma o objeto da doação a integrar a lista simulação de bd */
         let novaDoacao = {
             titulo: document.getElementById('tituloDoacao').value,
@@ -50,7 +63,7 @@ function cadastrarDoacao(){
             descricao: document.getElementById('detalheDoacao').value,
             cidadeOrigem: document.getElementById('cidadeOrigem').value,
             ufOrigem: document.getElementById('ufOrigem').value,
-            imagem: document.getElementById('imagemDoacao').value,
+            imagem: imagemBase64 || "",
             id: novoId,
             situacao: 'ativa',
             status: 'Aguardando confirmação do doador',
@@ -73,11 +86,15 @@ function cadastrarDoacao(){
     }
     
 };
+    reader.readAsDataURL(file);
+}
 
 function revisarDoacao(index) {
 
     /* Puxa a lista com as doações para acesso */
     const listaDoacoes = JSON.parse(localStorage.getItem('doacoes'));
+
+    let doacao = listaDoacoes[index];
 
     /* Coleta os itens que podem ter sido alterados no modal */
     let novoTitulo = document.getElementById(`tituloDoacaoEditado_${index}`).value;
@@ -87,7 +104,9 @@ function revisarDoacao(index) {
     let novaDescricao = document.getElementById(`detalheDoacaoEditado_${index}`).value;
     let novaCidadeOrigem = document.getElementById(`cidadeOrigemEditado_${index}`).value;
     let novaUFOrigem = document.getElementById(`ufOrigemEditado_${index}`).value;
-    let novaImagem = document.getElementById(``); /* NECESSÁRIO CORRIGIR NA EXIBIÇÃO */
+    let inputImagem = document.getElementById(`imagemEditada_${index}`);
+    let novaImagemArquivo = inputImagem.files[0];
+
 
     /* Modifica os valores caso haja alteração */
     if (novoTitulo !== "") {
@@ -132,10 +151,16 @@ function revisarDoacao(index) {
         localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
     }
     
-    if (novaImagem !== "") {
-        listaDoacoes[index].imagem = novaImagem;
-        /* Atualiza o local storage */
-        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes))
+    if (novaImagemArquivo) {
+        let reader = new FileReader();
+        reader.onload = function (e) {
+            doacao.imagem = e.target.result;
+            localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
+            // Atualiza a interface ou recarrega a lista se necessário
+        };
+        reader.readAsDataURL(novaImagemArquivo);
+    } else {
+        localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
     }
 
 
@@ -205,9 +230,12 @@ function excluirDoacao(index) {
 
 
 /* DOADOR - EXIBIÇÃO DOS ITENS NA TELA DO DOADOR */
-
+ 
 /* Inicia a lista que irá armazenar as doações */
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+
+/* Organiza a posição das doações para decrescente*/
+doacoes.reverse();
 
 /* Identifica o espaço em que elas devem ser inseridas */
 const containerExibirDoacoes = document.getElementById('container-doacoes');
@@ -262,10 +290,10 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
 
             if (doacao.status == "Aguardando confirmação do doador") {
                 div.innerHTML = `
-                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                     <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
                     <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
             
@@ -290,29 +318,27 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                 
                                 <div class="formEditarDoacao">
                                     <h6>Essa é a sua doação:</h6>
-                                    <fieldset id="espaco-foto-doacao" class="foto-doacao-revisar">
-                                        <img id="imagemDoacaoAtual" src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Prévia da foto de perfil" height="auto" width="200px">
+                                    <fieldset id="espaco-foto-doacao_${indiceDoacao}" class="foto-doacao-revisar">
+                                        <img id="imagemDoacaoAtual_${indiceDoacao}" src="${doacao.imagem}" alt="Prévia da foto da doação" width="200px">
                                         <div class="alinhamento">
-                                            <input type="file" accept="image/*" id="imagemDoacaoEditado" name="imagemDoacaoEditado">
+                                            <input type="file" accept="image/*" id="imagemEditada_${indiceDoacao}">
                                         </div>
                                         <script>
-                                            const input = document.getElementById('espaco-foto-doacao');
-                                            const preview = document.getElementById('imagemDoacaoAtual');
-                
-                                            input.addEventListener('change', (event) => {
+                                        document.getElementById("imagemEditada_${indiceDoacao}").addEventListener("change", function(event) {
                                             const file = event.target.files[0];
+                                            const preview = document.getElementById("imagemDoacaoAtual_${indiceDoacao}");
                                             if (file) {
                                                 const reader = new FileReader();
                                                 reader.onload = (e) => {
-                                                preview.src = e.target.result;
-                                                preview.style.display = 'block';
-                                                }
+                                                    preview.src = e.target.result;
+                                                    preview.style.display = 'block';
+                                                    // Armazena temporariamente em um atributo para pegar no revisarDoacao()
+                                                    preview.setAttribute('data-imagem-base64', e.target.result);
+                                                };
                                                 reader.readAsDataURL(file);
-                                            } else {
-                                                preview.style.display = 'none';
                                             }
-                                            });
-                                        </script>
+                                        });
+                                    </script>
                                     </fieldset>
                                     <div class="itemEdicao">
                                         <label for="tituloDoacaoEditado_${indiceDoacao}">Título:</label>
@@ -411,7 +437,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                             <div class="doacao-a-excluir">
                                 <h6>Doação a ser excluída</h6>
                                 <div class="item-visualizacao-exclusao">
-                                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Foto da doação cadastrada" height="auto" width="200px">
+                                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
                                 </div>
                                 
                                 <div class="item-visualizacao-exclusao">
@@ -459,10 +485,10 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
             } else if (doacao.status == "Disponível para solicitações") {
 
                 div.innerHTML = `
-                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                     <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
                     <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
 
@@ -509,7 +535,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                             <div class="doacao-a-excluir">
                                 <h6>Doação a ser excluída</h6>
                                 <div class="item-visualizacao-exclusao">
-                                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Foto da doação cadastrada" height="auto" width="200px">
+                                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" height="auto" width="200px">
                                 </div>
                                 
                                 <div class="item-visualizacao-exclusao">
@@ -630,10 +656,10 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
 
             } else if (doacao.status == "Aguardando entrega ou retirada") {
                  div.innerHTML = `
-                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                     <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
                     <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
 
@@ -663,10 +689,10 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                 containerExibirDoacoes.appendChild(div);
             } else if (doacao.status == "Doação finalizada") {
                 div.innerHTML = `
-                    <img src="https://www.bangkok-ecoleducasse-studio.com/wp-content/uploads/2024/11/IMG_20250131_161712-scaled.jpg" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
-                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Satus:</span> ${doacao.status}</p>
+                    <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                     <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
                     <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
                 `;
@@ -675,3 +701,14 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
         }
     });
 }    
+
+
+/*Gerar relatório*/
+var elem = document.getElementById("relatorio");
+elem.addEventListener(
+  "click",
+  function () {
+    window.print()
+  },
+  false
+);

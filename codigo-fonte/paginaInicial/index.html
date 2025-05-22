@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/codigo-fonte/paginaInicial/estilo.css">
     <script defer src="script/script.js"></script>
+    <script defer src="script/script_contato.js"></script>
     <script defer src="script/script_depoimento.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900%27">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -142,19 +143,19 @@
 
         <!--entre em contato-->
         <div class="contato">
-            <h2 class="branco">Entre em contato</h2> <br>
-            <form class="contato-formulario" style="color: #fff">
-                <label for="nome">Nome:</label>
-                <input type="text" id="nome" name="nome">
+        <h2 class="branco">Entre em contato</h2> <br>
+            <form onsubmit="return false" class="contato-formulario" name="formulario" style="color: #fff;">
+            <label>Nome:</label>
+            <input type="text" id="nome" name="nome" required>
 
-                <label for="email">E-mail:</label>
-                <input type="email" id="email" name="email">
+            <label>E-mail:</label>
+            <input type="email" id="email" name="email" required>
 
-                <label for="mensagem">Mensagem:</label>
-                <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+            <label>Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
 
-                <button type="submit">Enviar</button>
-            </form>
+            <button type="button" onclick="contato()">Enviar</button>
+        </form>
         </div>
 
 

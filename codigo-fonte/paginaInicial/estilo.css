@@ -499,6 +499,12 @@ footer {
   background-color: #8CC726;
 }
 
+.textodepoimento {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
 .container>button {
   width: 100px;
   padding: 0.3rem 1rem;

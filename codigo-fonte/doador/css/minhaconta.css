@@ -27,7 +27,9 @@ body {
   color: #ff914d !important;
 }
 
-
+.navbar-nav i{
+    padding-right: 5px;
+}
 
 /* MAIN */
 main {
@@ -38,9 +40,11 @@ main {
 }
 
 h1 {
+  padding-top: 3rem;
   font-size: 2rem;
   margin-bottom: 2rem;
   font-weight: bold;
+  padding-bottom: 2rem;
 }
 
 /* PAINEL */

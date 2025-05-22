@@ -32,6 +32,10 @@ body { /*tirando um espaço que tinha debaixo do footer*/
     color: #ff914d !important;
 }
 
+.navbar-nav i{
+    padding-right: 5px;
+}
+
 /*inicio pagina inicial*/
 
 /*doações*/
@@ -164,10 +168,6 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   text-decoration: none;
 }
 
-/* .contato-formulario button:hover{
-  background-color: #407a44;
-  color: #ff;
-} */
 
 @media (max-width: 1440px){  /*forçando um espaçamento em tela maiores e diminuindo nas menores*/
   .contato {
@@ -198,41 +198,6 @@ body { /*tirando um espaço que tinha debaixo do footer*/
     align-self: center;
   }
 }
-
-/*redistribuição*/
-
-/* .redis {
-  text-align: center;
-}
-
-.principio{
-  display: block;
-  font-size: 17px;
-  font-weight: bold;
-  text-align: left;
-}
-
-.principio-descricao{
-  text-align: justify;
-  margin: 15px;
-}
-
-#btnVideo {  
-  width: 200px;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
-  border: 1px solid #a2a2a2;
-  color: #ffff;
-  background-color: #FF914D;
-  text-decoration: none;
-}
-
-#iframe {
-  display: flex;
-  flex-direction: column;
-  padding-top: 1rem;
-  align-items: center;
-} */
 
  /* Princípios */
 .principios h2 {
@@ -372,32 +337,12 @@ body { /*tirando um espaço que tinha debaixo do footer*/
 /*footer*/
 
 footer {
+  color: #fff;
   text-align: center;
   position: relative;
   background-color: #538b57;
   padding: 5px;
 }
-
-
-
-/*fim pagina inicial*/
-
-
-
-
-/*login*/
-
-
-
-
-/*cadastro*/
-
-
-
-
-/*doacoes*/
-
-
 
 
 /*minha conta ambos perfis*/

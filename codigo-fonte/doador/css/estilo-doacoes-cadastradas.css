@@ -29,8 +29,11 @@ html,body {
 .doacoescadastradas > h1 {
     color: #538b57;
     text-align: center;
+    padding-bottom: 3rem;
     padding: 80px;
     margin: 0;
+    font-weight: bold;
+    font-size: 35px;
 }
 
 /* DENTRO DO MAIN - Containers de exibição das doações */
@@ -379,17 +382,22 @@ html,body {
 
 /* RODAPÉ */
 footer {
-    background-color: #538b57;
-    color: white;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    padding: 7px 0;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background-color: #538b57;
+  color: #fff;
+  padding: 5px;
 }
 
-footer p {
-    margin: auto;
-}
+/* footer {
+  text-align: center;
+  position: relative;
+  background-color: #538b57;
+  padding: 5px;
+  color: #fff;
+} */
 
 @media (max-width: 800px) {
 

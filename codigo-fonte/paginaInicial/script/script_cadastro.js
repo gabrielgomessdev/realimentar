@@ -99,7 +99,7 @@ function cadastrar() {
     email.focus();
     return;
   }
-  if (telefone1.value === "" || telefone1.value.length < 15) {
+  if (telefone1.value === "") {
     alert("Preencha o telefone 01 corretamente!");
     telefone1.focus();
     return;

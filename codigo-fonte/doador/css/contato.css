@@ -22,6 +22,10 @@ body {
   color: #ff914d !important;
 }
 
+.navbar-nav i{
+    padding-right: 5px;
+}
+
 
 h1{
   color: #538b57;
