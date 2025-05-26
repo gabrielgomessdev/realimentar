@@ -72,6 +72,30 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+/*Alterar imagem do carrossel para telas maiores*/
+function trocarImagensCarrossel() {
+  const imagens = [
+    { id: "img1", pequena: "/codigo-fonte/img/carrossel1.jpg", grande: "/codigo-fonte/img/carrossel4.png" },
+    { id: "img2", pequena: "/codigo-fonte/img/carrossel2.jpg", grande: "/codigo-fonte/img/carrossel5.png" },
+    { id: "img3", pequena: "/codigo-fonte/img/carrossel3.jpg", grande: "/codigo-fonte/img/carrossel6.png" },
+  ];
+
+  const seTelaGrande = window.innerWidth >= 1024;
+
+  imagens.forEach(({ id, pequena, grande }) => {
+    const img = document.getElementById(id);
+    if (img) {
+      img.src = seTelaGrande ? grande : pequena;
+    }
+  });
+}
+
+window.addEventListener("load", trocarImagensCarrossel);
+window.addEventListener("resize", trocarImagensCarrossel);
+
+
+
+
 const btnVideo = document.getElementById('btnVideo');
 if (btnVideo) {
   btnVideo.addEventListener('click', function () {

@@ -298,9 +298,9 @@ body { /*tirando um espaço que tinha debaixo do footer*/
   margin: auto;
 }
 
-@media (max-width: 425px) {
+@media (max-width: 450px) {
   #iframe {
-    width: 30%;
+    width: 350px;
   }
 }
 

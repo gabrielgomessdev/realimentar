@@ -72,13 +72,38 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+/*Alterar imagem do carrossel para telas maiores*/
+function trocarImagensCarrossel() {
+  const imagens = [
+    { id: "img1", pequena: "/codigo-fonte/img/carrossel1.jpg", grande: "/codigo-fonte/img/carrossel4.png" },
+    { id: "img2", pequena: "/codigo-fonte/img/carrossel2.jpg", grande: "/codigo-fonte/img/carrossel5.png" },
+    { id: "img3", pequena: "/codigo-fonte/img/carrossel3.jpg", grande: "/codigo-fonte/img/carrossel6.png" },
+  ];
+
+  const seTelaGrande = window.innerWidth >= 1024;
+
+  imagens.forEach(({ id, pequena, grande }) => {
+    const img = document.getElementById(id);
+    if (img) {
+      img.src = seTelaGrande ? grande : pequena;
+    }
+  });
+}
+
+window.addEventListener("load", trocarImagensCarrossel);
+window.addEventListener("resize", trocarImagensCarrossel);
+
+
+
+
+
 const btnVideo = document.getElementById('btnVideo');
 if (btnVideo) {
   btnVideo.addEventListener('click', function () {
     const divIframe = document.getElementById("iframe");
     if (divIframe) {
       divIframe.innerHTML = `
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/6pbaEKXGsPM?si=cHl3JYBP7vcb2H4X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> Reprodução: ONU Brasil/YouTube
+        <iframe width="565px" height="315" src="https://www.youtube.com/embed/6pbaEKXGsPM?si=cHl3JYBP7vcb2H4X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> Reprodução: ONU Brasil/YouTube
       `;
     }
   });
