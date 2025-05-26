@@ -27,6 +27,8 @@
 
         <!-- Scripts da página -->
         <script defer src="script-cadastrar-docacao.js"></script>
+        <script defer src="script/script.js"></script>
+        <script defer src="script/filtro.js"></script>
 
 
         <title>ReAlimentar - Doações Cadastradas</title>
@@ -58,7 +60,49 @@
         <main>
             <div class="doacoescadastradas">
                 <h1>Doações cadastradas</h1>
-                <button style="margin: auto;" id="relatorio" class="interacaoDoacao"> Gerar relatório</button>
+                
+                <div class="botoes">
+                    <button id="relatorio" class="btn btn-secondary mb-3 filtro"> Gerar relatório</button>
+                    
+                    <button onclick="toggleFiltros()" class="btn btn-secondary mb-3 filtro ocultar">Mostrar Filtros</button>
+
+                <!-- Filtros -->
+                <div class="filtros" id="filtros" style="display: none;">
+                    <input type="text" id="pesquisaInput" placeholder="Buscar por nome..." class="form-control mb-2" />
+
+                    <select id="tipoSelect" class="form-control mb-2">
+                        <option value="">Todos os tipos</option>
+                        <option value="hortifrut">Hortifrut</option>
+                        <option value="laticinios">Laticínios</option>
+                        <option value="proteinas">Proteínas</option>
+                        <option value="cereais">Cereais e Grãos</option>
+                        <option value="refeicao">Refeição</option>
+                        <option value="outros">Outros</option>
+                    </select>
+
+                    <select id="localSelect" class="form-control mb-2">
+                        <option value="">Todas as localidades</option>
+                    </select>
+
+                    <select id="validadeSelect" class="form-control mb-2">
+                        <option value="">Todas as validades</option>
+                        <option value="7">Vence em até 7 dias</option>
+                        <option value="14">Vence em até 14 dias</option>
+                        <option value="21">Vence em até 21 dias</option>
+                        <option value="28">Vence em mais de 28 dias</option>
+                    </select>
+
+                    <div class="d-flex justify-content-between">
+                        <button onclick="aplicarFiltros()" class="btn btn-success w-100 mr-2">Filtrar</button>
+                        <button onclick="limparFiltros()" class="btn btn-danger w-100 ml-2">Limpar</button>
+                    </div>
+                </div>
+                   
+                </div>
+
+                <div id="cupom-impressao" style="display: none;">
+                    <div id="cupom-doacao"></div>
+                </div>
                 <div id="container-doacoes"></div>
             </div>
         </main>

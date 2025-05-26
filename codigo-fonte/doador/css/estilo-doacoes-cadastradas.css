@@ -4,10 +4,20 @@
 html,body {
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
+    height: 100%;
     background-color: #f0eded70;
     font-family: "Barlow Semi Condensed";
+}
+
+/* Alterações para o footer ficar fixo*/
+body {
+    display: flex;
+    flex-direction: column;
+    min-width: 100vh;
+}
+
+main {
+    flex-grow: 1;
 }
 
 /* NAVBAR */
@@ -459,3 +469,106 @@ footer {
     }
 
 }
+
+
+
+
+@media print {
+  #container-doacoes, #relatorio, footer, .botoes {
+        display: none !important;
+    }
+
+  #cupom-impressao, #cupom-doacao {
+    visibility: visible;
+  }
+
+  #cupom-impressao {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .cupom-doacao {
+    width: 45%;
+    border: 1px dashed black;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-family: monospace;
+    font-size: 14px;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    text-align: justify;
+  }
+
+  .linha {
+    margin: 10px;
+    white-space: pre-wrap;
+    padding: 0 24px;
+    text-align: justify;
+  }
+
+  .linha.central {
+    text-align: center !important;
+    padding: 0;
+  }
+}
+
+
+.filtro {
+    /* botão de filtro */
+    background-color: #f0eded70 !important;
+    color: #538b57 !important;
+    border: 1px solid #538b57 !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 70%;
+    margin-bottom: 20px;
+  }
+    .filtro:hover {
+        background-color: #ff914d;
+        color: #fff;
+        border-color: #ff914d;
+    }
+  
+  
+  @media screen and (max-width: 768px) {
+    /* Estilos para telas menores */
+    .navbar-nav .nav-link {
+      font-size: 14px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .text-center {
+      font-size: 18px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-title {
+      font-size: 20px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-text {
+      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-text1 {
+      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    
+  }
+
+
+  .filtros {
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+  }
+  
+  .filtros input,
+  .filtros select,
+  .filtros button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .filtros .filtro {
+    width: 48%;
+    margin-left: 0;
+  }

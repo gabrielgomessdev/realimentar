@@ -1,5 +1,35 @@
 /* FUNCIONALIDADES DO DOADOR */
 
+// Função que redimensiona e comprime a imagem
+function redimensionarImagem(base64, maxLargura, maxAltura, callback) {
+    const img = new Image();
+    img.onload = function () {
+        let largura = img.width;
+        let altura = img.height;
+
+        if (largura > maxLargura || altura > maxAltura) {
+            if (largura / altura > maxLargura / maxAltura) {
+                altura *= maxLargura / largura;
+                largura = maxLargura;
+            } else {
+                largura *= maxAltura / altura;
+                largura = maxLargura;
+            }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = largura;
+        canvas.height = altura;
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, largura, altura);
+
+        const imagemReduzida = canvas.toDataURL("image/jpeg", 0.7); // qualidade 70%
+        callback(imagemReduzida);
+    };
+    img.src = base64;
+}
+
 /* FUNÇÃO - Alterar o cadastro da doação */
 /* CADASTRO DE DOAÇÕES */
 function cadastrarDoacao(){
@@ -20,7 +50,7 @@ function cadastrarDoacao(){
 
     let reader = new FileReader();
         reader.onload = function (e) {
-        let imagemBase64 = e.target.result;
+        redimensionarImagem(e.target.result, 800, 800, function(imagemBase64) {
 
     /* Parâmetros para conferir a data de validade inserida */
     let dataAtual = new Date();
@@ -30,6 +60,14 @@ function cadastrarDoacao(){
     console.log(`Data atual: ${dataAtual}`);
     console.log(`Data inserida pelo usuário: ${dataInserida}`);
     console.log(`Data considerada limite: ${dataLimite}`);
+
+    /*Ajusta o formato da data*/
+    function formatarData(dataISO) {
+    if (!dataISO) return "";
+    const [ano, mes, dia] = dataISO.split("-");
+    return `${dia}/${mes}/${ano}`;
+    }
+
 
     /* Confere o preenchimento do formulário */
     if (tituloDoacao.value == "" || tituloDoacao.value.length < 2) {
@@ -58,7 +96,7 @@ function cadastrarDoacao(){
         let novaDoacao = {
             titulo: document.getElementById('tituloDoacao').value,
             categoria: document.getElementById('categoriaDoacao').value,
-            validade: document.getElementById('dataValidade').value,
+            validade: formatarData(document.getElementById('dataValidade').value),
             peso: document.getElementById('pesoDoacao').value,
             descricao: document.getElementById('detalheDoacao').value,
             cidadeOrigem: document.getElementById('cidadeOrigem').value,
@@ -85,6 +123,8 @@ function cadastrarDoacao(){
 
     }
     
+});
+
 };
     reader.readAsDataURL(file);
 }
@@ -254,6 +294,12 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
             Sua ajuda faz a diferença na vida de outras pessoas!
         </p>
     `;
+
+    const ocultar = document.querySelector('.ocultar'); // Seleciona a div que contém o filtro
+    if (ocultar) { // Verifica se existe 
+        ocultar.style.display = 'none'; // Oculta a o botão filtro
+    }
+
     containerExibirDoacoes.appendChild(div); /* Coloca a div criada dentro da existente no HTML */
 } else { /* Caso existam dados no local storage */
 
@@ -296,6 +342,8 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                     <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                     <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
                     <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+                    <p class="exibicaoCidadeOrigem" style="display: none;">${doacao.cidadeOrigem}</p>
+
             
 
                     <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalRevisarDoacao_${indiceDoacao}">Disponibilizar</button>
@@ -321,6 +369,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                                     <fieldset id="espaco-foto-doacao_${indiceDoacao}" class="foto-doacao-revisar">
                                         <img id="imagemDoacaoAtual_${indiceDoacao}" src="${doacao.imagem}" alt="Prévia da foto da doação" width="200px">
                                         <div class="alinhamento">
+                                            <br>
                                             <input type="file" accept="image/*" id="imagemEditada_${indiceDoacao}">
                                         </div>
                                         <script>
@@ -367,12 +416,12 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                                     </div>
                                     <div class="itemEdicao">
                                         <label for="cidadeOrigemEditado_${indiceDoacao}">Cidade:</label>
-                                        <input type="text" id="cidadeOrigemEditado_${indiceDoacao}" placeholder="${doacao.cidade}">
+                                        <input type="text" id="cidadeOrigemEditado_${indiceDoacao}" placeholder="${doacao.cidadeOrigem}">
                                     </div>
                                     <div class="itemEdicao">
                                         <label for="ufOrigemEditado_${indiceDoacao}">UF:</label>
                                         <select id="ufOrigemEditado_${indiceDoacao}" placeholder="teste">
-                                            <option value="">${doacao.uf}</option>
+                                            <option value="">${doacao.ufOrigem}</option>
                                             <option value="AC">Acre</option>
                                             <option value="AL">Alagoas</option>
                                             <option value="AP">Amapá</option>
@@ -491,11 +540,11 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                     <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                     <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
                     <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
-
+                    <p class="exibicaoCidadeOrigem" style="display: none;">${doacao.cidadeOrigem}</p>
 
                     <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#mostrarSolicitacoes_${indiceDoacao}">Ver solicitações</button>
 
-                    <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>
+                    <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>  
 
 
                     <!-- MODAL DE EXIBIÇÃO DE SOLICITAÇÕES -->
@@ -578,7 +627,9 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
                         </div>
                     </div>
                     </div>
+
                 `
+
                 containerExibirDoacoes.appendChild(div);
 
 
@@ -612,7 +663,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
 
                         divPedido.innerHTML = `
                             <figure class="exib-padrao-donatario">
-                                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
+                                <img src="/codigo-fonte/img/profile.png">
                             </figure>
                             <p class="nome-solicitante">${pedido.nome}</p>
                             <p class= "intro-solicitante">solicitou essa doação!</p>
@@ -665,6 +716,7 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
 
                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Launch demo modal</button>
 
+                    
                     <!-- Modal -->
                     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
@@ -703,12 +755,69 @@ if(doacoes.length === 0) { /* Caso não exista nada no local storage */
 }    
 
 
+
 /*Gerar relatório*/
-var elem = document.getElementById("relatorio");
-elem.addEventListener(
-  "click",
-  function () {
-    window.print()
-  },
-  false
-);
+document.getElementById("relatorio").addEventListener("click", function () {
+  const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
+  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+  const container = document.getElementById("cupom-impressao");
+
+  container.innerHTML = ""; // limpa o container
+
+  if(doacoes.length === 0) { /* Caso não exista nada no local storage */
+    const div = document.createElement('div'); /* Informa qual elemento será criado */
+    div.classList.add('cupom-doacao'); /* Atribui classe ao elemento criado */
+    /* Informa o conteúdo contido na div criada */
+    div.innerHTML = `
+        <p class="msg-sem-doacao">
+            <span class="sem-doacao">Você ainda não cadastrou nenuma doação.</span><br><br>
+            Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
+            Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
+            Sua ajuda faz a diferença na vida de outras pessoas!
+        </p>
+    `;
+
+    container.appendChild(div); /* Coloca a div criada dentro da existente no HTML */
+ } else { /* Caso existam dados no local storage */
+
+  doacoes.forEach((doacao) => {
+
+    const seInativa = doacao.situacao.toLowerCase() === "inativa";
+
+    const div = document.createElement("div");
+    div.classList.add("cupom-doacao");
+
+    const dataHora = new Date().toLocaleString();
+
+    div.innerHTML = `
+      <div class="linha central">********************************************</div>
+      <div class="linha central">ReAlimentar</div>
+      <div class="linha central">********************************************</div>
+      <div class="linha">Doação: ${doacao.titulo}</div>
+      <div class="linha">Peso: ${doacao.peso} kg</div>
+      <div class="linha">Categoria: ${doacao.categoria}</div>
+      <div class="linha">Status: ${doacao.status}</div>
+      ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>` : ""}
+      <div class="linha central">--------------------------------------------</div>
+      <div class="linha">Doador: ${userLogado.nomeUser || ""}</div>
+      <div class="linha">E-mail: ${userLogado.emailUser || ""}</div>
+      <div class="linha">Telefone: ${userLogado.telefone1User || ""}</div>
+      <div class="linha central">--------------------------------------------</div>
+      <div class="linha central">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
+      <div class="linha central">********************************************</div>
+      <div class="linha central">${dataHora}</div>
+    `;
+
+    const ocultar = document.querySelector('.ocultar'); // Seleciona a div que contém o filtro
+    if (ocultar) { // Verifica se existe 
+        ocultar.style.display = 'none'; // Oculta a o botão filtro
+    }
+
+    container.appendChild(div);
+  });
+
+    }
+  window.print();
+});
+
+
