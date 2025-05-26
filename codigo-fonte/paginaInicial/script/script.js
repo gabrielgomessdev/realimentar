@@ -1,18 +1,44 @@
-var elem = document.getElementById('btnVideo');
-        elem.addEventListener('click', function () { 
-            var divIframe = document.getElementById("iframe");
-            divIframe.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/6pbaEKXGsPM?si=cHl3JYBP7vcb2H4X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> Reprodução: ONU Brasil/YouTube';
-        }, false);
 
-var elem = document.getElementById('btnInativo');
-        elem.addEventListener('click', function () {
-            alert ('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.')
-        }, false);
+// Função para as doações index
+document.addEventListener("DOMContentLoaded", function () {
+  const container = document.querySelector(".container.doacoes");
+  const cardDeck = container.querySelector(".doacoesdisp");
+  const doacoes = JSON.parse(localStorage.getItem("doacoes") || "[]");
 
-var elem = document.getElementById('card-title');
-        elem.addEventListener('click', function () {
-            alert ('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.')
-        }, false);
+  const doacoesDisponiveis = doacoes.filter(doacao => doacao.status === "Disponível para solicitações");
+
+
+  if (doacoesDisponiveis.length === 0) {
+    cardDeck.innerHTML = `<p class="msg-sem-doacao" style="margin: auto;">Nenhuma doação disponível no momento.</p>`;
+    return;
+  }
+
+  const ultimasDoacoes = doacoesDisponiveis.slice(-3).reverse();
+
+  ultimasDoacoes.forEach(doacao => {
+    const div = document.createElement("div");
+    div.classList.add("doacoesdisp"); // classe personalizada para estilização se desejar
+
+    div.innerHTML = `
+    <div class="card-deck">
+      <div class="card">
+        <img class="card-img-top" src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada">
+        <div class="card-body">
+          <a class="card-title" href="#"><h5>${doacao.titulo}</h5></a>
+          <p class="card-text">Alimentos próprios para consumo até ${doacao.validade}.</p>
+        </div>
+        <div class="card-footer">
+          <small class="text-muted">${doacao.cidadeOrigem}/${doacao.ufOrigem}</small>
+        </div>
+      </div>
+    </div>
+    `;
+
+    cardDeck.appendChild(div);
+    
+  });
+});
+
 
 
 // Função para os depoimentos
@@ -44,4 +70,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
     container.appendChild(div);
   });
+});
+
+
+const btnVideo = document.getElementById('btnVideo');
+if (btnVideo) {
+  btnVideo.addEventListener('click', function () {
+    const divIframe = document.getElementById("iframe");
+    if (divIframe) {
+      divIframe.innerHTML = `
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/6pbaEKXGsPM?si=cHl3JYBP7vcb2H4X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> Reprodução: ONU Brasil/YouTube
+      `;
+    }
+  });
+}
+
+const btnInativo = document.getElementById('btnInativo');
+if (btnInativo) {
+  btnInativo.addEventListener('click', function () {
+    alert('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.');
+  });
+}
+
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.card-title')) {
+    alert('Você não tem permissão para esse evento. É necessário estar logado com o perfil Donatário.');
+  }
 });

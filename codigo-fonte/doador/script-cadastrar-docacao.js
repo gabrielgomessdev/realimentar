@@ -262,7 +262,7 @@ function excluirDoacao(index) {
         listaDoacoes[index].situacao = "inativa";
         listaDoacoes[index].status = "Excluída pelo doador";
         localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
-        alert('DOAÇÃO EXCLUÍDA COM SUCESSO!\NA doação excluída da ReAlimentar e não está mais disponível para os donatários.');
+        alert('DOAÇÃO EXCLUÍDA COM SUCESSO!\nDoação excluída da ReAlimentar e não está mais disponível para os donatários.');
         location.reload();
     }
     
@@ -275,7 +275,7 @@ function excluirDoacao(index) {
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
 /* Organiza a posição das doações para decrescente*/
-doacoes.reverse();
+// doacoes.reverse();
 
 /* Identifica o espaço em que elas devem ser inseridas */
 const containerExibirDoacoes = document.getElementById('container-doacoes');

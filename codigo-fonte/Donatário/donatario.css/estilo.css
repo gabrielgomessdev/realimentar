@@ -41,6 +41,26 @@ body {
   font-weight: bold;
 }
 
+.card-img-top {
+  width: 100%;      /* imagem ocupa toda a largura do card */
+  height: 200px;    /* altura fixa para todos os cards */
+  object-fit: cover; /* corta a imagem para caber na área, sem distorcer */
+}
+
+.doacoesdisp {  
+  display: flex;
+  flex-direction: row;
+  border-radius: 12px;
+  padding: 16px;
+  margin: auto;
+}
+
+@media (max-width: 767px){
+  .doacoesdisp {
+    flex-wrap: wrap; /*faz a quebra de linha*/
+  }
+}
+
 
 /*ods*/
 
@@ -67,6 +87,7 @@ body {
   font-size: 2rem;
   margin-bottom: 2rem;
   font-weight: bold;
+  color: #538b57;
 }
 
 
@@ -85,6 +106,7 @@ body {
   padding: 16px;
   box-shadow: 0 0 1px #000;
   /*borda fina*/
+  width: 100%;
 }
 
 @media (min-width: 768px) {
