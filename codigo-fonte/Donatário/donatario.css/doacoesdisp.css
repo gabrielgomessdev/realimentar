@@ -22,7 +22,7 @@ main {
     padding: 20px;
     margin-bottom: auto;
 }
-.grid {
+#grid {
   /* grid de doações */
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
