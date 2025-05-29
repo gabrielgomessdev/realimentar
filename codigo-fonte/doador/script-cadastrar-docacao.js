@@ -63,79 +63,78 @@ function cadastrarDoacao(){
 
     /*Ajusta o formato da data*/
     function formatarData(dataISO) {
-    if (!dataISO) return "";
-    const [ano, mes, dia] = dataISO.split("-");
-    return `${dia}/${mes}/${ano}`;
-    }
-
-
-    /* Confere o preenchimento do formulário */
-    if (tituloDoacao.value == "" || tituloDoacao.value.length < 2) {
-        tituloDoacao.focus();
-        alert('CADASTRO NÃO REALIZADO!\nEscolha um título válido para a doação.');
-    } else if (categoriaDoacao.value == "") {
-        categoriaDoacao.focus();
-        alert('CADASTRO NÃO REALIZADO!\nSelecione uma categoria para a doação.');
-    } else if (dataValidade.value == "") {
-        dataValidade.focus();
-        alert('CADASTRO NÃO REALIZADO!\nInforme a data de validade da doação.');
-    } else if (dataAtual.getTime() > dataLimite.getTime()){
-        dataValidade.focus();
-        alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada.');
-    } else if (pesoDoacao.value == "") {
-        pesoDoacao.focus();
-        alert('CADASTRO NÃO REALIZADO!\nInforme o peso da doação.');
-    } else if (cidadeOrigem.value == "") {
-        cidadeOrigem.focus();
-        alert('CADASTRO NÃO REALIZADO!\nInforme a cidade de retirada da doação.');
-    } else if (ufOrigem.value == "") {
-        ufOrigem.focus();
-        alert('CADASTRO NÃO REALIZADO!\nInforme o estado de retirada da doação.');
-    } else {  
-        /* Se estiver tudo certo, lê infos inseridas no HTML e forma o objeto da doação a integrar a lista simulação de bd */
-
-        /* Inicia a lista que irá armazenar os dados logados */
-        let usuario = JSON.parse(localStorage.getItem('userLogado'));
-
-        let doadorLogado = "";
-        if (usuario.tipoUser == "doador_pf") {
-            doadorLogado = usuario.cpfUser;
-        } else {
-            doadorLogado = usuario.cnpjUser;
+        if (!dataISO) return "";
+        const [ano, mes, dia] = dataISO.split("-");
+        return `${dia}/${mes}/${ano}`;
         }
-        
 
-        let novaDoacao = {
-            titulo: document.getElementById('tituloDoacao').value,
-            categoria: document.getElementById('categoriaDoacao').value,
-            validade: formatarData(document.getElementById('dataValidade').value),
-            peso: document.getElementById('pesoDoacao').value,
-            descricao: document.getElementById('detalheDoacao').value,
-            cidadeOrigem: document.getElementById('cidadeOrigem').value,
-            ufOrigem: document.getElementById('ufOrigem').value,
-            imagem: imagemBase64 || "",
-            id: novoId,
-            situacao: 'ativa',
-            status: 'Aguardando confirmação do doador',
-            doador: doadorLogado,
-            /* donatario: deixar vazio até atribuir a um email */
-            /* voluntario: deixar vazio até atribuir a um email */
-        };
 
-        /* Acrescenta a doação na lista simulação de bd e salva no local storage*/
-        doacoes.push(novaDoacao);
-        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+        /* Confere o preenchimento do formulário */
+        if (tituloDoacao.value == "" || tituloDoacao.value.length < 2) {
+            tituloDoacao.focus();
+            alert('CADASTRO NÃO REALIZADO!\nEscolha um título válido para a doação.');
+        } else if (categoriaDoacao.value == "") {
+            categoriaDoacao.focus();
+            alert('CADASTRO NÃO REALIZADO!\nSelecione uma categoria para a doação.');
+        } else if (dataValidade.value == "") {
+            dataValidade.focus();
+            alert('CADASTRO NÃO REALIZADO!\nInforme a data de validade da doação.');
+        } else if (dataAtual.getTime() > dataLimite.getTime()){
+            dataValidade.focus();
+            alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada.');
+        } else if (pesoDoacao.value == "") {
+            pesoDoacao.focus();
+            alert('CADASTRO NÃO REALIZADO!\nInforme o peso da doação.');
+        } else if (cidadeOrigem.value == "") {
+            cidadeOrigem.focus();
+            alert('CADASTRO NÃO REALIZADO!\nInforme a cidade de retirada da doação.');
+        } else if (ufOrigem.value == "") {
+            ufOrigem.focus();
+            alert('CADASTRO NÃO REALIZADO!\nInforme o estado de retirada da doação.');
+        } else {  
+            /* Se estiver tudo certo, lê infos inseridas no HTML e forma o objeto da doação a integrar a lista simulação de bd */
 
-        /* PARA CONTROLE - REMOVER DEPOIS */
-        console.log('Doação cadastrada: ', novaDoacao);
-        console.log('Todas as doações: ', doacoes)
+            /* Inicia a lista que irá armazenar os dados logados */
+            let usuario = JSON.parse(localStorage.getItem('userLogado'));
 
-        alert('DOAÇÃO CADASTRADA COM SUCESSO!\nAgradecemos pela parceria.\n\nNão se esqueça de revisar e confirmar a publicação da doação para que ela se torne visível aos donatários da ReAlimentar')
-        window.location.href = 'doacoes_cadastradas.html'
+            let doadorLogado = "";
+            if (usuario.tipoUser == "doador_pf") {
+                doadorLogado = usuario.cpfUser;
+            } else {
+                doadorLogado = usuario.cnpjUser;
+            }
+            
 
-    }
-    
-});
+            let novaDoacao = {
+                titulo: document.getElementById('tituloDoacao').value,
+                categoria: document.getElementById('categoriaDoacao').value,
+                validade: formatarData(document.getElementById('dataValidade').value),
+                peso: document.getElementById('pesoDoacao').value,
+                descricao: document.getElementById('detalheDoacao').value,
+                cidadeOrigem: document.getElementById('cidadeOrigem').value,
+                ufOrigem: document.getElementById('ufOrigem').value,
+                imagem: imagemBase64 || "",
+                id: novoId,
+                situacao: 'ativa',
+                status: 'Aguardando confirmação do doador',
+                doador: doadorLogado,
+                /* donatario: deixar vazio até atribuir a um email */
+                /* voluntario: deixar vazio até atribuir a um email */
+            };
+
+            /* Acrescenta a doação na lista simulação de bd e salva no local storage*/
+            doacoes.push(novaDoacao);
+            localStorage.setItem('doacoes', JSON.stringify(doacoes));
+
+            /* PARA CONTROLE - REMOVER DEPOIS */
+            console.log('Doação cadastrada: ', novaDoacao);
+            console.log('Todas as doações: ', doacoes)
+
+            alert('DOAÇÃO CADASTRADA COM SUCESSO!\nAgradecemos pela parceria.\n\nNão se esqueça de revisar e confirmar a publicação da doação para que ela se torne visível aos donatários da ReAlimentar')
+            window.location.href = 'doacoes_cadastradas.html'
+
+        }
+    });
 
 };
     reader.readAsDataURL(file);
@@ -217,30 +216,38 @@ function revisarDoacao(index) {
 
 
 
-    /* PARA TESTE, REMOVER DEPOIS */
+    /* PARA TESTE, REMOVER DEPOIS - PERTENCE AO DONATÁRIO */
     let simulacaoSolicitacoes = [
         {
             nome: 'Darth Vader',
             dataPedido: new Date('Maio 19, 2025 19:00:05'),
-            localizacao: 'Estrela da Morte'
+            localizacao: 'Estrela da Morte',
+            situacaoPedido: "realizado",
+            identificacaoSolicitante: "19358937009"
         },
 
         {
             nome: 'R2D2',
             dataPedido: new Date('Maio 19, 2025 19:15:45'),
-            localizacao: 'Tatooine'
+            localizacao: 'Tatooine',
+            situacaoPedido: "realizado",
+            identificacaoSolicitante: "71820831086"
         },
 
         {
             nome: 'Padmé Amidala',
             dataPedido: new Date('Maio 19, 2025 19:07:05'),
-            localizacao: 'Naboo'
+            localizacao: 'Naboo',
+            situacaoPedido: "realizado",
+            identificacaoSolicitante: "44427101046"
         },
 
         {
             nome: 'Luke Skywalker',
             dataPedido: new Date('Maio 19, 2025 19:00:05'),
-            localizacao: 'Tatooine'
+            localizacao: 'Tatooine',
+            situacaoPedido: "realizado",
+            identificacaoSolicitante: "89297285023"
         }
     ];
 
@@ -252,9 +259,8 @@ function revisarDoacao(index) {
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
 
     location.reload();
-    alert('Doação disponibilizada para os donatários da ReAlimentar!');
+    alert('DOAÇÃO DISPONIBILIZADA!\nAgora a sua contribuição ficará visível aos donatários da ReAlimentar para que possam solicitar o recebimento.');
     
-
 }
 
 function excluirDoacao(index) {
@@ -280,12 +286,40 @@ function excluirDoacao(index) {
     
 }
 
-function recusarSolicitacao(index) {
+function recusarSolicitacao(indexDoacao, indexPedido) {
 
+    alert('Você recusou esse pedido');
+    /* Puxa os dados do armazenamento local */
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+
+    doacoes[indexDoacao].pedidos[indexPedido].situacaoPedido = "recusado";
+
+    localStorage.setItem('doacoes', JSON.stringify(doacoes));
+    location.reload(); /* ATENÇÃO - Tentar outra alternativa */
 }
 
-function aceitarSolicitacao(index) {
-    /* Fazer todas as outras ganharem status de recusadas */
+function aceitarSolicitacao(indexDoacao, indexPedido) {
+
+    alert('Você aceitou esse pedido');
+
+    /* Puxa os dados do armazenamento local */
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+
+    doacoes[indexDoacao].pedidos[indexPedido].situacaoPedido = "aceito";
+    doacoes[indexDoacao].status = "Aguardando entrega ou retirada";
+    doacoes[indexDoacao].voluntario = false;
+    doacoes[indexDoacao].donatario = doacoes[indexDoacao].pedidos[indexPedido].identificacaoSolicitante;
+
+
+    /* Recusa automaticamente os demais pedidos recebidos */
+    doacoes[indexDoacao].pedidos.forEach(pedido =>{
+        if (pedido.situacaoPedido === "realizado") {
+            pedido.situacaoPedido = "recusado";
+        }
+    });
+
+    localStorage.setItem('doacoes', JSON.stringify(doacoes));
+    location.reload(); /* ATENÇÃO - Tentar outra alternativa */
 }
 
 
@@ -313,7 +347,6 @@ const containerExibirDoacoes = document.getElementById('container-doacoes');
 
 /* Critérios de exibição */
 const existeDoacao = doacoes.some(doacao => doacao.doador === doadorLogado && doacao.situacao === "ativa");
-console.log(existeDoacao);
 
 if(!existeDoacao) { /* Caso não exista nada no local storage */
     const div = document.createElement('div'); /* Informa qual elemento será criado */
@@ -401,7 +434,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     <div class="formEditarDoacao">
                                         <h6>Essa é a sua doação:</h6>
                                         <fieldset id="espaco-foto-doacao_${indiceDoacao}" class="foto-doacao-revisar">
-                                            <img id="imagemDoacaoAtual_${indiceDoacao}" src="${doacao.imagem}" alt="Prévia da foto da doação" width="200px" class="imagemDoacaoAtual">
+                                            <img id="imagemDoacaoAtual_${indiceDoacao}" src="${doacao.imagem}" alt="Prévia da foto da doação" width="200px" height="170px" class="imagemDoacaoAtual">
                                             <div class="alinhamento">
                                                 <br>
                                                 <input type="file" accept="image/*" id="imagemEditada_${indiceDoacao}">
@@ -663,7 +696,6 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         </div>
 
                     `
-
                     containerExibirDoacoes.appendChild(div);
 
 
@@ -679,7 +711,6 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                     const divCabecalho = document.createElement('div');
                     divCabecalho.classList.add('cabecalho-container-solicitacoes');
 
-
                 
                     if (Array.isArray(doacao.pedidos) && doacao.pedidos.length > 0) {
 
@@ -689,41 +720,39 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                             `;
                         containerExibirSolicitacoes.appendChild(divCabecalho);
 
-                        doacao.pedidos.forEach(pedido => {
+                        doacao.pedidos.forEach((pedido, indicePedido) => {
 
-                            /* Cria e dá classe para cada div de exibição das solicitações recebidas */
-                            const divPedido = document.createElement('div');
-                            divPedido.classList.add('solicitacao');
 
-                            divPedido.innerHTML = `
-                                <figure class="exib-padrao-donatario">
-                                    <img src="/codigo-fonte/img/profile.png">
-                                </figure>
-                                <p class="nome-solicitante">${pedido.nome}</p>
-                                <p class= "intro-solicitante">solicitou essa doação!</p>
-                                                
-                                <div class="info-solicitante">
-                                    <p class="rotulo">Solicitação</p>
-                                    <p class="conteudo">${pedido.dataPedido}</p>
-                                </div>
-
-                                <div class="info-solicitante">
-                                    <p class="rotulo">Localização</p>
-                                    <p class="conteudo">${pedido.localizacao}</p>
-                                </div>
-
-                                <div class="info-solicitante">
-                                    <p class="rotulo">Reputação</p>
-                                    <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
-                                </div>
-
-                                <div class="acao-solicitante">
-                                    <button class="interacaoDoacao">Aceitar</button>
-                                    <button class="interacaoDoacao">Recusar</button>
-                                </div>
-                            `;
-
-                        containerExibirSolicitacoes.appendChild(divPedido);
+                            if (pedido.situacaoPedido === "realizado") {
+                                /* Cria e dá classe para cada div de exibição das solicitações recebidas */
+                                const divPedido = document.createElement('div');
+                                divPedido.classList.add('solicitacao');
+                                divPedido.innerHTML = `
+                                    <figure class="exib-padrao-donatario">
+                                        <img src="/codigo-fonte/img/profile.png">
+                                    </figure>
+                                    <p class="nome-solicitante">${pedido.nome}</p>
+                                    <p class= "intro-solicitante">solicitou essa doação!</p>
+                                
+                                    <div class="info-solicitante">
+                                        <p class="rotulo">Solicitação</p>
+                                        <p class="conteudo">${pedido.dataPedido}</p>
+                                    </div>
+                                    <div class="info-solicitante">
+                                        <p class="rotulo">Localização</p>
+                                        <p class="conteudo">${pedido.localizacao}</p>
+                                    </div>
+                                    <div class="info-solicitante">
+                                        <p class="rotulo">Reputação</p>
+                                        <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
+                                    </div>
+                                    <div class="acao-solicitante">
+                                        <button class="interacaoDoacao" onclick="aceitarSolicitacao(${indiceDoacao}, ${indicePedido})">Aceitar</button>
+                                        <button class="interacaoDoacao" onclick="recusarSolicitacao(${indiceDoacao}, ${indicePedido})">Recusar</button>
+                                    </div>
+                                `;
+                                containerExibirSolicitacoes.appendChild(divPedido);
+                            }
 
                         });
 
@@ -748,21 +777,75 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacao.validade}</p>
                         <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
 
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Launch demo modal</button>
+                        <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalSolicitacaoAndamento_${indiceDoacao}">Mais opções</button>
+                        <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalReportarProblema_${indiceDoacao}">Reportar um problema</button>
 
                         
-                        <!-- Modal -->
-                        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <!-- Modal Solicitação em andamento -->
+                        <div class="modal fade" id="modalSolicitacaoAndamento_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalSolicitacaoAndamento_${indiceDoacao}Label" aria-hidden="true">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                                    <h5 class="modal-title" id="modalSolicitacaoAndamento_${indiceDoacao}Label">Modal title</h5>
                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">&times;</span>
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    ...
+                                    <div class="cabecalho-solicitacao-aceita">
+                                        <h5>Solicitação aceita</h5>
+                                    </div>
+                                    <div class="solicitacao-aceita">
+                                        <figure class="exib-padrao-donatario">
+                                            <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
+                                        </figure>
+                                        <p class="nome-solicitante">Nome</p>
+                                        <p class= "intro-solicitante">irá receber sua doação!</p>
+
+                                        <div class="info-solicitante">
+                                            <p class="rotulo">Solicitação</p>
+                                            <p class="conteudo">Carimbo data hora</p>
+                                        </div>
+
+                                        <div class="info-solicitante">
+                                            <p class="rotulo">Localização</p>
+                                            <p class="conteudo">Cidade/UF</p>
+                                        </div>
+
+                                        <div class="info-solicitante">
+                                            <p class="rotulo">Reputação</p>
+                                            <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
+                                        </div>
+
+                                        <div class="interacao-solicitacao-aceita">
+                                            <button class="interacaoDoacao">Instruções</button>
+                                            <button class="interacaoDoacao">Solicitar voluntário</button>
+                                            <button class="interacaoDoacao">Confirmar entrega</button>
+                                            <button class="interacaoDoacao">Relatar problema</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            <div class="modal-footer">
+                                <img src="codigo-fonte/img/ReAlimentar - Colorido.png">
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                        <!-- Modal reportar um problema -->
+                        <div class="modal fade" id="modalReportarProblema_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalReportarProblema_${indiceDoacao}Label" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="modalReportarProblema_${indiceDoacao}Label">Modal title</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    EXISTE UM PROBLEMA
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

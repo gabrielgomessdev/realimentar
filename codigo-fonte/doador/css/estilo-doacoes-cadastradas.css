@@ -5,7 +5,6 @@ html,body {
     margin: 0;
     padding: 0;
     height: 100%;
-    background-color: #f0eded70;
     font-family: "Barlow Semi Condensed";
 }
 
@@ -14,6 +13,7 @@ body {
     display: flex;
     flex-direction: column;
     min-width: 100vh;
+    background-color: #f0eded70;
 }
 
 main {
@@ -39,7 +39,6 @@ main {
 .doacoescadastradas > h1 {
     color: #538b57;
     text-align: center;
-    padding-bottom: 3rem;
     padding: 80px;
     margin: 0;
     font-weight: bold;
@@ -160,8 +159,8 @@ main {
     grid-column: span 2;
 }
 
-#imagemDoacaoAtual {
-    border-radius: 20px;
+.imagemDoacaoAtual {
+    border-radius: 20px !important;
     padding-bottom: 5px;
 }
 
@@ -298,7 +297,7 @@ main {
 }
 
 /* Modal de visualizar solicitações */
-.container-solicitacoes > h5 {
+.cabecalho-container-solicitacoes > h5 {
     color: #538b57;
     text-align: center;
     margin: 0 auto 5px;
@@ -371,11 +370,11 @@ main {
 }
 
 .acao-solicitante > .interacaoDoacao:first-of-type {
-    background-color: #8cc7263a;
+    background-color: #8cc72665;
 }
 
 .acao-solicitante > .interacaoDoacao:last-of-type {
-    background-color: #ed5b013a;
+    background-color: #ed5b0165;
 }
 
 .acao-solicitante > .interacaoDoacao:first-of-type:hover {
@@ -389,6 +388,46 @@ main {
     color: white;
 }
 
+/* Modal de solicitação aceita (mais opções) */
+.cabecalho-solicitacao-aceita > h5 {
+    color: #538b57;
+    text-align: center;
+    margin: 0 auto 16px;
+}
+
+.solicitacao-aceita {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.interacao-solicitacao-aceita {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding-bottom: 15px;
+}
+
+.interacao-solicitacao-aceita > button {
+    margin: auto;
+    width: 85%;
+    padding: 5px 0;
+}
+
+.interacao-solicitacao-aceita > button:last-of-type:hover {
+    background-color: red;
+    color: white;
+}
+
+.interacao-solicitacao-aceita > button:nth-of-type(3):hover {
+    background-color: #8cc726;
+    border: solid 1px #538b57;
+}
+
+
 
 /* RODAPÉ */
 footer {
@@ -398,18 +437,10 @@ footer {
   text-align: center;
   background-color: #538b57;
   color: #fff;
-  padding: 5px;
+  padding: 7px;
 }
 
-/* footer {
-  text-align: center;
-  position: relative;
-  background-color: #538b57;
-  padding: 5px;
-  color: #fff;
-} */
-
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
 
     /* DENTRO DO MAIN - Título da página */
     .doacoescadastradas > h1 {
@@ -469,7 +500,6 @@ footer {
     }
 
 }
-
 
 
 
