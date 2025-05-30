@@ -1,20 +1,39 @@
-html,
-body {
+/* GERAIS */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
 
-  margin: 0 !important;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  font-family: "Barlow Semi Condensed" !important;
-  background-color: #f0eded70;
+
+html,body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Barlow Semi Condensed";
 }
+
+/* Alterações para o footer ficar fixo*/
+body {
+    display: flex;
+    flex-direction: column;
+    min-width: 100vh;
+    background-color: #f0eded70;
+}
+
+main {
+    flex-grow: 1;
+}
+
+h1 {
+  padding: 2rem;
+  font-weight: bold;
+}
+
 footer {
-  text-align: center;
-  margin-top: auto !important;
-  background-color: #538b57;
   color: #fff;
-  padding: 1rem;
+  text-align: center;
+  position: relative;
+  background-color: #538b57;
+  padding: 5px;
 }
+
 main {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
@@ -53,16 +72,10 @@ main {
     
 }
 
-.card:hover {
-  /* efeito de hover no cartão */
-  transform: scale(1.05);
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
-  }
-
 
 
 .card img {
-  /* imagem do card */
+  /* imagem do kit */
   width: 100%;
   max-height: 150px;
   object-fit: cover;
@@ -70,17 +83,19 @@ main {
 }
 
 .card p {
-  /* descrição do card */
+  /* descrição do kit */
   font-size: 14px;
   color: #538b57;
   font-weight: bold;
-  text-transform: initial;
   letter-spacing: 1px;
   margin-top: 10px;
 }
 
-
-
+.card p a {
+  /* link do botão */
+  text-decoration: none;
+  color: #538b57;
+}
 
 .navbar-nav .nav-link.active {
     color: white !important;
@@ -112,7 +127,6 @@ main {
         color: #fff;
         border-color: #ff914d;
     }
-    /* estilo modal solicitar doação */
     .info-destaque {
       font-weight: 700;
       color: #fff !important;
@@ -176,30 +190,121 @@ main {
     }
 
     
-    
-
-  
-  
-  @media screen and (max-width: 768px) {
-    /* Estilos para telas menores */
-    .navbar-nav .nav-link {
-      font-size: 14px; /* Reduz o tamanho da fonte para telas menores */
-    }
-    .text-center {
-      font-size: 18px; /* Reduz o tamanho da fonte para telas menores */
-    }
-    .card-title {
-      font-size: 20px; /* Reduz o tamanho da fonte para telas menores */
-    }
-    .card-text {
-      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
-    }
-    .card-text1 {
-      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
-    }
-    
-  }
   .filtros {
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+  }
+  
+  .filtros input,
+  .filtros select,
+  .filtros button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .filtros .btn {
+    width: 48%;
+    .card p a {
+  /* link do botão */
+  text-decoration: none;
+  color: #538b57;
+}
+
+.navbar-nav .nav-link.active {
+    color: white !important;
+    font-weight: bolder;
+  }
+  
+  .navbar-nav .nav-link:hover{
+    color: #ff914d !important;
+  }
+  .text-center {
+    color: #538b57;
+    margin-bottom: 20px;
+    margin-top: 20px;
+  }
+  .btn {
+    /* botão de filtro */
+    background-color: #f0eded70 !important;
+    color: #538b57 !important;
+    border: 1px solid #538b57 !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 20px;
+    margin-left: 90%;
+  }
+    .btn:hover {
+        background-color: #ff914d;
+        color: #fff;
+        border-color: #ff914d;
+    }
+    .info-destaque {
+      font-weight: 700;
+      color: #fff !important;
+      background-color: #538b57;
+      text-align: center;
+      border-radius: 10px;
+      padding: 5px;
+      margin: 0 1rem;
+      text-transform: uppercase !important;
+      
+    }
+    .doacao-a-excluir {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    padding-bottom: 10px;
+    }
+    
+    .doacao-a-excluir > h6 {
+    grid-column: span 3;
+    color: #538b57;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 20px;
+    margin: auto;
+    }
+    .item-visualizacao-exclusao {
+    text-align: center;
+    }
+
+    .item-visualizacao-exclusao:first-of-type {
+        grid-column: span 3;
+    }
+
+    .item-visualizacao-exclusao > img {
+        border-radius: 10px;
+        width: 50vh;
+        
+    }
+
+    .item-visualizacao-exclusao:nth-of-type(2) {
+        grid-column: span 3;
+    }
+
+    .item-visualizacao-exclusao > .rotulo {
+        margin: 0;
+        font-weight: 700;
+        color: #538b57;
+    }
+
+    .item-visualizacao-exclusao > .conteudo {
+        margin: 0;
+        color: black;
+        font-weight: 400;
+    }
+
+    .item-visualizacao-exclusao:last-of-type {
+        grid-column: span 3;
+    }
+  }
+
+
+.filtros {
     max-width: 600px;
     margin: 0 auto 20px auto;
     padding: 10px;
@@ -215,3 +320,4 @@ main {
     width: 48%;
     margin-left: 0;
   }
+  

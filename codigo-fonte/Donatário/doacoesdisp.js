@@ -58,9 +58,14 @@ if (!existeDoacao) {
             card.innerHTML = `
                 <a href="#detalheDoacao_${indiceDoacao}" data-toggle="modal" data-target="#detalheDoacao_${indiceDoacao}">
                     <img src="${doacao.imagem}" alt="" />
-                    <p>${doacao.titulo}</p>
-                    <p class="descricao"> Local: ${doacao.cidadeOrigem} - ${doacao.ufOrigem} <br>Categoria: ${nomeCategoria} </p>
-                    <p class="card-footer"><small>Validade: ${doacao.validade}</small></p></a>
+                    <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
+                    <p class="descricao">
+                        Local: <span class="exibicaoCidadeOrigem">${doacao.cidadeOrigem}</span> - ${doacao.ufOrigem}<br>
+                        Categoria: <span class="exibicaoCategoriaDoacao">${nomeCategoria}</span>
+                    </p>
+                    <p class="card-footer">
+                        <small class="exibicaoValidadeDoacao">Validade: ${doacao.validade}</small>
+                    </p>
                 </a>
 
                 

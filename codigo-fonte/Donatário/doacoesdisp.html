@@ -10,11 +10,8 @@
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
     <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png"> <!--fiv icon -->
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900%27">
+    
 
         <!-- script para a pagina -->
     <script defer src="doacoesdisp.js"></script> 
@@ -22,7 +19,7 @@
     <title>ReAlimentar</title>
 </head>
 
-<body>
+<body style="font-family: Barlow Semi Condensed;">
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #538b57">
             <!-- barra de nevegação-->
@@ -53,37 +50,41 @@
 
     <main>
         <h1 class="text-center">Doações</h1><!-- Titulo principal da tela-->
+                    
+                <button onclick="toggleFiltros()" class="btn btn-secondary mb-3 filtro">Mostrar Filtros</button>
 
-        <button onclick="toggleFiltros()" class="btn btn-secondary mb-3">Mostrar Filtros</button> <!-- filtro -->
+                <!-- Filtros -->
+                <div class="filtros" id="filtros" style="display: none;">
+                    <input type="text" id="pesquisaInput" placeholder="Buscar por nome..." class="form-control mb-2" />
 
-        <div class="filtros" id="filtros" style="display: none;">
-            <input type="text" id="pesquisaInput" oninput="aplicarFiltros()" placeholder="Buscar por nome..."
-                class="form-control mb-2" />
+                    <select id="tipoSelect" class="form-control mb-2">
+                        <option value="">Todas as categorias</option>
+                        <option value="hortifrut">Hortifrut</option>
+                        <option value="laticinios">Laticínios</option>
+                        <option value="proteinas">Proteínas</option>
+                        <option value="cereais">Cereais e Grãos</option>
+                        <option value="refeicao">Refeição</option>
+                        <option value="outros">Outros</option>
+                    </select>
 
+                    <select id="localSelect" class="form-control mb-2">
+                        <option value="">Todas as localidades</option>
+                    </select>
 
-            <select id="tipoSelect" class="form-control mb-2">
-                <option value="">Todas as categorias</option>
-                <option value="hortifrut">Hortifrut</option>
-                <option value="laticinios">Laticínios</option>
-                <option value="proteinas">Proteinas</option>
-                <option value="graos">Grãos</option>
-                <option value="cereais">Cereais</option>
-                <option value="refeicao">Refeição</option>
-                <option value="outros">Outros</option>
-            </select>
+                    <select id="validadeSelect" class="form-control mb-2">
+                        <option value="">Todas as validades</option>
+                        <option value="7">Vence em até 7 dias</option>
+                        <option value="14">Vence em até 14 dias</option>
+                        <option value="21">Vence em até 21 dias</option>
+                        <option value="28">Vence em mais de 28 dias</option>
+                    </select>
 
-            <select id="localSelect" class="form-control mb-2">
-                <option value="">Todas as localidades</option>
-                <option value="contagem">Contagem</option>
-                <option value="belo_horizonte">Belo Horizonte</option>
-                <option value="betim">Betim</option>
-            </select>
-
-            <div class="d-flex justify-content-between">
-                <button onclick="aplicarFiltros()" class="btn btn-success w-100 mr-2">Filtrar</button>
-                <button onclick="limparFiltros()" class="btn btn-danger w-100 ml-2">Limpar</button>
-            </div>
-        </div>
+                    <div class="d-flex justify-content-between">
+                        <button onclick="aplicarFiltros()" class="btn btn-success w-100 mr-2">Filtrar</button>
+                        <button onclick="limparFiltros()" class="btn btn-danger w-100 ml-2">Limpar</button>
+                    </div>
+                </div>
+                
 
         <div id="grid">
             <!-- cards  -->
