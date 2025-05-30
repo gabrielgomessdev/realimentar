@@ -105,6 +105,7 @@ function cadastrarDoacao(){
                 cidadeOrigem: document.getElementById('cidadeOrigem').value,
                 ufOrigem: document.getElementById('ufOrigem').value,
                 imagem: imagemBase64 || "",
+                dataCadastro: formatarData(new Date().toISOString().split('T')[0]),
                 id: novoId,
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
@@ -875,132 +876,84 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 }    
 
 
-
-/*Gerar relatório*/
-document.getElementById("relatorio").addEventListener("click", function () {
-  const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
-  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
-  const container = document.getElementById("cupom-impressao");
-
-  container.innerHTML = ""; // limpa o container
-
-  if(doacoes.length === 0) { /* Caso não exista nada no local storage */
-    const div = document.createElement('div'); /* Informa qual elemento será criado */
-    div.classList.add('cupom-doacao'); /* Atribui classe ao elemento criado */
-    /* Informa o conteúdo contido na div criada */
-    div.innerHTML = `
-        <p class="msg-sem-doacao">
-            <span class="sem-doacao">Você ainda não cadastrou nenuma doação.</span><br><br>
-            Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
-            Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
-            Sua ajuda faz a diferença na vida de outras pessoas!
-        </p>
-    `;
-
-    container.appendChild(div); /* Coloca a div criada dentro da existente no HTML */
- } else { /* Caso existam dados no local storage */
-
-  doacoes.forEach((doacao) => {
-
-    const seInativa = doacao.situacao.toLowerCase() === "inativa";
-
-    const div = document.createElement("div");
-    div.classList.add("cupom-doacao");
-
-    const dataHora = new Date().toLocaleString();
-
-    div.innerHTML = `
-      <div class="linha central">********************************************</div>
-      <div class="linha central">ReAlimentar</div>
-      <div class="linha central">********************************************</div>
-      <div class="linha">Doação: ${doacao.titulo}</div>
-      <div class="linha">Peso: ${doacao.peso} kg</div>
-      <div class="linha">Categoria: ${doacao.categoria}</div>
-      <div class="linha">Status: ${doacao.status}</div>
-      ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>` : ""}
-      <div class="linha central">--------------------------------------------</div>
-      <div class="linha">Doador: ${userLogado.nomeUser || ""}</div>
-      <div class="linha">E-mail: ${userLogado.emailUser || ""}</div>
-      <div class="linha">Telefone: ${userLogado.telefone1User || ""}</div>
-      <div class="linha central">--------------------------------------------</div>
-      <div class="linha central">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
-      <div class="linha central">********************************************</div>
-      <div class="linha central">${dataHora}</div>
-    `;
-
-    const ocultar = document.querySelector('.ocultar'); // Seleciona a div que contém o filtro
-    if (ocultar) { // Verifica se existe 
-        ocultar.style.display = 'none'; // Oculta a o botão filtro
-    }
-
-    container.appendChild(div);
-  });
-
-    }
-  window.print();
-});
-
-
-/*Gerar relatório*/
-const params = new URLSearchParams(window.location.search);
+// Gerar relatório
+  // Buscando os parametros
+  const params = new URLSearchParams(window.location.search);
   if (params.get("imprimir") === "1") {
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
-        const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
-        const container = document.getElementById("cupom-impressao");
+    setTimeout(() => {
+      const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
+      const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+      const container = document.getElementById("cupom-impressao");
+      if (!container) {
+        console.error("Elemento #cupom-impressao não encontrado na página.");
+        return;
+      }
+      container.innerHTML = "";
 
-        container.innerHTML = ""; // limpa o container
+      // ajustar busca da data pelo parametro date do modal
+      const dataInicio = params.get("inicio") ? new Date(params.get("inicio") + "T00:00:00") : null;
+      const dataFim = params.get("fim") ? new Date(params.get("fim") + "T23:59:59") : null;
 
-        if (doacoes.length === 0) {
-          const div = document.createElement('div');
-          div.classList.add('cupom-doacao');
+      const identificadorUsuario = userLogado.cpfUser || userLogado.cnpjUser || "";
+
+      function converteDataCadastro(dataStr) {
+        const [dia, mes, ano] = dataStr.split("/");
+        return new Date(`${ano}-${mes}-${dia}T00:00:00`);
+      }
+
+      const doacoesFiltradas = doacoes.filter(doacao => {
+        if (doacao.doador !== identificadorUsuario) return false;
+        if (!doacao.dataCadastro) return false;
+
+        const dataCadastro = converteDataCadastro(doacao.dataCadastro);
+
+        if (dataInicio && dataCadastro < dataInicio) return false;
+        if (dataFim && dataCadastro > dataFim) return false;
+
+        return true;
+      });
+
+      // criando a exibição
+      if (doacoesFiltradas.length === 0) {
+        const div = document.createElement('div');
+        div.classList.add('cupom-doacao');
+        div.innerHTML = `<p class="msg-sem-doacao">Nenhuma doação encontrada no período selecionado.</p>`;
+        container.appendChild(div);
+      } else {
+        doacoesFiltradas.forEach((doacao) => {
+          const seInativa = doacao.situacao?.toLowerCase() === "inativa";
+          const div = document.createElement("div");
+          div.classList.add("cupom-doacao");
+
+          const dataHora = new Date().toLocaleString();
+
           div.innerHTML = `
-              <p class="msg-sem-doacao">
-                  <span class="sem-doacao">Você ainda não cadastrou nenhuma doação.</span><br><br>
-                  Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
-                  Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
-                  Sua ajuda faz a diferença na vida de outras pessoas!
-              </p>
+            <div class="linha central">********************************************</div>
+            <div class="linha central">ReAlimentar</div>
+            <div class="linha central">********************************************</div>
+            <div class="linha">Doação: ${doacao.titulo}</div>
+            <div class="linha">Peso: ${doacao.peso} kg</div>
+            <div class="linha">Categoria: ${doacao.categoria}</div>
+            <div class="linha">Status: ${doacao.status}</div>
+            <div class="linha">Postada em: ${doacao.dataCadastro}</div>
+            ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>` : ""}
+            <div class="linha central">--------------------------------------------</div>
+            <div class="linha">Doador: ${userLogado.nomeUser || ""}</div>
+            <div class="linha">E-mail: ${userLogado.emailUser || ""}</div>
+            <div class="linha">Telefone: ${userLogado.telefone1User || ""}</div>
+            <div class="linha central">--------------------------------------------</div>
+            <div class="linha central">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
+            <div class="linha central">********************************************</div>
+            <div class="linha central">${dataHora}</div>
           `;
+            // ocultando o botão filtro
+          const ocultar = document.querySelector('.ocultar');
+          if (ocultar) ocultar.style.display = 'none';
+
           container.appendChild(div);
-        } else {
-          doacoes.forEach((doacao) => {
-            const seInativa = doacao.situacao.toLowerCase() === "inativa";
-            const div = document.createElement("div");
-            div.classList.add("cupom-doacao");
+        });
+      }
 
-            const dataHora = new Date().toLocaleString();
-
-            div.innerHTML = `
-              <div class="linha central">********************************************</div>
-              <div class="linha central">ReAlimentar</div>
-              <div class="linha central">********************************************</div>
-              <div class="linha">Doação: ${doacao.titulo}</div>
-              <div class="linha">Peso: ${doacao.peso} kg</div>
-              <div class="linha">Categoria: ${doacao.categoria}</div>
-              <div class="linha">Status: ${doacao.status}</div>
-              ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>` : ""}
-              <div class="linha central">--------------------------------------------</div>
-              <div class="linha">Doador: ${userLogado.nomeUser || ""}</div>
-              <div class="linha">E-mail: ${userLogado.emailUser || ""}</div>
-              <div class="linha">Telefone: ${userLogado.telefone1User || ""}</div>
-              <div class="linha central">--------------------------------------------</div>
-              <div class="linha central">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
-              <div class="linha central">********************************************</div>
-              <div class="linha central">${dataHora}</div>
-            `;
-
-            const ocultar = document.querySelector('.ocultar');
-            if (ocultar) {
-              ocultar.style.display = 'none';
-            }
-
-            container.appendChild(div);
-          });
-        }
-
-        window.print(); // dispara a impressão
-      }, 200); //  delay
-    });
+      window.print();
+    }, 100); // Delay pequeno
   }

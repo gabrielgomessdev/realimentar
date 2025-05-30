@@ -5,8 +5,8 @@ function toggleFiltros() {
 
 function aplicarFiltros() {
     const nomeFiltro = document.getElementById("pesquisaInput").value.toLowerCase();
-    const tipoFiltro = document.getElementById("tipoSelect").value;
-    const localFiltro = document.getElementById("localSelect").value;
+    const tipoFiltro = document.getElementById("tipoSelect").value.toLowerCase();
+    const statusFiltro = document.getElementById("statusSelect").value.toLowerCase();
     const validadeFiltro = document.getElementById("validadeSelect").value;
 
     const container = document.getElementById("container-doacoes");
@@ -15,12 +15,12 @@ function aplicarFiltros() {
     for (let card of cards) {
         const titulo = card.querySelector(".exibicaoTituloDoacao")?.innerText.toLowerCase() || "";
         const categoria = card.querySelector(".exibicaoCategoriaDoacao")?.innerText.toLowerCase() || "";
-        const cidade = card.querySelector(".exibicaoCidadeOrigem")?.innerText.toLowerCase() || "";
+        const status = card.querySelector(".exibicaoStatusDoacao")?.innerText.toLowerCase() || "";
         const validadeTexto = card.querySelector(".exibicaoValidadeDoacao")?.innerText || "";
 
         const correspondeNome = titulo.includes(nomeFiltro);
         const correspondeTipo = !tipoFiltro || categoria.includes(tipoFiltro);
-        const correspondeLocal = !localFiltro || cidade.includes(localFiltro.toLowerCase());
+        const correspondeStatus = !statusFiltro || status.includes(statusFiltro);
         let correspondeValidade = true;
 
         if (validadeFiltro && validadeTexto.includes("/")) {
@@ -46,7 +46,7 @@ function aplicarFiltros() {
             }
         }
 
-        if (correspondeNome && correspondeTipo && correspondeLocal && correspondeValidade) {
+        if (correspondeNome && correspondeTipo && correspondeStatus && correspondeValidade) {
             card.style.display = "grid";
         } else {
             card.style.display = "none";
@@ -57,24 +57,12 @@ function aplicarFiltros() {
 function limparFiltros() {
     document.getElementById("pesquisaInput").value = "";
     document.getElementById("tipoSelect").value = "";
-    document.getElementById("localSelect").value = "";
+    document.getElementById("statusSelect").value = "";
     document.getElementById("validadeSelect").value = "";
     aplicarFiltros();
 }
 
-// Popula automaticamente as localidades no select (sem fixar valores)
 window.addEventListener("DOMContentLoaded", () => {
-    const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
-    const selectLocal = document.getElementById("localSelect");
-    const localidadesUnicas = [...new Set(doacoes.map(d => d.cidadeOrigem?.toLowerCase()))].filter(Boolean);
-
-    localidadesUnicas.forEach(local => {
-        const opt = document.createElement("option");
-        opt.value = local;
-        opt.textContent = local[0].toUpperCase() + local.slice(1);
-        selectLocal.appendChild(opt);
-    });
-
     const pesquisaInput = document.getElementById("pesquisaInput");
     pesquisaInput.addEventListener("input", aplicarFiltros);
 });

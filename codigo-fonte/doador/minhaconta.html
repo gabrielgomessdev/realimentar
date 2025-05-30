@@ -8,6 +8,7 @@
   <link rel="icon" href="/codigo-fonte/img/favicon.png" type="image/png">
   
   <script defer src="script/script.js"></script>
+  <script defer src="script-cadastrar-docacao.js"></script>
   <script defer src="script/script_depoimento.js"></script>
   
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900%27">
@@ -61,6 +62,9 @@
         </button>
         <a class="btn btn-outline-secondary mb-2" href="cadastrar_doacao.html">Cadastrar doação</a>
         <a class="btn btn-outline-secondary mb-2" href="doacoes_cadastradas.html">Doações cadastradas</a>
+        <button type="button" class="btn btn-outline-secondary mb-2" data-toggle="modal" data-target="#modalrelatorio">
+          Gerar relatório
+        </button>
         <button type="button" class="button" data-toggle="modal" data-target="#depoimento">
           Realizar depoimento
         </button>
@@ -75,6 +79,7 @@
       
 
       <!-- Inicio das divs modals -->
+       <!-- Solicitar exclusão -->
       <div class="modal fade" id="exclusao" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -94,6 +99,8 @@
           </div>
         </div>
       </div>
+
+      <!-- Depoimento -->
       <div class="modal fade" id="depoimento" tabindex="-1" role="dialog" aria-labelledby="depoimento"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -113,7 +120,6 @@
 
                 <label>Digite seu depoimento:</label>
                 <textarea class="form-control mb-2" id="textodepoimento" name="textodepoimento" rows="5" placeholder="Digite aqui" required></textarea><span style="font-size: 16px; color: #000;">Não quer se identificar? Digite 'Anônimo' no campo 'Nome'.</span>
-
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
@@ -191,11 +197,58 @@
         </div>
       </div>
     </div>
+
+    <!-- Modal gerar relatório -->
+     <div class="modal fade" id="modalrelatorio" tabindex="-1" role="dialog" aria-labelledby="modalrelatorio" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Gerar relatório</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p>Selecione o período para emitir o relatório:</p>
+              <label>Data de início:</label>
+              <input type="date" id="dataInicio" class="form-control mb-2">
+
+              <label>Data de fim:</label>
+              <input type="date" id="dataFim" class="form-control">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+              <button class="btn btn-success" id="relatorio">Gerar relatório</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
   </main>
   <br><br>
   <!-- Rodapé -->
   <footer class="branco">
     Copyright © 2025 ReAlimentar | Todos os direitos reservados.
   </footer>
+
+  <script> //Forçando carregamento do script aqui
+    document.addEventListener("DOMContentLoaded", () => {
+      const botao = document.getElementById("relatorio");
+      if (botao) {
+        botao.addEventListener("click", () => {
+          const inicio = document.getElementById("dataInicio").value;
+          const fim = document.getElementById("dataFim").value;
+
+          const url = new URL("/codigo-fonte/doador/doacoes_cadastradas.html", window.location.origin);
+          url.searchParams.set("imprimir", "1");
+          if (inicio) url.searchParams.set("inicio", inicio);
+          if (fim) url.searchParams.set("fim", fim);
+
+          window.location.href = url.toString();
+        });
+      }
+    });
+  </script>
 </body>
 </html>
