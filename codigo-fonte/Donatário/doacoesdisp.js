@@ -1,8 +1,8 @@
-function solicitarDoacao (indexDoacao) {
+function solicitarDoacao(indexDoacao) {
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
     let usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
-    
-    let donatoarioLogado = ""; 
+
+    let donatoarioLogado = "";
     if (usuarioLogado.tipoUser === 'donatario_pf') {
         donatoarioLogado = usuarioLogado.cpfUser;
     } else {
@@ -59,8 +59,8 @@ if (!existeDoacao) {
                 <a href="#detalheDoacao_${indiceDoacao}" data-toggle="modal" data-target="#detalheDoacao_${indiceDoacao}">
                     <img src="${doacao.imagem}" alt="" />
                     <p>${doacao.titulo}</p>
-                    <p class="descricao"> Local: ${doacao.cidadeOrigem} - ${doacao.ufOrigem} <br> Tipo:${nomeCategoria} </p>
-                    <p class="card-footer"><small>${doacao.validade}</small></p></a>
+                    <p class="descricao"> Local: ${doacao.cidadeOrigem} - ${doacao.ufOrigem} <br>Categoria: ${nomeCategoria} </p>
+                    <p class="card-footer"><small>Validade: ${doacao.validade}</small></p></a>
                 </a>
 
                 
@@ -70,14 +70,53 @@ if (!existeDoacao) {
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="detalheDoacao_${indiceDoacao}Label">Modal title</h5>
+                        <h5 class="modal-title" id="detalheDoacao_${indiceDoacao}Label">Doação disponível</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
-                        ${doacao.titulo}
+                        <p>
+                                    
+
+                                
+
+                                <div class="doacao-a-excluir">
+                                    <h6>Conteúdo da doação</h6>
+                                    <div class="item-visualizacao-exclusao">
+                                        <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
+                                    </div>
+                                    
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Título:</p>
+                                        <p class="conteudo">${doacao.titulo}</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Categoria:</p>
+                                        <p class="conteudo">${nomeCategoria}</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Validade:</p>
+                                        <p class="conteudo">${doacao.validade}</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Peso:</p>
+                                        <p class="conteudo">${doacao.peso} Kg</p>
+                                    </div>
+
+                                    <div class="item-visualizacao-exclusao">
+                                        <p class="rotulo">Descrição:</p>
+                                        <p class="conteudo">${doacao.descricao}</p>
+                                    </div>
+
+                                </div>
+                                
                     </div>
+                                                        <p class="info-destaque">Ao clicar em solicitar doação você confirma que deseja a doação.</p>
+
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
                         <button type="button" class="btn btn-primary" onclick="solicitarDoacao(${indiceDoacao})">Solicitar Doação</button>
