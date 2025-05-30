@@ -21,6 +21,11 @@ function contato(){
         return;
     }
 
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
     
     let contato = JSON.parse(localStorage.getItem('contato') || '[]');
 
