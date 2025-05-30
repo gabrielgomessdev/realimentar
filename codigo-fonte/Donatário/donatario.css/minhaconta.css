@@ -1,19 +1,24 @@
-html, body {
-  height: 100%;
-}
-
 @import url('https://fonts.googleapis.com/css2?family=Allura&family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
 
-body {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  font-family: "Barlow Semi Condensed", sans-serif;
-  color: #000;
-  background-color: #f0eded;
+html,body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Barlow Semi Condensed";
 }
+
+/* Alterações para o footer ficar fixo*/
+body {
+    display: flex;
+    flex-direction: column;
+    min-width: 100vh;
+    background-color: #f0eded70;
+}
+
+main {
+    flex-grow: 1;
+}
+
 
 header {
   display: flex;
@@ -127,14 +132,11 @@ h1 {
 }
 
 footer {
-  text-align: center;
-  font-style: italic;
   color: #fff;
-  font-size: 0.9rem;
-  background-color: #407a44;
-  padding: 1rem;
-  margin-top: auto;
+  text-align: center;
   position: relative;
+  background-color: #538b57;
+  padding: 5px;
 }
 
 /* Overlay */
