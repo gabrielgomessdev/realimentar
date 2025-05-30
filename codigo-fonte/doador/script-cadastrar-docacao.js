@@ -47,6 +47,14 @@ function cadastrarDoacao(){
     // Função que continua com o cadastro após carregar ou não a imagem
     function prosseguirComCadastro(imagemBase64) {
 
+        let usuario = JSON.parse(localStorage.getItem('userLogado'));
+
+        if (usuario.tipoUser === "doador_pf") {
+            doadorLogado = usuario.cpfUser;
+        } else {
+            doadorLogado = usuariocnpjUser;
+        }
+
         /* Parâmetros para conferir a data de validade inserida */
         let dataAtual = new Date();
         let dataInserida = dataValidade.value;
@@ -100,7 +108,7 @@ function cadastrarDoacao(){
                 id: novoId,
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
-                /* doador: puxar email p/ vincular a conta */
+                doador: doadorLogado,
                 /* donatario: deixar vazio até atribuir a um email */
                 /* voluntario: deixar vazio até atribuir a um email */
             };
