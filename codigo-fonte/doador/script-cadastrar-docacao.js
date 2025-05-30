@@ -40,29 +40,24 @@ function cadastrarDoacao(){
     localStorage.setItem("ultimoIdDoacao", novoId);
 
     /* Verificar imagem*/
+     /* Lê arquivo de imagem, se houver */
     let fileInput = document.getElementById('imagemDoacao');
     let file = fileInput.files[0];
 
-    if (!file) {
-        alert('Por favor, selecione uma imagem.');
-        return;
-    }
+    // Função que continua com o cadastro após carregar ou não a imagem
+    function prosseguirComCadastro(imagemBase64) {
 
-    let reader = new FileReader();
-        reader.onload = function (e) {
-        redimensionarImagem(e.target.result, 800, 800, function(imagemBase64) {
+        /* Parâmetros para conferir a data de validade inserida */
+        let dataAtual = new Date();
+        let dataInserida = dataValidade.value;
+        let dataLimite = new Date(dataInserida);
 
-    /* Parâmetros para conferir a data de validade inserida */
-    let dataAtual = new Date();
-    let dataInserida = dataValidade.value;
-    let dataLimite = new Date(dataInserida);
+        console.log(`Data atual: ${dataAtual}`);
+        console.log(`Data inserida pelo usuário: ${dataInserida}`);
+        console.log(`Data considerada limite: ${dataLimite}`);
 
-    console.log(`Data atual: ${dataAtual}`);
-    console.log(`Data inserida pelo usuário: ${dataInserida}`);
-    console.log(`Data considerada limite: ${dataLimite}`);
-
-    /*Ajusta o formato da data*/
-    function formatarData(dataISO) {
+        /*Ajusta o formato da data*/
+        function formatarData(dataISO) {
         if (!dataISO) return "";
         const [ano, mes, dia] = dataISO.split("-");
         return `${dia}/${mes}/${ano}`;
@@ -93,18 +88,6 @@ function cadastrarDoacao(){
             alert('CADASTRO NÃO REALIZADO!\nInforme o estado de retirada da doação.');
         } else {  
             /* Se estiver tudo certo, lê infos inseridas no HTML e forma o objeto da doação a integrar a lista simulação de bd */
-
-            /* Inicia a lista que irá armazenar os dados logados */
-            let usuario = JSON.parse(localStorage.getItem('userLogado'));
-
-            let doadorLogado = "";
-            if (usuario.tipoUser == "doador_pf") {
-                doadorLogado = usuario.cpfUser;
-            } else {
-                doadorLogado = usuario.cnpjUser;
-            }
-            
-
             let novaDoacao = {
                 titulo: document.getElementById('tituloDoacao').value,
                 categoria: document.getElementById('categoriaDoacao').value,
@@ -117,12 +100,12 @@ function cadastrarDoacao(){
                 id: novoId,
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
-                doador: doadorLogado,
+                /* doador: puxar email p/ vincular a conta */
                 /* donatario: deixar vazio até atribuir a um email */
                 /* voluntario: deixar vazio até atribuir a um email */
             };
 
-            /* Acrescenta a doação na lista simulação de bd e salva no local storage*/
+            /* Acrescente a doação na lista simulação de bd e salva no local storage*/
             doacoes.push(novaDoacao);
             localStorage.setItem('doacoes', JSON.stringify(doacoes));
 
@@ -131,13 +114,23 @@ function cadastrarDoacao(){
             console.log('Todas as doações: ', doacoes)
 
             alert('DOAÇÃO CADASTRADA COM SUCESSO!\nAgradecemos pela parceria.\n\nNão se esqueça de revisar e confirmar a publicação da doação para que ela se torne visível aos donatários da ReAlimentar')
-            window.location.href = 'doacoes_cadastradas.html'
+            window.location.href = 'doacoes_cadastradas.html' /* CORRIGIR LINK */
 
         }
-    });
-
-};
-    reader.readAsDataURL(file);
+    
+    }
+        // Se não tem imagem, usa a padrão
+    if (!file) {
+        prosseguirComCadastro("/codigo-fonte/img/noimage.png");
+    } else {
+        let reader = new FileReader();
+        reader.onload = function (e) {
+        redimensionarImagem(e.target.result, 800, 800, function (imagemBase64) {
+            prosseguirComCadastro(imagemBase64);
+        });
+        };
+        reader.readAsDataURL(file);
+    }
 }
 
 function revisarDoacao(index) {
@@ -938,3 +931,68 @@ document.getElementById("relatorio").addEventListener("click", function () {
     }
   window.print();
 });
+
+
+/*Gerar relatório*/
+const params = new URLSearchParams(window.location.search);
+  if (params.get("imprimir") === "1") {
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
+        const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+        const container = document.getElementById("cupom-impressao");
+
+        container.innerHTML = ""; // limpa o container
+
+        if (doacoes.length === 0) {
+          const div = document.createElement('div');
+          div.classList.add('cupom-doacao');
+          div.innerHTML = `
+              <p class="msg-sem-doacao">
+                  <span class="sem-doacao">Você ainda não cadastrou nenhuma doação.</span><br><br>
+                  Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
+                  Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
+                  Sua ajuda faz a diferença na vida de outras pessoas!
+              </p>
+          `;
+          container.appendChild(div);
+        } else {
+          doacoes.forEach((doacao) => {
+            const seInativa = doacao.situacao.toLowerCase() === "inativa";
+            const div = document.createElement("div");
+            div.classList.add("cupom-doacao");
+
+            const dataHora = new Date().toLocaleString();
+
+            div.innerHTML = `
+              <div class="linha central">********************************************</div>
+              <div class="linha central">ReAlimentar</div>
+              <div class="linha central">********************************************</div>
+              <div class="linha">Doação: ${doacao.titulo}</div>
+              <div class="linha">Peso: ${doacao.peso} kg</div>
+              <div class="linha">Categoria: ${doacao.categoria}</div>
+              <div class="linha">Status: ${doacao.status}</div>
+              ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>` : ""}
+              <div class="linha central">--------------------------------------------</div>
+              <div class="linha">Doador: ${userLogado.nomeUser || ""}</div>
+              <div class="linha">E-mail: ${userLogado.emailUser || ""}</div>
+              <div class="linha">Telefone: ${userLogado.telefone1User || ""}</div>
+              <div class="linha central">--------------------------------------------</div>
+              <div class="linha central">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
+              <div class="linha central">********************************************</div>
+              <div class="linha central">${dataHora}</div>
+            `;
+
+            const ocultar = document.querySelector('.ocultar');
+            if (ocultar) {
+              ocultar.style.display = 'none';
+            }
+
+            container.appendChild(div);
+          });
+        }
+
+        window.print(); // dispara a impressão
+      }, 200); //  delay
+    });
+  }
