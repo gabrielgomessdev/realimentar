@@ -72,6 +72,12 @@ main {
     
 }
 
+.card:hover {
+  /* efeito de hover no cartão */
+  transform: scale(1.05);
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
 
 
 .card img {
@@ -91,11 +97,8 @@ main {
   margin-top: 10px;
 }
 
-.card p a {
-  /* link do botão */
-  text-decoration: none;
-  color: #538b57;
-}
+
+
 
 .navbar-nav .nav-link.active {
     color: white !important;

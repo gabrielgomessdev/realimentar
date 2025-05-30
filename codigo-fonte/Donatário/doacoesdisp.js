@@ -93,6 +93,7 @@ if (!existeDoacao) {
                                     </div>
                                     
                                     <div class="item-visualizacao-exclusao">
+                                    
                                         <p class="rotulo">Título:</p>
                                         <p class="conteudo">${doacao.titulo}</p>
                                     </div>
