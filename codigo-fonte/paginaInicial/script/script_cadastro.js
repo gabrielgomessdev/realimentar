@@ -161,6 +161,7 @@ function cadastrar() {
     cepUser: cep.value,
     senhaUser: btoa(senha.value),
     fotoPerfil: fotoPerfilBase64 || "",
+    avaliacao: "",
   };
 
   // Campos específicos por perfil
@@ -268,7 +269,28 @@ function cadastrar() {
     });
   }
 
-  let listaUsuario = JSON.parse(localStorage.getItem('listaUsuario') || '[]');
+  // Verificar se e-mail e cpf/cnpj digitados já estão cadastrados
+  const valorEmail = email.value.trim();
+  const valorCpf = form["cpf"]?.value.trim();
+  const valorCnpj = form["cnpj"]?.value.trim();
+
+  let listaUsuario = JSON.parse(localStorage.getItem("listaUsuario") || "[]");
+
+  if (valorEmail && listaUsuario.some(user => user.emailUser === valorEmail)) {
+    alert("E-mail já cadastrado.");
+    return;
+  }
+
+  if (valorCpf && listaUsuario.some(user => user.cpfUser === valorCpf)) {
+    alert("CPF já cadastrado.");
+    return;
+  }
+
+  if (valorCnpj && listaUsuario.some(user => user.cnpjUser === valorCnpj)) {
+    alert("CNPJ já cadastrado.");
+    return;
+  }
+
   listaUsuario.push(usuario);
   localStorage.setItem("listaUsuario", JSON.stringify(listaUsuario));
 

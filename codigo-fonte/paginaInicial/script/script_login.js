@@ -14,7 +14,9 @@ function entrar() {
 
   listaUsuario.forEach((item) => {
     if (
-      email_login.value === item.emailUser &&
+      (email_login.value === item.emailUser ||
+      email_login.value === item.cpfUser ||
+      email_login.value === item.cnpjUser) &&
       btoa(senha_login.value) === item.senhaUser &&
       item.ativo !== false
     ) {

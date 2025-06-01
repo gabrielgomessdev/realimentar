@@ -26,7 +26,7 @@ window.onload = function () {
     preview.src = userLogado.fotoPerfil;
     preview.style.display = "block";
   }
-};
+}; 
 
 // Função para alterar foto
 document.getElementById("fotoPerfil").addEventListener("change", function (event) {
@@ -35,24 +35,46 @@ document.getElementById("fotoPerfil").addEventListener("change", function (event
 
   const reader = new FileReader();
   reader.onload = function (e) {
-    const userLogado = JSON.parse(localStorage.getItem("userLogado"));
-    userLogado.fotoPerfil = e.target.result;
+    const novaFoto = e.target.result;
+
+    // Atualiza userLogado
+    let userLogado = JSON.parse(localStorage.getItem("userLogado"));
+    const emailAntigo = userLogado.emailUser;
+    userLogado.fotoPerfil = novaFoto;
     localStorage.setItem("userLogado", JSON.stringify(userLogado));
 
-    document.getElementById("preview").src = e.target.result;
-    document.getElementById("preview").style.display = "block";
+    // Atualiza listaUsuario
+    let listaUsuario = JSON.parse(localStorage.getItem("listaUsuario")) || [];
+    listaUsuario = listaUsuario.map(user => {
+      if (user.emailUser === emailAntigo) {
+        user.fotoPerfil = novaFoto;
+      }
+      return user;
+    });
+    localStorage.setItem("listaUsuario", JSON.stringify(listaUsuario));
+
+    // Atualiza preview
+    const preview = document.getElementById("preview");
+    preview.src = novaFoto;
+    preview.style.display = "block";
+
+    console.log("Foto atualizada com sucesso");
   };
+
   reader.readAsDataURL(file);
 });
 
 // Salvar alterações
 function salvarAlteracoes() {
 
+  let userLogado = JSON.parse(localStorage.getItem("userLogado"));
+  
+  const emailAntigo = userLogado.emailUser;
+
   if (userLogado) {
     // Atualiza os dados com os campos novos
     userLogado.nomeUser = document.getElementById("nomecadastro").value;
     userLogado.nomefantasiaUser = document.getElementById("nomefantasia").value;
-    const emailAntigo = userLogado.emailUser;
     userLogado.emailUser = document.getElementById("email").value;
     userLogado.telefone1User = document.getElementById("telefone1").value;
     userLogado.logradouroUser = document.getElementById("logradouro").value;
@@ -155,9 +177,3 @@ function excluirCadastro() {
     alert("Nenhum usuário logado foi encontrado.");
   }
 }
-
-
-
-
-
-
