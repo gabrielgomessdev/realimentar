@@ -220,10 +220,14 @@ input::placeholder{
 
 /* Botão de envio do formulário */
 .enviar{
-    width: 30%;
-    margin: auto;
-    border-radius: 10px;
-    font-weight: 500;
+  display: block;
+  padding: 0.3rem 5rem;
+  border-radius: 10px;
+  border: 1px solid #90ee90;
+  color: #fff;
+  background-color: #407a44;
+  text-decoration: none;
+  margin: auto;
 }
 
 .enviar:hover{
