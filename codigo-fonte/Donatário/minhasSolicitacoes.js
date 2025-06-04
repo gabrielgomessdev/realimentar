@@ -64,3 +64,47 @@ document.addEventListener("DOMContentLoaded", function () {
         return '';
     }
 });
+ let selectedRating = 0;
+
+    const stars = document.querySelectorAll('#stars .star');
+    stars.forEach(star => {
+        star.addEventListener('mouseover', function () {
+            const value = parseInt(this.getAttribute('data-value'));
+            highlightStars(value);
+        });
+
+        star.addEventListener('mouseout', function () {
+            highlightStars(selectedRating);
+        });
+
+        star.addEventListener('click', function () {
+            selectedRating = parseInt(this.getAttribute('data-value'));
+        });
+    });
+
+    function highlightStars(rating) {
+        stars.forEach(star => {
+            const value = parseInt(star.getAttribute('data-value'));
+            star.classList.toggle('highlighted', value <= rating);
+        });
+    }
+
+    document.getElementById('submitRating').addEventListener('click', function () {
+        const comment = document.getElementById('ratingComment').value;
+
+        if (selectedRating === 0) {
+            alert("Por favor, selecione uma nota.");
+            return;
+        }
+
+        alert("Avaliação enviada!\nNota: " + selectedRating + "\nComentário: " + comment);
+        $('#ratingModal').modal('hide');
+        setTimeout(() => {
+            const activeCard = document.querySelector('#ratingModal').relatedCard;
+            removerCard(activeCard);
+        }, 300);
+
+        selectedRating = 0;
+        highlightStars(0);
+        document.getElementById('ratingComment').value = '';
+    });
