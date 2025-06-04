@@ -71,6 +71,8 @@ function cadastrarDoacao(){
         return `${dia}/${mes}/${ano}`;
         }
 
+        const dataHoraFormatada = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+
 
         /* Confere o preenchimento do formulário */
         if (tituloDoacao.value == "" || tituloDoacao.value.length < 2) {
@@ -105,7 +107,7 @@ function cadastrarDoacao(){
                 cidadeOrigem: document.getElementById('cidadeOrigem').value,
                 ufOrigem: document.getElementById('ufOrigem').value,
                 imagem: imagemBase64 || "",
-                dataCadastro: formatarData(new Date().toISOString().split('T')[0]),
+                dataCadastro: dataHoraFormatada,
                 id: novoId,
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
@@ -272,6 +274,8 @@ function excluirDoacao(index) {
     /* Coleta a justificativa inserida no modal */
     let justificativa = document.getElementById(`justExclusaoDoacao_${index}`).value;
 
+    const dataHoraFormatada = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+
     /* Confere o preenchimento do formulário */
     if (justificativa.length < 5) {
         alert('EXCLUSÃO NÃO REALIZADA!\nApresente uma justificativa para a exclusão.')
@@ -281,6 +285,7 @@ function excluirDoacao(index) {
         listaDoacoes[index].justExclusao = justificativa;
         listaDoacoes[index].situacao = "inativa";
         listaDoacoes[index].status = "Excluída pelo doador";
+        listaDoacoes[index].dataExclusao = dataHoraFormatada;
         localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
         alert('DOAÇÃO EXCLUÍDA COM SUCESSO!\nDoação excluída da ReAlimentar e não está mais disponível para os donatários.');
         location.reload();
@@ -337,12 +342,10 @@ if (usuario.tipoUser == "doador_pf") {
 } else {
     doadorLogado = usuario.cnpjUser;
 }
- 
+
 /* Inicia a lista que irá armazenar as doações */
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
-/* Organiza a posição das doações para decrescente*/
-// doacoes.reverse();
 
 /* Identifica o espaço em que elas devem ser inseridas */
 const containerExibirDoacoes = document.getElementById('container-doacoes');
@@ -350,34 +353,35 @@ const containerExibirDoacoes = document.getElementById('container-doacoes');
 /* Critérios de exibição */
 const existeDoacao = doacoes.some(doacao => doacao.doador === doadorLogado && doacao.situacao === "ativa");
 
+
 if(!existeDoacao) { /* Caso não exista nada no local storage */
     const div = document.createElement('div'); /* Informa qual elemento será criado */
     div.classList.add('doacao'); /* Atribui classe ao elemento criado */
     /* Informa o conteúdo contido na div criada */
     div.innerHTML = `
-        <p class="msg-sem-doacao">
-            <span class="sem-doacao">Você ainda não tem nenuma doação cadastrada.</span><br><br>
-            Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
-            Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
-            Sua ajuda faz a diferença na vida de outras pessoas!
-        </p>
+    <p class="msg-sem-doacao">
+    <span class="sem-doacao">Você ainda não tem nenuma doação cadastrada.</span><br><br>
+    Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
+    Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
+    Sua ajuda faz a diferença na vida de outras pessoas!
+    </p>
     `;
 
     const ocultar = document.querySelector('.ocultar'); // Seleciona a div que contém o filtro
     if (ocultar) { // Verifica se existe 
         ocultar.style.display = 'none'; // Oculta a o botão filtro
     }
-
+    
     containerExibirDoacoes.appendChild(div); /* Coloca a div criada dentro da existente no HTML */
 } else { /* Caso existam dados no local storage */
-
+    
     /* Percorre os itens da lista de doações */
     doacoes.forEach(doacao => {
         if (doacao.doador === doadorLogado) {
-
+            
             /* Permite nomear cada modal individualmente para poder acessar os itens específicos */
             let indiceDoacao = doacoes.indexOf(doacao);
-
+            
             
             /* Trata a informação da cateria de cada doação para exibir corretamente */
             let nomeCategoria = '';
@@ -395,14 +399,14 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             } else if (doacao.categoria == "outros") {
                 nomeCategoria = "Outros";
             }
-
+            
             /* Cria e dá classe para cada div de exibição das doações mostradas */
             const div = document.createElement('div');
             div.classList.add('doacao');
-
+            
             /* Trata a informação do status para controlar a exibição */
             if (doacao.situacao == 'ativa') {
-
+                
                 if (doacao.status == "Aguardando confirmação do doador") {
                     div.innerHTML = `
                         <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
@@ -599,6 +603,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                     `;
                 
                     containerExibirDoacoes.appendChild(div);
+                    
 
                 } else if (doacao.status == "Disponível para solicitações") {
 
@@ -867,10 +872,12 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
                         <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
                     `;
+                    
+                    
                     containerExibirDoacoes.appendChild(div);
                 }
             }
-
+            
         }
     });
 }    
@@ -885,7 +892,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
       const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
       const container = document.getElementById("cupom-impressao");
       if (!container) {
-        console.error("Elemento #cupom-impressao não encontrado na página.");
+        console.error("Div não encontrada na página.");
         return;
       }
       container.innerHTML = "";
@@ -897,11 +904,19 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
       const identificadorUsuario = userLogado.cpfUser || userLogado.cnpjUser || "";
 
       function converteDataCadastro(dataStr) {
-        const [dia, mes, ano] = dataStr.split("/");
-        return new Date(`${ano}-${mes}-${dia}T00:00:00`);
-      }
+        const [data, hora] = dataStr.split(", ");
+        if (!data || !hora) return new Date("Invalid");
+
+        const [dia, mes, ano] = data.split("/");
+        const [h, m, s] = hora.split(":");
+
+        return new Date(`${ano}-${mes}-${dia}T${h}:${m}:${s}`);
+        }
 
       const doacoesFiltradas = doacoes.filter(doacao => {
+        console.log(converteDataCadastro("03/06/2025, 21:12:52"));
+
+
         if (doacao.doador !== identificadorUsuario) return false;
         if (!doacao.dataCadastro) return false;
 
@@ -935,8 +950,9 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             <div class="linha">Peso: ${doacao.peso} kg</div>
             <div class="linha">Categoria: ${doacao.categoria}</div>
             <div class="linha">Status: ${doacao.status}</div>
-            <div class="linha">Postada em: ${doacao.dataCadastro}</div>
-            ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>` : ""}
+            <div class="linha">Data da publicação: ${doacao.dataCadastro}</div>
+            ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>
+                                                  <div class="linha">Data da exclusão: ${doacao.dataExclusao}</div>` : ""}
             <div class="linha central">--------------------------------------------</div>
             <div class="linha">Doador: ${userLogado.nomeUser || ""}</div>
             <div class="linha">E-mail: ${userLogado.emailUser || ""}</div>
@@ -956,4 +972,9 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
       window.print();
     }, 100); // Delay pequeno
+
+    // redireciona o usuário para o minhaconta 
+    window.onafterprint = function () {
+    window.location.href = "minhaconta.html";
+    };
   }

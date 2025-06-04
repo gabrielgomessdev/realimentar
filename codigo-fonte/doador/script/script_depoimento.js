@@ -16,8 +16,17 @@ function depoimentos(){
         return;
     }
 
+    const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
+    const identificador = userLogado.cpfUser || userLogado.cnpjUser || "";
     
     let depoimentos = JSON.parse(localStorage.getItem('depoimentos') || '[]');
+
+    // Verifica se já existe depoimento do mesmo usuário
+    const jaExiste = depoimentos.some(dep => dep.identificadorUser === identificador);
+    if (jaExiste) {
+        alert("Você já realizou um depoimento. Obrigado pelo seu apoio!");
+        return;
+    }
 
     depoimentos.push({
     nomeUser: nome.value,

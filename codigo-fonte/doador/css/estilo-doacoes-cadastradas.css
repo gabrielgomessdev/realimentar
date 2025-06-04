@@ -504,12 +504,16 @@ footer {
 
 
 @media print {
-  #container-doacoes, #relatorio, footer, .botoes {
+  #container-doacoes, footer, .botoes {
         display: none !important;
     }
 
   #cupom-impressao, #cupom-doacao {
     visibility: visible;
+  }
+
+  #totalizador {
+    display: flex;
   }
 
   #cupom-impressao {
