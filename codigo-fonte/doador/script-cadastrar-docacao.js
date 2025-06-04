@@ -257,6 +257,7 @@ function revisarDoacao(index) {
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));*/
 
     listaDoacoes[index].confirmacaoDoador = false;
+    listaDoacoes[index].pedidos = [];
     listaDoacoes[index].status = "Disponível para solicitações";
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
 
