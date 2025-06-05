@@ -3,63 +3,143 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minha Conta - ReAlimentar</title>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
-    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <link rel="icon" href="/codigo-fonte/img/favicon.png" type="image/png">
+  
+  <script defer src="script/script.js"></script>
+  <script defer src="script-cadastrar-docacao.js"></script>
+  <script defer src="script/script_depoimento.js"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900%27">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+    integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+    integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+    crossorigin="anonymous"></script>
+
   <link rel="stylesheet" href="donatario.css/minhaconta.css">
 </head>
-
 <body>
   <!-- Menu superior -->
   <header>
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #538b57">
-      <a class="navbar-brand" href="index.html">
-        <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150" alt="">
-      </a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
-        aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-        <div class="navbar-nav ml-auto">
-          <a class="nav-item nav-link" href="index.html"><i class="bi bi-house-door"></i> Início</a>
-          <a class="nav-item nav-link" href="doacoesdisp.html"><i class="bi bi-bag-heart-fill"></i> Doações </a>
-          <a class="nav-item nav-link" href="MinhasSolicitacoes.html"><i class="bi bi-basket"></i> Minhas Solicitações</a>
-          <a class="nav-item nav-link active" href="minhaconta.html"><i class="bi bi-person-circle"></i> Donatário</a>
-          <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/contato.html"><i class="bi bi-chat-left-dots"></i> Contato</a>
-        </div>
-      </div>
-    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #538b57">
+            <a class="navbar-brand" href="index.html">
+                <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top" alt="">
+                <!-- ReAlimentar -->
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alterna navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-item nav-link " href="index.html"> <i class="bi bi-house-door"></i> Início</a>
+                    <a class="nav-item nav-link " href="doacoesdisp.html"><i class="bi bi-bag-heart-fill"></i>
+                        Doações</a> <!-- link ativo/ caminho -->
+                    <a class="nav-item nav-link" href="MinhasSolicitacoes.html"><i class="bi bi-basket"></i> Minhas
+                        Solicitações</a>
+
+                    <a class="nav-item nav-link active" href="MinhaConta.html"><i class="bi bi-person-circle"></i>
+                        Donatário</a>
+                    <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/contato.html"><i
+                            class="bi bi-chat-left-dots"></i> Contato</a>
+                </div>
+            </div>
+        </nav>
   </header>
 
   <main>
-    <h1 style="margin-top: 80px; text-align: center;">Minha conta</h1>
+    <h1 style="text-align: center;">Minha conta</h1>
 
     <!-- Caixa de ações -->
     <section class="painel">
-      <div class="botoes text-center mt-4">
+        <p style="text-align: center; color: #000;">Nesta seção, você pode realizar alterações:</p>
+        <div class="botoes text-center mt-4">
         <button type="button" class="btn btn-success mb-2" data-toggle="modal" data-target="#alterarcadastro">
-          Alterar cadastro
+          Alterar cadastro  
         </button>
-        <a class="btn btn-outline-secondary mb-2" href="MinhasSolicitacoes.html">Minhas solicitações</a>
-        <a class="btn btn-outline-secondary mb-2" href="/codigo-fonte/paginaInicial/contato.html">Informar um erro</a>
-        <a class="btn btn-outline-secondary mb-2" href="/codigo-fonte/paginaInicial/contato.html">Realizar
-          depoimento</a>
-        <a class="btn btn-outline-danger mb-2" href="index.html">Solicitar exclusão da conta</a>
-        <a class="btn btn-outline-dark" href="index.html">
-          <img src="logout.png" alt="Sair" width="20px"> Sair
+        <a class="btn btn-outline-secondary mb-2" href="MinhasSolicitacoes.html">Minhas Solicitações</a>
+        <a class="btn btn-outline-secondary mb-2" href="doacoesdisp.html">Doações</a>
+        
+        <button type="button" class="button" data-toggle="modal" data-target="#depoimento">
+          Realizar depoimento
+        </button>
+        <button type="button" class="button" data-toggle="modal" data-target="#exclusao"
+          style="margin-bottom: 0.5rem; margin-top: 0.5rem;">
+          Solicitar exclusão de conta
+        </button>
+        <a class="btn btn-outline-dark" onclick="logout()">
+          <img src="/codigo-fonte/img/logout.png" alt="Sair" width="20px"> Sair
         </a>
+      </div> 
+      
+
+      <!-- Inicio das divs modals -->
+       <!-- Solicitar exclusão -->
+      <div class="modal fade" id="exclusao" tabindex="-1" role="dialog" aria-labelledby="exclusao" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exclusao">Solicitar exclusão</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              Deseja proseguir com a solicitação? Nossa equipe te retornará em até 24 horas com a confirmação.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+              <button onclick="excluirCadastro()" type="submit" class="btn btn-primary">Solicitar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento -->
+      <div class="modal fade" id="depoimento" tabindex="-1" role="dialog" aria-labelledby="depoimento" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="depoimento">Realizar depoimento</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="return false" name="formulario">
+                <label>Nome:</label>
+                <input class="form-control mb-2" type="text" id="nome">
+
+                <input type="hidden" name="perfil" value="Doador" style="display: none;">
+
+                <label>Digite seu depoimento:</label>
+                <textarea class="form-control mb-2" id="textodepoimento" name="textodepoimento" rows="5" placeholder="Digite aqui" required></textarea><span style="font-size: 16px; color: #000;">Não quer se identificar? Digite 'Anônimo' no campo 'Nome'.</span>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+              <button onclick="depoimentos()" type="button" class="btn btn-success">Enviar</button>
+            </div>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
-
+    
     <!-- Modal: Alterar cadastro -->
     <div class="modal fade" id="alterarcadastro" tabindex="-1" role="dialog" aria-labelledby="alterarcadastroLabel"
       aria-hidden="true">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
-          <form>
+          <form id="formAlterarCadastro">
             <div class="modal-header">
               <h5 class="modal-title" id="alterarcadastroLabel">Alterar cadastro</h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
@@ -69,81 +149,109 @@
             <div class="modal-body">
               <h6>Alterar foto</h6>
               <fieldset style="margin: auto;">
-                <img style="width: 20%; display: none;" id="preview" alt="Prévia da foto de perfil">
-                <div class="alinhamento">
-                  <input type="file" accept="image/*" id="foto-de-perfil" name="foto-de-perfil">
-                </div>
+                  <img style="width: 20%; display: none;" id="preview" alt="Prévia da foto de perfil">
+                  <div class="alinhamento">
+                      <input type="file" accept="image/*" id="fotoPerfil" name="fotoPerfil">
+                  </div>
               </fieldset>
+
               <hr>
               <h6>Alterar nome</h6>
-              <label>Nome atual:</label>
-              <input class="form-control mb-2" type="text" placeholder="NOME" disabled>
-              <label>Digite seu novo nome:</label>
-              <input class="form-control" type="text" id="nome" name="nome">
+              <label>Nome:</label>
+              <input class="form-control mb-2" type="text" id="nomecadastro">
+              <input class="form-control mb-2" type="text" id="nomefantasia">
               <hr>
+
               <h6>Alterar e-mail</h6>
-              <label>E-mail atual:</label>
-              <input class="form-control mb-2" type="text" placeholder="email@email.com" disabled>
-              <label>Digite seu novo e-mail:</label>
-              <input class="form-control" type="text" id="email" name="email">
+              <label>E-mail:</label>
+              <input class="form-control mb-2" type="text" id="email" >
+
               <hr>
+
               <h6>Alterar contato</h6>
-              <label>Número atual:</label>
-              <input class="form-control mb-2" type="text" placeholder="12 91234-5678" disabled>
-              <label>Digite seu novo número:</label>
-              <input class="form-control" type="number" id="numero" name="numero">
+              <label>Telefone de contato:</label>
+              <input class="form-control mb-2" type="text" id="telefone1" maxlength="11">
+
               <hr>
+
               <h6>Alterar endereço</h6>
               <label>Digite seu novo endereço:</label>
-              <input class="form-control mb-2" type="text" id="rua" name="rua" placeholder="RUA E NÚMERO">
+              <input class="form-control mb-2" type="text" id="logradouro" name="logradouro" placeholder="LOGRADOURO">
+              <input class="form-control mb-2" type="number" id="numeroend" name="numeroend" placeholder="NÚMERO">
               <input class="form-control mb-2" type="text" id="bairro" name="bairro" placeholder="BAIRRO">
               <input class="form-control mb-2" type="text" id="cidade" name="cidade" placeholder="CIDADE">
-              <input class="form-control mb-2" type="text" id="uf" name="uf" placeholder="ESTADO">
+              <input class="form-control mb-2" type="text" id="uf" name="uf" maxlength="2" placeholder="ESTADO">
               <input class="form-control" maxlength="9" type="number" id="cep" name="cep" placeholder="CEP">
+
+              <hr>
+              <h6>Alterar senha</h6>
+              <label>Digite sua senha atual:</label>
+              <input type="password" class="form-control mb-2" id="senhaAtual" name="senhaAtual" placeholder="Digite sua senha atual">
+              <label>Digite sua nova senha:</label>
+              <input type="password" class="form-control mb-2" id="senhaNova" name="senhaNova" placeholder="Digite sua nova senha">
+              <label>Confirme sua nova senha:</label>
+              <input type="password" class="form-control mb-2" id="senhaNova2" name="senhaNova2" placeholder="Confirme sua nova senha">
+
             </div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-success">Alterar</button>
+              <button type="button" class="btn btn-success" onclick="salvarAlteracoes()">Alterar</button>
             </div>
           </form>
         </div>
       </div>
     </div>
-  </main>
 
+    <!-- Modal gerar relatório -->
+     <div class="modal fade" id="modalrelatorio" tabindex="-1" role="dialog" aria-labelledby="modalrelatorio" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Gerar relatório</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p>Selecione o período para emitir o relatório:</p>
+              <label>Data de início:</label>
+              <input type="date" id="dataInicio" class="form-control mb-2">
+
+              <label>Data de fim:</label>
+              <input type="date" id="dataFim" class="form-control">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+              <button class="btn btn-success" id="relatorio">Gerar relatório</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+  </main>
+  <br><br>
   <!-- Rodapé -->
-  <footer>
-        Copyright © 2025 ReAlimentar | Todos os direitos reservados.
+  <footer class="branco">
+    Copyright © 2025 ReAlimentar | Todos os direitos reservados.
   </footer>
 
-  <!-- Scripts Bootstrap e JS -->
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous">
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
-    integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous">
-  </script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
-    integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous">
-  </script>
+  <script> //Forçando carregamento do script aqui
+    document.addEventListener("DOMContentLoaded", () => {
+      const botao = document.getElementById("relatorio");
+      if (botao) {
+        botao.addEventListener("click", () => {
+          const inicio = document.getElementById("dataInicio").value;
+          const fim = document.getElementById("dataFim").value;
 
-  <!-- Script de pré-visualização da foto -->
-  <script>
-    const input = document.getElementById('foto-de-perfil');
-    const preview = document.getElementById('preview');
-    input.addEventListener('change', (event) => {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          preview.src = e.target.result;
-          preview.style.display = 'block';
-        }
-        reader.readAsDataURL(file);
-      } else {
-        preview.style.display = 'none';
+          const url = new URL("/codigo-fonte/doador/doacoes_cadastradas.html", window.location.origin);
+          url.searchParams.set("imprimir", "1");
+          if (inicio) url.searchParams.set("inicio", inicio);
+          if (fim) url.searchParams.set("fim", fim);
+
+          window.location.href = url.toString();
+        });
       }
     });
   </script>
 </body>
-
 </html>

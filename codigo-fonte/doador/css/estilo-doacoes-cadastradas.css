@@ -427,7 +427,134 @@ main {
     border: solid 1px #538b57;
 }
 
+.btn-centralizado {
+    grid-column: span 2;
+    width: 93% !important;
+    margin: auto !important;
+}
 
+.footer-com-logo {
+    padding: 0;
+}
+
+/* MODAL - Informações de entrega */
+.informacoes-doacao > h5 {
+    color: #538b57;
+    text-align: center;
+    margin: 0 auto 5px;
+}
+
+.informacoes-doacao {
+    text-align: center;
+}
+
+.infos-donatario {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    text-align: center;
+    padding: 10px;
+}
+
+.infos-donatario > h6 {
+    grid-column: span 6;
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    margin-bottom: 15px;
+}
+
+.item-info-entrega {
+    margin-bottom: 15px;
+}
+
+.item-info-entrega > .rotulo {
+    font-weight: 500;
+    color: #538b57;
+    padding: 0;
+    margin: 0;
+}
+
+.item-info-entrega > .conteudo {
+    padding: 0;
+    margin: 0;
+}
+
+.item-info-entrega:first-of-type {
+    grid-column: span 4;
+}
+
+.item-info-entrega:nth-of-type(2), .item-info-entrega:nth-of-type(3), .item-info-entrega:nth-of-type(4), .item-info-entrega:nth-of-type(5) {
+    grid-column: span 2;
+}
+
+.item-info-entrega:last-of-type {
+    grid-column: span 6;
+}
+
+.link-wpp {
+    font-weight: 400;
+    cursor: pointer;
+    color: #212529;;
+}
+
+.link-wpp:hover {
+    color: #02bd37;
+    text-decoration: none;
+}
+
+.bi-whatsapp{
+    padding-left: 5px;
+    color: #02bd37;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.infos-voluntario {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+}
+
+.infos-voluntario > .item-inteiro {
+    grid-column: span 3;
+}
+
+.infos-voluntario > .item-inteiro > h6 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    padding-top: 10px;
+}
+
+/* MODAL - Reportar um problema */
+.corpo-modal-problema > textarea {
+    width: 100%;
+    background-color: rgb(233, 233, 233);
+    border: solid 1px rgb(187, 187, 187);
+    color: black;
+}
+
+.corpo-modal-problema > select {
+    margin-bottom: 15px;
+    background-color: rgb(233, 233, 233);
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 5px;
+    text-align: center;
+    color: gray;
+    width: 100%;
+}
+
+.corpo-modal-problema > label {
+    margin: 0;
+}
 
 /* RODAPÉ */
 footer {

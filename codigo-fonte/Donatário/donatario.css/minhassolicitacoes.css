@@ -206,3 +206,17 @@ footer {
   
 
 }
+#stars {
+        font-size: 2rem;
+        cursor: pointer;
+        color: #ccc;
+    }
+
+    .star {
+        display: inline-block;
+        transition: color 0.2s;
+    }
+
+    .highlighted {
+        color: #f1c40f;
+    }
