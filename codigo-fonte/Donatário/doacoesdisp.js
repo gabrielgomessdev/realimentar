@@ -1,47 +1,43 @@
 function solicitarDoacao(indexDoacao) {
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
     let usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
- 
+
     let donatoarioLogado = "";
     if (usuarioLogado.tipoUser === 'donatario_pf') {
         donatoarioLogado = usuarioLogado.cpfUser;
     } else {
         donatoarioLogado = usuarioLogado.cnpjUser;
     }
-    let novoPedido = 
- 
-        {
-        identificacaoSolicitante: donatoarioLogado,
-        dataPedido: new Date().toLocaleString('pt-BR'),
+    let novoPedido = {
+        identificacaoSolicitente: donatoarioLogado,
+        dataPedido: new Date().toISOString(),
         situacaoPedido: 'realizado',
         nome: usuarioLogado.nomeUser,
         localidade: usuarioLogado.cidadeUser,
         //reputacao: usuarioLogado.avaliacao
-        }
-    ;
- 
-    doacoes[indexDoacao].pedidos.push(novoPedido);
+    };
+    doacoes[indexDoacao].pedidos = novoPedido;
     localStorage.setItem('doacoes', JSON.stringify(doacoes));
     alert('Doação solicitada com sucesso!');
     location.reload();
- 
- 
+
+
 }
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 let espacoDoacao = document.getElementById('grid');
-let existeDoacao = doacoes.some(doacao => doacao.situacao === 'ativa' && doacao.status === 'Disponível para solicitações');
- 
+let existeDoacao = doacoes.some(doacao => doacao.situacao === 'ativa');
+
 if (!existeDoacao) {
     let espacoMensagem = document.createElement('div');
     espacoMensagem.classList.add('mensagem');
     espacoMensagem.innerHTML = `<p> Nenhuma doação disponível no momento.</p>`;
     espacoDoacao.appendChild(espacoMensagem);
- 
+
 } else {
     doacoes.forEach(doacao => {
         let nomeCategoria = '';
- 
- 
+
+
         if (doacao.categoria == "cereaisGraos") {
             nomeCategoria = 'Cereais e Grãos';
         } else if (doacao.categoria == "hortifruti") {
@@ -58,17 +54,22 @@ if (!existeDoacao) {
         let card = document.createElement('div');
         card.classList.add('card');
         let indiceDoacao = doacoes.indexOf(doacao);
-        if (doacao.situacao === 'ativa' && doacao.status === 'Disponível para solicitações') {
+        if (doacao.situacao === 'ativa') {
             card.innerHTML = `
                 <a href="#detalheDoacao_${indiceDoacao}" data-toggle="modal" data-target="#detalheDoacao_${indiceDoacao}">
                     <img src="${doacao.imagem}" alt="" />
-                    <p>${doacao.titulo}</p>
-                    <p class="descricao"> Local: ${doacao.cidadeOrigem} - ${doacao.ufOrigem} <br>Categoria: ${nomeCategoria} </p>
-                    <p class="card-footer"><small>Validade: ${doacao.validade}</small></p></a>
+                    <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
+                    <p class="descricao">
+                        Local: <span class="exibicaoCidadeOrigem">${doacao.cidadeOrigem}</span> - ${doacao.ufOrigem}<br>
+                        Categoria: <span class="exibicaoCategoriaDoacao">${nomeCategoria}</span>
+                    </p>
+                    <p class="card-footer">
+                        <small class="exibicaoValidadeDoacao">Validade: ${doacao.validade}</small>
+                    </p>
                 </a>
- 
-               
- 
+
+                
+
                 <!-- Modal -->
                 <div class="modal fade" id="detalheDoacao_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="detalheDoacao_${indiceDoacao}Label" aria-hidden="true">
                 <div class="modal-dialog" role="document">
@@ -80,42 +81,48 @@ if (!existeDoacao) {
                         </button>
                     </div>
                     <div class="modal-body">
+                        <p>
+                                    
+
+                                
+
                                 <div class="doacao-a-excluir">
                                     <h6>Conteúdo da doação</h6>
                                     <div class="item-visualizacao-exclusao">
-                                        <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                                        <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
                                     </div>
-                                   
+                                    
                                     <div class="item-visualizacao-exclusao">
+                                    
                                         <p class="rotulo">Título:</p>
                                         <p class="conteudo">${doacao.titulo}</p>
                                     </div>
- 
+
                                     <div class="item-visualizacao-exclusao">
                                         <p class="rotulo">Categoria:</p>
                                         <p class="conteudo">${nomeCategoria}</p>
                                     </div>
- 
+
                                     <div class="item-visualizacao-exclusao">
                                         <p class="rotulo">Validade:</p>
                                         <p class="conteudo">${doacao.validade}</p>
                                     </div>
- 
+
                                     <div class="item-visualizacao-exclusao">
                                         <p class="rotulo">Peso:</p>
                                         <p class="conteudo">${doacao.peso} Kg</p>
                                     </div>
- 
+
                                     <div class="item-visualizacao-exclusao">
                                         <p class="rotulo">Descrição:</p>
                                         <p class="conteudo">${doacao.descricao}</p>
                                     </div>
- 
+
                                 </div>
-                               
+                                
                     </div>
-                    <p class="info-destaque">Ao clicar em solicitar doação você confirma que deseja a doação.</p>
- 
+                                                        <p class="info-destaque">Ao clicar em solicitar doação você confirma que deseja a doação.</p>
+
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
                         <button type="button" class="btn btn-primary" onclick="solicitarDoacao(${indiceDoacao})">Solicitar Doação</button>
@@ -124,11 +131,11 @@ if (!existeDoacao) {
                 </div>
                 </div>`
             grid.appendChild(card);
- 
- 
+
+
         }
- 
+
     })
- 
- 
+
+
 }
