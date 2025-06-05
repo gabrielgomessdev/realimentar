@@ -1,88 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
+/* Importação de fontes */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
 
-html,body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    font-family: "Barlow Semi Condensed";
+/* Reset básico */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
-/* Alterações para o footer ficar fixo*/
+/* Corpo */
 body {
-    display: flex;
-    flex-direction: column;
-    min-width: 100vh;
-    background-color: #f0eded70;
-}
-
-main {
-    flex-grow: 1;
-}
-
-
-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.1rem 2rem;
-  border-bottom: 1px solid #ccc;
-  background-color: #538b57;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Barlow Semi Condensed";
+  color: #000;
+  background-color: #f0eded;
 }
 
-/* Navbar */
 .navbar-nav .nav-link.active {
   color: white !important;
   font-weight: bolder;
 }
 
-.navbar-nav {
-  text-align: right;
-  margin-right: 10px;
-  font-size:medium ;
-}
-
-.navbar-nav .nav-link:hover {
+.navbar-nav .nav-link:hover{
   color: #ff914d !important;
 }
 
-.navbar-brand img {
-  margin-left: 10px;
+.navbar-nav i{
+    padding-right: 5px;
 }
 
-.nav-item {
-  margin-left: 10px;
-}
-
-.navbar-toggler {
-  margin-right: 10px;
-}
-
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-}
-
-
-
+/* MAIN */
 main {
   text-align: center;
-  padding: 2rem 2rem 2rem;
+  padding: 2rem;
   color: #538b57;
   flex: 1;
 }
 
 h1 {
+  padding-top: 3rem;
   font-size: 2rem;
   margin-bottom: 2rem;
   font-weight: bold;
+  padding-bottom: 2rem;
 }
 
+/* PAINEL */
 .painel {
   background-color: #8cc7263a;
   padding: 0.5rem;
@@ -97,10 +62,11 @@ h1 {
   color: #333;
 }
 
+/* BOTÕES */
 .botoes {
   display: flex;
   flex-direction: column;
-  gap: 0.0rem; /* distância entre os botões */
+  gap: 0rem;
   align-items: center;
 }
 
@@ -113,12 +79,12 @@ h1 {
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
-  width: 500px; /* largura fixa para todos os botões */
+  width: 100%;
+  max-width: 500px;
   text-align: center;
   text-decoration: none;
   border: none;
 }
-
 
 .botoes a:hover,
 .botoes button:hover {
@@ -131,15 +97,20 @@ h1 {
   vertical-align: middle;
 }
 
+.modal-body{
+  text-align: left;
+}
+
+/* FOOTER */
 footer {
-  color: #fff;
   text-align: center;
   position: relative;
   background-color: #538b57;
   padding: 5px;
 }
 
-/* Overlay */
+
+/* OVERLAY / POPUP */
 .overlay {
   position: fixed;
   top: 0;
@@ -153,19 +124,17 @@ footer {
   z-index: 1000;
 }
 
-/* Mostrar o popup ao clicar */
 .overlay:target {
   visibility: visible;
   opacity: 1;
 }
 
-/* Janela do popup */
 .popup {
   background: #fff;
   width: 90%;
   max-width: 400px;
   padding: 20px;
-  margin: 100px auto;
+  margin: 10vh auto;
   border-radius: 10px;
   position: relative;
   text-align: center;
@@ -180,7 +149,7 @@ footer {
   color: #ff914d;
 }
 
-/* Botão de fechar */
+/* FECHAR */
 .fechar {
   position: absolute;
   top: 10px;
@@ -194,7 +163,7 @@ footer {
   color: #000;
 }
 
-/* Modal ajustes */
+/* MODAL */
 .modal-content {
   border-radius: 10px;
   border: 1px solid #538b57;
@@ -206,17 +175,8 @@ footer {
   border: none;
 }
 
-/* Preview de imagem */
-#preview {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid #538b57;
-  margin-bottom: 1rem;
-}
 
-/* Responsividade */
+/* RESPONSIVIDADE */
 @media (max-width: 576px) {
   .painel {
     padding: 1rem;
@@ -226,4 +186,12 @@ footer {
   main {
     padding-top: 5rem;
   }
+}
+
+
+
+
+
+.branco {
+  color: #ffff;
 }
