@@ -1,27 +1,38 @@
 function solicitarDoacao(indexDoacao) {
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
     let usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+    let solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
 
-    let donatoarioLogado = "";
-    if (usuarioLogado.tipoUser === 'donatario_pf') {
-        donatoarioLogado = usuarioLogado.cpfUser;
-    } else {
-        donatoarioLogado = usuarioLogado.cnpjUser;
-    }
+    let donatarioLogado = usuarioLogado.tipoUser === 'donatario_pf'
+        ? usuarioLogado.cpfUser
+        : usuarioLogado.cnpjUser;
+
+    let doacaoSelecionada = doacoes[indexDoacao];
+
+    // Adiciona nova solicitação
     let novoPedido = {
-        identificacaoSolicitente: donatoarioLogado,
+        identificacaoSolicitante: donatarioLogado,
         dataPedido: new Date().toISOString(),
-        situacaoPedido: 'realizado',
+        situacaoPedido: 'aguardando_aprovacao',
         nome: usuarioLogado.nomeUser,
         localidade: usuarioLogado.cidadeUser,
-        //reputacao: usuarioLogado.avaliacao
+        doacoes: {
+            titulo: doacaoSelecionada.titulo,
+            imagem: doacaoSelecionada.imagem,
+            validade: doacaoSelecionada.validade,
+            categoria: doacaoSelecionada.categoria
+        }
     };
-    doacoes[indexDoacao].pedidos = novoPedido;
+
+    solicitacoes.push(novoPedido);
+    localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+
+    // Atualiza status da doação para sumir da página de doações
+    doacoes[indexDoacao].situacao = 'solicitada';
     localStorage.setItem('doacoes', JSON.stringify(doacoes));
+
     alert('Doação solicitada com sucesso!');
     location.reload();
-
-
 }
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 let espacoDoacao = document.getElementById('grid');
