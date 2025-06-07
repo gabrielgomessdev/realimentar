@@ -259,7 +259,6 @@ function revisarDoacao(index) {
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));*/
 
     listaDoacoes[index].confirmacaoDoador = false;
-    listaDoacoes[index].pedidos = [];
     listaDoacoes[index].status = "Disponível para solicitações";
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
 
@@ -440,6 +439,8 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
     Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
     Sua ajuda faz a diferença na vida de outras pessoas!
     </p>
+
+
     `;
 
     const ocultar = document.querySelector('.ocultar'); // Seleciona a div que contém o filtro
@@ -694,6 +695,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#mostrarSolicitacoes_${indiceDoacao}">Ver solicitações</button>
 
                         <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>  
+
 
 
                         <!-- MODAL DE EXIBIÇÃO DE SOLICITAÇÕES -->
@@ -1094,14 +1096,43 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                         <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
                         <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+
+                        <button type="button" class="btn btn-primary interacaoDoacao"  onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
+
+
+                        <div class="modal fade" id="ratingModal" tabindex="-1" role="dialog" aria-labelledby="ratingModal" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Avaliar doação</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                <span aria-hidden="true">&times;</span>
+                                </button>
+
+                            </div>
+                            <div class="modal-body">
+                                <div id="avaliacoes-container">
+                               
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                                <button class="btn btn-success" id="submitRating">Enviar Avaliação</button>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+
                     `;
                     
                     
                     containerExibirDoacoes.appendChild(div);
+                    
                 }
             }
-            
+             
         }
+
     });
 }    
 

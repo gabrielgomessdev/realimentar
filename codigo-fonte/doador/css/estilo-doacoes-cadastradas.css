@@ -733,3 +733,15 @@ footer {
     width: 48%;
     margin-left: 0;
   }
+
+
+.star {
+  font-size: 2rem;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.star.selected {
+  color: #ffc107;
+}
+

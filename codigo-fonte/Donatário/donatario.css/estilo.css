@@ -41,6 +41,15 @@ body {
   font-weight: bold;
 }
 
+.buttondoacoes {
+  width: 100px;
+  padding: 0.3rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #a2a2a2;
+  color: #ffff;
+  background-color: #FF914D;
+}
+
 .card-img-top {
   width: 100%;      /* imagem ocupa toda a largura do card */
   height: 200px;    /* altura fixa para todos os cards */
@@ -552,11 +561,3 @@ footer {
   background-color: #8CC726;
 }
 
-.container>button {
-  width: 100px;
-  padding: 0.3rem 1rem;
-  border-radius: 10px;
-  border: 1px solid #a2a2a2;
-  color: #ffff;
-  background-color: #FF914D;
-}
