@@ -33,8 +33,8 @@
         <!-- Scripts da página -->
         <script defer src="script-cadastrar-docacao.js"></script>
         <script defer src="script/script.js"></script>
-        <script defer src="script/filtro.js"></script>
         <script defer src="script/avaliacao.js"></script>
+        <script defer src="script\filtro.js"></script>
 
 
         <title>ReAlimentar - Doações Cadastradas</title>
@@ -68,12 +68,10 @@
         <!-- Espaço para exibição das doações -->
         <main>
             <div class="doacoescadastradas">
-                <h1>Doações cadastradas</h1><br>
-                <p id="totalizador" style="display: none;"> Você contribuiu com ${doacao.total} doações, a ReAlimentar agradece!</p>
-               
+                <h1>Doações cadastradas</h1><br>               
                 <div class="botoes">                    
                     <button onclick="toggleFiltros()" class="btn btn-secondary mb-3 filtro ocultar">Mostrar Filtros</button>
-
+                
 
                 <!-- Filtros -->
                 <div class="filtros" id="filtros" style="display: none;">
@@ -86,6 +84,7 @@
                         <option value="laticinios">Laticínios</option>
                         <option value="proteinas">Proteínas</option>
                         <option value="cereais">Cereais e Grãos</option>
+                        <option value="frios">Frios</option>
                         <option value="refeicao">Refeição</option>
                         <option value="outros">Outros</option>
                     </select>
@@ -120,12 +119,16 @@
                 <div id="cupom-impressao" style="display: none;">
                     <div id="cupom-doacao"></div>
                 </div>
-                <div id="container-doacoes"></div>
+                <div id="container-doacoes"></div> 
+                <div id="contadorDoacoesFinalizadas" class="ocultar">
+                    <h6 style="text-align: center;">Você já realizou <b><span id="numeroDoacoes"></span> doações</b>!</h6>
+                </div><br><br>
+            </div>
         </main>
        
         <footer>
             Copyright © 2025 ReAlimentar | Todos os direitos reservados.
         </footer>
-
+        
     </body>
 </html>

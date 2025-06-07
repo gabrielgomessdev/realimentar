@@ -628,19 +628,17 @@ footer {
 
 }
 
-
+#contadorDoacoesFinalizadas {
+    font-style: italic;
+}
 
 @media print {
   #container-doacoes, footer, .botoes {
         display: none !important;
     }
 
-  #cupom-impressao, #cupom-doacao {
+  #cupom-impressao, #cupom-doacao, #contadorDoacoesFinalizadas {
     visibility: visible;
-  }
-
-  #totalizador {
-    display: flex;
   }
 
   #cupom-impressao {

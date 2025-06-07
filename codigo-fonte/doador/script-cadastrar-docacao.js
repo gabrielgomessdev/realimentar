@@ -429,17 +429,22 @@ const existeDoacao = doacoes.some(doacao => doacao.doador === doadorLogado && do
 
 
 if(!existeDoacao) { /* Caso não exista nada no local storage */
+
+    if (contadorDoacoesFinalizadas) {
+    contadorDoacoesFinalizadas.style.display = 'none';
+   }
+
+
     const div = document.createElement('div'); /* Informa qual elemento será criado */
     div.classList.add('doacao'); /* Atribui classe ao elemento criado */
     /* Informa o conteúdo contido na div criada */
     div.innerHTML = `
     <p class="msg-sem-doacao">
-    <span class="sem-doacao">Você ainda não tem nenuma doação cadastrada.</span><br><br>
+    <span class="sem-doacao">Você ainda não tem nenuma doação ativa cadastrada.</span><br><br>
     Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
     Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
     Sua ajuda faz a diferença na vida de outras pessoas!
     </p>
-
 
     `;
 
@@ -470,6 +475,8 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                 nomeCategoria = "Laticínios";
             } else if (doacao.categoria == "proteinas") {
                 nomeCategoria = "Proteínas";
+            } else if (doacao.categoria == "frios") {
+                nomeCategoria = "Frios";
             } else if (doacao.categoria == "refeicoesProntas") {
                 nomeCategoria = "Refeições Prontas";
             } else if (doacao.categoria == "outros") {
@@ -550,6 +557,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                                 <option value="hortifruti">Hortifruti</option>
                                                 <option value="laticinios">Laticínios</option>
                                                 <option value="proteinas">Proteínas</option>
+                                                <option value="frios">Frios</option>
                                                 <option value="refeicoesProntas">Refeições Prontas</option>
                                                 <option value="outros">Outros</option>
                                             </select>
@@ -695,10 +703,6 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#mostrarSolicitacoes_${indiceDoacao}">Ver solicitações</button>
 
                         <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>  
-
-                        <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalAvaliacao_${indiceDoacao}">Avaliar</button>
-
-
 
 
                         <!-- MODAL DE EXIBIÇÃO DE SOLICITAÇÕES -->
@@ -1100,7 +1104,9 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
                         <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
 
-                        <button type="button" class="btn btn-primary interacaoDoacao"  onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
+                        <button type="button" class="btn btn-primary interacaoDoacao" onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
+                
+                        <button type="button" class="btn btn-primary interacaoDoacao" onclick="gerarComprovante('${doacao.id}')">Gerar comprovante</button>
 
 
                         <div class="modal fade" id="ratingModal" tabindex="-1" role="dialog" aria-labelledby="ratingModal" aria-hidden="true">
@@ -1137,7 +1143,27 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
         }
 
     });
-}    
+}   
+
+
+function atualizarDoacoesNoLocalStorage(novasDoacoes) {
+  localStorage.setItem("doacoes", JSON.stringify(novasDoacoes));
+  atualizarContador();  // chama função para atualizar o contador na tela
+}
+
+function contarDoacoesFinalizadas() {
+  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+  const finalizadas = doacoes.filter(doacao => doacao.status === "Doação finalizada");
+  return finalizadas.length;
+}
+
+function atualizarContador() {
+  document.getElementById("numeroDoacoes").textContent = contarDoacoesFinalizadas();
+}
+
+// Atualiza o contador ao carregar a página
+atualizarContador();
+
 
 
 // Gerar relatório
@@ -1200,6 +1226,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
           const dataHora = new Date().toLocaleString();
 
           div.innerHTML = `
+
             <div class="linha central">********************************************</div>
             <div class="linha central">ReAlimentar</div>
             <div class="linha central">********************************************</div>
@@ -1219,7 +1246,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             <div class="linha central">********************************************</div>
             <div class="linha central">${dataHora}</div>
           `;
-            // ocultando o botão filtro
+        // ocultando o botão filtro
           const ocultar = document.querySelector('.ocultar');
           if (ocultar) ocultar.style.display = 'none';
 
@@ -1235,3 +1262,94 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
     window.location.href = "minhaconta.html";
     };
   }
+
+
+  //Gerar comprovante de uma unica doação
+function gerarComprovante(idDoacao) {
+  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+  const doacao = doacoes.find(d => String(d.id) === String(idDoacao));
+  console.log("Doação encontrada:", doacao);
+
+  const dataHora = new Date().toLocaleString();
+
+  const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
+
+  const conteudo = `
+    <div style="font-family: monospace; padding: 20px;">
+      <div style="text-align:center;">********************************************</div>
+      <div style="text-align:center;">ReAlimentar</div>
+      <div style="text-align:center;">********************************************</div>
+      <div>Doação: ${doacao.titulo}</div>
+      <div>Peso: ${doacao.peso} kg</div>
+      <div>Categoria: ${doacao.categoria}</div>
+      <div>Status: ${doacao.status}</div>
+      <div>Data da publicação: ${doacao.dataCadastro}</div>
+      <div style="text-align:center;">--------------------------------------------</div>
+      <div>Doador: ${userLogado.nomeUser || ""}</div>
+      <div>E-mail: ${userLogado.emailUser || ""}</div>
+      <div>Telefone: ${userLogado.telefone1User || ""}</div>
+      <div style="text-align:center;">--------------------------------------------</div>
+      <div style="text-align:center;">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
+      <div style="text-align:center;">********************************************</div>
+      <div style="text-align:center;">${dataHora}</div>
+    </div>
+  `;
+  
+
+  // Criar iframe invisível para impressão
+  const iframe = document.createElement("iframe");
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(`
+    <html>
+      <head>
+        <title>Comprovante de Doação</title>
+        <style>
+            @media print {
+            #cupom-impressao {
+                display: flex !important;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                gap: 16px;
+                padding: 16px;
+            }
+
+            .cupom-doacao {
+                width: 45%;
+                border: 1px dashed black;
+                padding: 16px;
+                margin-bottom: 16px;
+                font-family: monospace;
+                font-size: 14px;
+                box-sizing: border-box;
+                page-break-inside: avoid;
+                text-align: justify;
+            }
+
+            .linha {
+                margin: 10px;
+                white-space: pre-wrap;
+                padding: 0 24px;
+                text-align: justify;
+            }
+
+            .linha.central {
+                text-align: center !important;
+                padding: 0;
+            }
+            }
+            </style>
+      </head>
+      <body onload="window.print(); setTimeout(() => window.close(), 100);">
+      <div id="cupom-impressao">
+        <div id="cupom-doacao">${conteudo}</div>
+     </div>
+        
+      </body>
+    </html>
+  `);
+  iframe.contentDocument.close();
+}
+
