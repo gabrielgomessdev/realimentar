@@ -50,6 +50,7 @@ header {
 
 /* Conteúdo principal */
 main {
+  flex: 1;
   text-align: center;
   padding: 3rem 1rem ;
   margin-top: 70px;
@@ -149,7 +150,7 @@ img.kit {
   border-color: #ff914d;
 }
 
-/* Overlay - início do popup */
+/* Overlay - início do popup do cabeçalho*/
 .overlay {
   position: fixed;
   top: 0;
@@ -213,6 +214,7 @@ footer {
   color: #fff;
 }
 
+
 /* Responsividade */
 @media (max-width: 768px) {
   .cabecalho-kit {
@@ -275,6 +277,8 @@ footer {
     height: 80px;
   }
 }
+
+/* pop up das instruções */
 
 .popup-overlay {
   position: fixed;
