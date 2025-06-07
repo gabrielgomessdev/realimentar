@@ -206,8 +206,33 @@
               <input class="form-control mb-2" type="text" id="cidade" name="cidade" placeholder="CIDADE">
               <input class="form-control mb-2" type="text" id="uf" name="uf" maxlength="2" placeholder="ESTADO">
               <input class="form-control" maxlength="9" type="number" id="cep" name="cep" placeholder="CEP">
+              
+              <hr>
+
+              <h6>Alterar veiculo</h6>
+              <label>Veículo disponível :<i class="bi bi-asterisk"
+                        style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
+                <select id="veiculo" name="veiculo" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="motocicleta">Motocicleta</option>
+                    <option value="carro pequeno">Carro pequeno</option>
+                    <option value="caminhonete">Caminhonete</option>
+                    <option value="furgão">Furgão</option>
+                    <option value="caminhão baú">Caminhão baú</option>
+                    <option value="outro">Outro</option>
+                </select>
+
+                <hr>
+              
+              <h6>Transporta frios:</h6>
+                    <label><i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
+                <div class="opcoes-radio" >
+                    <input type="radio" name="frios" value="sim"><label style="margin-left: 5px; margin-right: 5px;">Sim</label>
+                    <input type="radio" name="frios" value="nao"><label style="margin-left: 5px;">Não</label>
+                </div>
 
               <hr>
+
               <h6>Alterar senha</h6>
               <label>Digite sua senha atual:</label>
               <input type="password" class="form-control mb-2" id="senhaAtual" name="senhaAtual" placeholder="Digite sua senha atual">
