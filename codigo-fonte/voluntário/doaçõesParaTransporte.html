@@ -35,7 +35,7 @@
             Início
           </a>
           <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
-           <!-- botão de acesso a minha conta -->
+          <!-- botão de acesso a minha conta -->
           <a class="nav-item nav-link" href="minhaconta.html">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person"
               viewBox="0 0 16 16" style="margin-top: -2px;">
@@ -80,139 +80,126 @@
 
   <main>
     <h1>Doações para transporte</h1>
-    <br>
-    <br>
-    <section class="lista-painel">
-
-      <!-- Painel de doação individual -->
-      <div class="painel" id="painel1">
-        <div class="cabecalho-kit">
-          <img class="kit" src="/codigo-fonte/img/AÇOGUE.jpg" alt="Imagem do kit">
-          <div class="conteudokit">
-            <strong>Carne moída</strong><br>
-            <span id="status1">Status: Aguardando entrega</span>
-          </div>
-        </div>
-        <div class="info">
-          <p>Retirar em: Belo Horizonte - MG</p>
-          <p>Entregar em: Contagem - MG</p>
-          <p>Cubagem: 0,020 m³</p>
-          <p>Peso total: 7 kg</p>
-        </div>
-        <!-- Botões com popup -->
-        <div class="botoes">
-          <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button id="idbotao" onclick="mudarTexto('status1'), ocultarBotao('idbotao')">Aceitar</button>
-        </div>
-
-        <!-- Popup de instruções -->
-        <div id="popup-entrega-1" class="popup-overlay">
-          <div class="popup-conteudo">
-            <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-1')">&times;</a>
-            <h2>Informações do doador:</h2>
-            <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome:</p>
-            <p>Email:</p>
-            <p>Telefone de contato:</p>
-            <p>Endereço de coleta:</p>
-            <h2>Informações do donatário:</h2>
-            <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome:</p>
-            <p>Email:</p>
-            <p>Telefone de contato:</p>
-            <p>Endereço de entrega:</p>
-
-          </div>
-        </div>
+    <br><br>
+    <section class="lista-painel" id="doacao-container">
+      <div id="aviso-sem-doacoes" style="display: none;">
+        <p style="color: #ff914d;">Não há doações disponíveis para transporte no momento.</p>
       </div>
-
-
-      <div class="painel" id="painel2">
-        <div class="cabecalho-kit">
-          <img class="kit" src="/codigo-fonte/img/HORTIFRUTI.jpg" alt="Imagem do kit">
-          <div class="conteudokit">
-            <strong>Legumes e frutas</strong><br>
-            <span id="status2">Status: Aguardando entrega</span>
-          </div>
-        </div>
-        <div class="info">
-          <p>Retirar em: Juiz de Fora - MG</p>
-          <p>Entregar em: Santos Dumont - MG</p>
-          <p>Cubagem: 0,015 m³</p>
-          <p>Peso total: 5 kg</p>
-        </div>
-        <!-- Botões com popup -->
-        <div class="botoes">
-          <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button id="idbotao2" onclick="mudarTexto2('status2'), ocultarBotao2('idbotao2')">Aceitar</button>
-        </div>
-
-        <!-- Popup de instruções -->
-        <div id="popup-entrega-1" class="popup-overlay">
-          <div class="popup-conteudo">
-            <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-1')">&times;</a>
-            <h2>Informações do doador:</h2>
-            <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome:</p>
-            <p>Email:</p>
-            <p>Telefone de contato:</p>
-            <p>Endereço de coleta:</p>
-            <br>
-            <h2>Informações do donatário:</h2>
-            <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome:</p>
-            <p>Email:</p>
-            <p>Telefone de contato:</p>
-            <p>Endereço de entrega:</p>
-
-          </div>
-        </div>
-
-      </div>
-
-      <div class="painel" id="painel3">
-        <div class="cabecalho-kit">
-          <img class="kit" src="/codigo-fonte/img/PADARIA.jpg" alt="Imagem do kit">
-          <div class="conteudokit">
-            <strong>Pães e bolos</strong><br>
-            <span id="status3">Status: Aguardando entrega</span>
-          </div>
-        </div>
-        <div class="info">
-          <p>Retirar em: Juiz de Fora - MG</p>
-          <p>Entregar em: Santos Dumont - MG</p>
-          <p>Cubagem: 0,015 m³</p>
-          <p>Peso total: 5 kg</p>
-        </div>
-        <!-- Botões com popup -->
-        <div class="botoes">
-          <button onclick="abrirPopup('popup-entrega-1')">Instruções de entrega</button>
-          <button id="idbotao3" onclick="mudarTexto('status3'), ocultarBotao('idbotao3')">Aceitar</button>
-        </div>
-
-        <!-- Popup de instruções -->
-        <div id="popup-entrega-1" class="popup-overlay">
-          <div class="popup-conteudo">
-            <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-1')">&times;</a>
-            <h2>Informações do doador:</h2>
-            <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome:</p>
-            <p>Email:</p>
-            <p>Telefone de contato:</p>
-            <p>Endereço de coleta:</p>
-            <br>
-            <h2>Informações do donatário:</h2>
-            <h6>Para mais informações realize contato com o seguinte usuário:</h6>
-            <p>Nome:</p>
-            <p>Email:</p>
-            <p>Telefone de contato:</p>
-            <p>Endereço de entrega:</p>
-
-          </div>
-        </div>
-
     </section>
   </main>
+
+  <script>
+    function carregarDoacoes() {
+      const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+
+      // Filtrar apenas doações que precisam de transporte
+      const doacoesParaTransporte = todasDoacoes.filter(doacao => doacao.status === 'Precisa de Transporte');
+
+      const container = document.getElementById('doacao-container');
+      const aviso = document.getElementById('aviso-sem-doacoes');
+
+
+      if (doacoesParaTransporte.length === 0) {
+        aviso.style.display = 'block';
+      } else {
+        aviso.style.display = 'none';
+        container.innerHTML = '';
+
+        doacoesParaTransporte.forEach((doacao, index) => {
+          const painel = document.createElement('div');
+          painel.classList.add('painel');
+          painel.id = `painel${index}`;
+          painel.innerHTML = `
+        <div class="cabecalho-kit">
+          <img class="kit" src="${doacao.imagem}" alt="Imagem do kit">
+          <div class="conteudokit">
+            <strong>${doacao.nome}</strong><br>
+            <span>Status: ${doacao.status}</span>
+          </div>
+        </div>
+        <div class="info">
+          <p>Retirar em: ${doacao.localRetirada}</p>
+          <p>Entregar em: ${doacao.localEntrega}</p>
+          <p>Cubagem: ${doacao.cubagem} m³</p>
+          <p>Peso total: ${doacao.peso} kg</p>
+        </div>
+        <div class="botoes">
+          <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
+          <button id="idbotao${index}" onclick="aceitarEntrega(${index})">Aceitar</button>
+        </div>
+        <div id="popup-entrega-${index}" class="popup-overlay">
+          <div class="popup-conteudo">
+            <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
+            <h2>Informações do doador:</h2>
+            <p>Nome: ${doacao.doador.nome}</p>
+            <p>Email: ${doacao.doador.email}</p>
+            <p>Telefone: ${doacao.doador.telefone}</p>
+            <p>Endereço de coleta: ${doacao.doador.endereco}</p>
+            <h2>Informações do donatário:</h2>
+            <p>Nome: ${doacao.donatario.nome}</p>
+            <p>Email: ${doacao.donatario.email}</p>
+            <p>Telefone: ${doacao.donatario.telefone}</p>
+            <p>Endereço de entrega: ${doacao.donatario.endereco}</p>
+          </div>
+        </div>
+      `;
+          container.appendChild(painel);
+        });
+      }
+    }
+
+    // Carregar as doações assim que a página for carregada
+    window.onload = carregarDoacoes;
+
+    // Aceitar entrega: muda status, salva no localStorage e remove o card
+    function aceitarEntrega(index) {
+      const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+      const doacoesParaTransporte = todasDoacoes.filter(doacao => doacao.status === 'Precisa de Transporte');
+
+      const doacaoSelecionada = doacoesParaTransporte[index];
+
+      const indiceOriginal = todasDoacoes.findIndex(d =>
+        d.nome === doacaoSelecionada.nome &&
+        d.localRetirada === doacaoSelecionada.localRetirada &&
+        d.localEntrega === doacaoSelecionada.localEntrega
+      );
+
+      if (indiceOriginal !== -1) {
+        todasDoacoes[indiceOriginal].status = 'Entrega em andamento';
+        localStorage.setItem('doacoes', JSON.stringify(todasDoacoes));
+
+        const painel = document.getElementById(`painel${index}`);
+        if (painel) {
+          painel.remove();
+        }
+
+        const container = document.getElementById('doacao-container');
+        if (container.querySelectorAll('.painel').length === 0) {
+          document.getElementById('aviso-sem-doacoes').style.display = 'block';
+        }
+      }
+    }
+
+
+
+    // Funções de popup
+    function abrirPopup(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function fecharPopup(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    window.addEventListener('click', function (e) {
+      document.querySelectorAll('.popup-overlay').forEach(popup => {
+        if (e.target === popup) {
+          popup.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
   <!-- Rodapé -->
   <footer>
     Copyright © 2025 ReAlimentar | Todos os direitos reservados.
@@ -236,46 +223,6 @@
       });
     });
   </script>
-
-<!-- script para a atualização de status e remoção do botão -->
- <!-- painel1 -->
-  <script>
-    function mudarTexto(painelId) {
-      document.getElementById(painelId).textContent = "Status: Entrega em andamento";
-      alert("Status atualizado")
-    }
-  </script>
-  <script>
-    function ocultarBotao(botaoId) {
-      document.getElementById(botaoId).style.display = 'none';
-    }
-  </script>
-
-<!-- painel2 -->
-<script>
-  function mudarTexto2(painelId2) {
-    document.getElementById(painelId2).textContent = "Status: Entrega em andamento";
-    alert("Status atualizado")
-  }
-</script>
-<script>
-  function ocultarBotao2(botaoId2) {
-    document.getElementById(botaoId2).style.display = 'none';
-  }
-</script>
-
-<!-- painel3 -->
-<script>
-  function mudarTexto3(painelId3) {
-    document.getElementById(painelId3).textContent = "Status: Entrega em andamento";
-    alert("Status atualizado")
-  }
-</script>
-<script>
-  function ocultarBotao3(botaoId3) {
-    document.getElementById(botaoId3).style.display = 'none';
-  }
-</script>
 
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
     integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"

@@ -1,5 +1,6 @@
+
 function solicitarDoacao(indexDoacao) {
-    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+    let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
     let usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
     let solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
 
@@ -7,13 +8,49 @@ function solicitarDoacao(indexDoacao) {
         ? usuarioLogado.cpfUser
         : usuarioLogado.cnpjUser;
 
+    // Verifica se já há 3 solicitações ativas para o mesmo usuário
+    const solicitacoesAtivas = solicitacoes.filter(s =>
+        s.identificacaoSolicitante === donatarioLogado &&
+        (s.situacaoPedido === 'realizado' || s.situacaoPedido === 'retirada')
+    );
+
+    if (solicitacoesAtivas.length >= 3) {
+        alert('Você já possui 3 solicitações ativas. Aguarde a finalização de uma para solicitar outra.');
+        return;
+    }
+
     let doacaoSelecionada = doacoes[indexDoacao];
 
-    // Adiciona nova solicitação
+    // Verifica se o usuário já solicitou esta doação
+    if (doacaoSelecionada.pedidos && doacaoSelecionada.pedidos.some(p => p.identificacaoSolicitante === donatarioLogado)) {
+        alert('Você já solicitou esta doação.');
+        return;
+    }
+
+    // Cria o novo pedido - USANDO 'realizado' PARA COMPATIBILIDADE
     let novoPedido = {
         identificacaoSolicitante: donatarioLogado,
-        dataPedido: new Date().toISOString(),
-        situacaoPedido: 'aguardando_aprovacao',
+        dataPedido: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+        situacaoPedido: 'realizado', // Alterado para 'realizado' para compatibilidade
+        nome: usuarioLogado.nomeUser,
+        localizacao: usuarioLogado.cidadeUser,
+        
+    };
+
+    if (!doacaoSelecionada.pedidos) {
+        doacaoSelecionada.pedidos = [];
+    }
+    doacaoSelecionada.pedidos.push(novoPedido);
+
+    doacoes[indexDoacao] = doacaoSelecionada;
+    localStorage.setItem('doacoes', JSON.stringify(doacoes));
+
+    // Adiciona também na lista geral de solicitações (para donatário)
+    // Mantém 'aguardando_aprovacao' apenas para o donatário
+    solicitacoes.push({
+        identificacaoSolicitante: donatarioLogado,
+        dataPedido: novoPedido.dataPedido,
+        situacaoPedido: 'aguardando_aprovacao', // Mantido para o donatário
         nome: usuarioLogado.nomeUser,
         localidade: usuarioLogado.cidadeUser,
         doacoes: {
@@ -22,52 +59,43 @@ function solicitarDoacao(indexDoacao) {
             validade: doacaoSelecionada.validade,
             categoria: doacaoSelecionada.categoria
         }
-    };
-
-    solicitacoes.push(novoPedido);
+    });
     localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
 
-    // Atualiza status da doação para sumir da página de doações
-    doacoes[indexDoacao].situacao = 'solicitada';
-    localStorage.setItem('doacoes', JSON.stringify(doacoes));
-
-    alert('Doação solicitada com sucesso!');
+    alert('Doação solicitada com sucesso! Aguarde a aprovação do doador.');
     location.reload();
 }
+
 let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 let espacoDoacao = document.getElementById('grid');
-let existeDoacao = doacoes.some(doacao => doacao.situacao === 'ativa');
 
-if (!existeDoacao) {
+// Exibe doações que estão ativas e com status "Disponível para solicitações"
+let doacoesDisponiveis = doacoes.filter(doacao =>
+    doacao.situacao === 'ativa' &&
+    doacao.status === 'Disponível para solicitações'
+);
+
+if (doacoesDisponiveis.length === 0) {
     let espacoMensagem = document.createElement('div');
     espacoMensagem.classList.add('mensagem');
     espacoMensagem.innerHTML = `<p> Nenhuma doação disponível no momento.</p>`;
     espacoDoacao.appendChild(espacoMensagem);
-
 } else {
-    doacoes.forEach(doacao => {
+    doacoesDisponiveis.forEach(doacao => {
         let nomeCategoria = '';
+        if (doacao.categoria == "cereaisGraos") nomeCategoria = 'Cereais e Grãos';
+        else if (doacao.categoria == "hortifruti") nomeCategoria = "Hortifruti";
+        else if (doacao.categoria == "laticinios") nomeCategoria = "Laticínios";
+        else if (doacao.categoria == "proteinas") nomeCategoria = "Proteínas";
+        else if (doacao.categoria == "refeicoesProntas") nomeCategoria = "Refeições Prontas";
+        else if (doacao.categoria == "outros") nomeCategoria = "Outros";
 
-
-        if (doacao.categoria == "cereaisGraos") {
-            nomeCategoria = 'Cereais e Grãos';
-        } else if (doacao.categoria == "hortifruti") {
-            nomeCategoria = "Hortifruti";
-        } else if (doacao.categoria == "laticinios") {
-            nomeCategoria = "Laticínios";
-        } else if (doacao.categoria == "proteinas") {
-            nomeCategoria = "Proteínas";
-        } else if (doacao.categoria == "refeicoesProntas") {
-            nomeCategoria = "Refeições Prontas";
-        } else if (doacao.categoria == "outros") {
-            nomeCategoria = "Outros";
-        }
         let card = document.createElement('div');
         card.classList.add('card');
         let indiceDoacao = doacoes.indexOf(doacao);
-        if (doacao.situacao === 'ativa') {
-            card.innerHTML = `
-                <a href="#detalheDoacao_${indiceDoacao}" data-toggle="modal" data-target="#detalheDoacao_${indiceDoacao}">
+
+        card.innerHTML = `
+            <a href="#detalheDoacao_${indiceDoacao}" data-toggle="modal" data-target="#detalheDoacao_${indiceDoacao}">
                     <img src="${doacao.imagem}" alt="" />
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="descricao">
@@ -146,7 +174,7 @@ if (!existeDoacao) {
 
         }
 
-    })
-
-
+    );
 }
+
+

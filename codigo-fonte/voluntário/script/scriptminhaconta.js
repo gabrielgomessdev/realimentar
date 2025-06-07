@@ -20,13 +20,16 @@ window.onload = function () {
   document.getElementById("cidade").value = userLogado.cidadeUser || "";
   document.getElementById("uf").value = userLogado.ufUser || "";
   document.getElementById("cep").value = userLogado.cepUser || "";
+  document.getElementById("veiculo").value = userLogado.veiculoUser || "";
+  const friosSalvo = userLogado.friosUser || "";
+}
 
   if (userLogado.fotoPerfil) {
     const preview = document.getElementById("preview");
     preview.src = userLogado.fotoPerfil;
     preview.style.display = "block";
   }
-}; 
+
 
 // Função para alterar foto
 document.getElementById("fotoPerfil").addEventListener("change", function (event) {
@@ -68,7 +71,7 @@ document.getElementById("fotoPerfil").addEventListener("change", function (event
 function salvarAlteracoes() {
 
   let userLogado = JSON.parse(localStorage.getItem("userLogado"));
-  
+
   const emailAntigo = userLogado.emailUser;
 
   if (userLogado) {
@@ -83,6 +86,9 @@ function salvarAlteracoes() {
     userLogado.cidadeUser = document.getElementById("cidade").value;
     userLogado.ufUser = document.getElementById("uf").value;
     userLogado.cepUser = document.getElementById("cep").value;
+    userLogado.veiculoUser = document.getElementById("veiculo").value;
+    const friosSelecionado = document.querySelector('input[name="frios"]:checked');
+    userLogado.friosUser = friosSelecionado ? friosSelecionado.value : null;
 
     // Verificação para alteração de senha
     const senhaAtual = document.getElementById("senhaAtual").value;
@@ -115,25 +121,25 @@ function salvarAlteracoes() {
     let listaUsuario = JSON.parse(localStorage.getItem("listaUsuario")) || [];
 
     listaUsuario = listaUsuario.map((user) => {
-    if (user.emailUser === emailAntigo) {
-      return userLogado;
-    }
-    return user;
-  });
+      if (user.emailUser === emailAntigo) {
+        return userLogado;
+      }
+      return user;
+    });
 
 
     localStorage.setItem("listaUsuario", JSON.stringify(listaUsuario));
 
     alert("Dados atualizados com sucesso!");
     window.location.reload();
-    } else {
-      alert("Erro: nenhum usuário logado encontrado.");
-    }
+  } else {
+    alert("Erro: nenhum usuário logado encontrado.");
+  }
 }
 
 // Função para o logout e limpar as credenciais
 function logout() {
-  
+
   localStorage.removeItem('token');
   localStorage.removeItem('userLogado');
   localStorage.removeItem("user");

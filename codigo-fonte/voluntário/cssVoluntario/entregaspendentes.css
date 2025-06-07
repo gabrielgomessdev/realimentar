@@ -50,6 +50,7 @@ header {
 
 /* Conteúdo principal */
 main {
+  flex: 1;
   text-align: center;
   padding: 3rem 1rem ;
   margin-top: 70px;
@@ -149,7 +150,7 @@ img.kit {
   border-color: #ff914d;
 }
 
-/* Overlay - início do popup */
+/* Overlay - início do popup do cabeçalho*/
 .overlay {
   position: fixed;
   top: 0;
@@ -213,6 +214,7 @@ footer {
   color: #fff;
 }
 
+
 /* Responsividade */
 @media (max-width: 768px) {
   .cabecalho-kit {
@@ -274,4 +276,53 @@ footer {
     width: 80px;
     height: 80px;
   }
+}
+
+/* pop up das instruções */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-conteudo {
+  background: #f0eded;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  text-align: left;
+  color: #407a44;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.popup-conteudo h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.popup-conteudo p {
+  margin: 0.5rem 0;
+}
+
+.popup-conteudo .fechar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: #aaa;
+  text-decoration: none;
+}
+
+.popup-conteudo .fechar:hover {
+  color: #000;
 }
