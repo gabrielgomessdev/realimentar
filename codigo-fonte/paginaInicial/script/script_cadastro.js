@@ -257,6 +257,16 @@ function cadastrar() {
       return;
     }
 
+    if (veiculo.selectedIndex === 0 || veiculo.value === "") {
+    alert("Selecione o tipo de veículo!");
+    veiculo.focus();
+    return;
+  }
+
+  if (!frios) {
+  alert("Informe se transporta frios!");
+  return;
+}
 
     Object.assign(usuario, {
       cpfUser: cpf.value,
