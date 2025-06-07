@@ -71,8 +71,8 @@ if (!existeDoacao) {
                     <img src="${doacao.imagem}" alt="" />
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="descricao">
-                        Local: <span class="exibicaoCidadeOrigem">${doacao.cidadeOrigem}</span> - ${doacao.ufOrigem}<br>
-                        Categoria: <span class="exibicaoCategoriaDoacao">${nomeCategoria}</span>
+                    <span class="exibicaoCategoriaDoacao">${nomeCategoria}</span> <br>
+                    <span class="exibicaoCidadeOrigem">${doacao.cidadeOrigem}</span> - ${doacao.ufOrigem}<br>
                     </p>
                     <p class="card-footer">
                         <small class="exibicaoValidadeDoacao">Validade: ${doacao.validade}</small>
@@ -132,7 +132,7 @@ if (!existeDoacao) {
                                 </div>
                                 
                     </div>
-                                                        <p class="info-destaque">Ao clicar em solicitar doação você confirma que deseja a doação.</p>
+                                    <p class="info-destaque">Ao clicar em solicitar doação você confirma que deseja a doação.</p>
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>

@@ -696,6 +696,9 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
                         <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>  
 
+                        <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalAvaliacao_${indiceDoacao}">Avaliar</button>
+
+
 
 
                         <!-- MODAL DE EXIBIÇÃO DE SOLICITAÇÕES -->
