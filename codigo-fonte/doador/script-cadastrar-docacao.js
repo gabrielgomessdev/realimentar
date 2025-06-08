@@ -30,6 +30,8 @@ function redimensionarImagem(base64, maxLargura, maxAltura, callback) {
     img.src = base64;
 }
 
+window.addEventListener('DOMContentLoaded', () => {
+
 /* FUNÇÃO - Alterar o cadastro da doação */
 /* CADASTRO DE DOAÇÕES */
 function cadastrarDoacao(){
@@ -437,6 +439,7 @@ function reportarProblema (indexDoacao) {
     location.reload();
 
 }
+
 
 /* DOADOR - EXIBIÇÃO DOS ITENS NA TELA DO DOADOR */
 
@@ -1272,7 +1275,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     </div>
                                     <div class="modal-footer">
                                         <button class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-                                        <button class="btn btn-success" id="submitRating">Enviar Avaliação</button>
+                                        <button class="btn btn-success" id="submitRating">Enviar avaliação</button>
                                     </div>
                                 </div>
                             </div>
@@ -1288,8 +1291,9 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
     });
 }   
+});
 
-
+// contador de doações
 function atualizarDoacoesNoLocalStorage(novasDoacoes) {
   localStorage.setItem("doacoes", JSON.stringify(novasDoacoes));
   atualizarContador();  // chama função para atualizar o contador na tela

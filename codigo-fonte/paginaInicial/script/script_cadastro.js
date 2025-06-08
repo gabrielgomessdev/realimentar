@@ -192,8 +192,8 @@ function cadastrar() {
       cpfUser: cpf.value,
       nomeUser: nome.value,
       ocupacaoUser: ocupacao.value,
-      anonimoUser: anonimo?.checked || false,
-      whatsappUser: whatsapp?.checked || false,
+      anonimoUser: anonimo?.value || "",
+      whatsappUser: whatsapp?.value || "",
     });
   }
 
@@ -272,8 +272,8 @@ function cadastrar() {
       cpfUser: cpf.value,
       nomeUser: nome.value,
       ocupacaoUser: ocupacao.value,
-      anonimoUser: anonimo?.checked || false,
-      whatsappUser: whatsapp?.checked || false,
+      anonimoUser: anonimo?.value || "",
+      whatsappUser: whatsapp?.value || "",
       veiculoUser: veiculo.value,
       friosUser: frios.value,
     });

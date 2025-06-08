@@ -87,6 +87,7 @@ if (doacoesDisponiveis.length === 0) {
         else if (doacao.categoria == "hortifruti") nomeCategoria = "Hortifruti";
         else if (doacao.categoria == "laticinios") nomeCategoria = "Laticínios";
         else if (doacao.categoria == "proteinas") nomeCategoria = "Proteínas";
+        else if (doacao.categoria == "frios") nomeCategoria = "Frios";
         else if (doacao.categoria == "refeicoesProntas") nomeCategoria = "Refeições Prontas";
         else if (doacao.categoria == "outros") nomeCategoria = "Outros";
 
@@ -160,7 +161,7 @@ if (doacoesDisponiveis.length === 0) {
                                 </div>
                                 
                     </div>
-                                    <p class="info-destaque">Ao clicar em solicitar doação você confirma que deseja a doação.</p>
+                                    <p>Ao clicar em solicitar doação você confirma que deseja a doação.</p>
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
