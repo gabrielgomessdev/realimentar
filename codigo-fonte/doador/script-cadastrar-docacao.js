@@ -30,7 +30,7 @@ function redimensionarImagem(base64, maxLargura, maxAltura, callback) {
     img.src = base64;
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+
 
 /* FUNÇÃO - Alterar o cadastro da doação */
 /* CADASTRO DE DOAÇÕES */
@@ -54,7 +54,7 @@ function cadastrarDoacao(){
         if (usuario.tipoUser === "doador_pf") {
             doadorLogado = usuario.cpfUser;
         } else {
-            doadorLogado = usuariocnpjUser;
+            doadorLogado = usuario.cnpjUser;
         }
 
         /* Parâmetros para conferir a data de validade inserida */
@@ -81,9 +81,9 @@ function cadastrarDoacao(){
         } else if (dataValidade.value == "") {
             dataValidade.focus();
             alert('CADASTRO NÃO REALIZADO!\nInforme a data de validade da doação.');
-        } else if (dataDeValidade < dataAtual){
+        /*} else if (dataDeValidade < dataAtual){
             dataValidade.focus();
-            alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada ou com menos de 1h para que a logística de doação seja realizada antes de a doação expirar.');
+            alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada ou com menos de 1h para que a logística de doação seja realizada antes de a doação expirar.');*/
         } else if (pesoDoacao.value == "") {
             pesoDoacao.focus();
             alert('CADASTRO NÃO REALIZADO!\nInforme o peso da doação.');
@@ -110,8 +110,6 @@ function cadastrarDoacao(){
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
                 doador: doadorLogado,
-                /* donatario: deixar vazio até atribuir a um email */
-                /* voluntario: deixar vazio até atribuir a um email */
             };
 
             /* Acrescenta a doação na lista simulação de bd e salva no local storage*/
@@ -186,8 +184,6 @@ function revisarDoacao(index) {
             alert('EDIÇÃO NÃO REALIZADA!\nVocê não pode inserir uma doação com data de validade expirada ou com menos de 1h para que a logística de doação seja realizada antes de a doação expirar.');
             return;
 
-        } else if (dataDeValidade = dataAtual) {
-            alert();
         } else {
             listaDoacoes[index].validadeExibicao = dataFormatada;
             listaDoacoes[index].validade = dataDeValidade;
@@ -231,46 +227,6 @@ function revisarDoacao(index) {
     } else {
         localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
     }
-
-
-
-    /* PARA TESTE, REMOVER DEPOIS - PERTENCE AO DONATÁRIO */
-    /*let simulacaoSolicitacoes = [
-        {
-            nome: 'Darth Vader',
-            dataPedido: new Date('Maio 19, 2025 19:00:05'),
-            localizacao: 'Estrela da Morte',
-            situacaoPedido: "realizado",
-            identificacaoSolicitante: "19358937009"
-        },
-
-        {
-            nome: 'R2D2',
-            dataPedido: new Date('Maio 19, 2025 19:15:45'),
-            localizacao: 'Tatooine',
-            situacaoPedido: "realizado",
-            identificacaoSolicitante: "71820831086"
-        },
-
-        {
-            nome: 'Padmé Amidala',
-            dataPedido: new Date('Maio 19, 2025 19:07:05'),
-            localizacao: 'Naboo',
-            situacaoPedido: "realizado",
-            identificacaoSolicitante: "44427101046"
-        },
-
-        {
-            nome: 'Luke Skywalker',
-            dataPedido: new Date('Maio 19, 2025 19:00:05'),
-            localizacao: 'Tatooine',
-            situacaoPedido: "realizado",
-            identificacaoSolicitante: "89297285023"
-        }
-    ];
-
-    listaDoacoes[index].pedidos = simulacaoSolicitacoes;
-    localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));*/
 
     listaDoacoes[index].confirmacaoDoador = false;
     listaDoacoes[index].pedidos = [];
@@ -339,7 +295,7 @@ function aceitarSolicitacao(indexDoacao, indexPedido) {
     doacoes[indexDoacao].status = "Aguardando entrega ou retirada";
     doacoes[indexDoacao].voluntario = false;
     doacoes[indexDoacao].donatario = doacoes[indexDoacao].pedidos[indexPedido].identificacaoSolicitante;
-    doacoes[indexDoacao].confirmacaoDonatario = false;
+    doacoes[indexDoacao].confirmacaoDonatario = true;
 
     /* Recusa automaticamente os demais pedidos recebidos */
     doacoes[indexDoacao].pedidos.forEach(pedido =>{
@@ -362,6 +318,7 @@ function solicitarVoluntario(indexDoacao) {
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
     if (doacoes[indexDoacao].voluntario === false) {
         doacoes[indexDoacao].voluntario = true;
+        doacoes[indexDoacao].confirmacaoVoluntario = false;
         localStorage.setItem('doacoes', JSON.stringify(doacoes));
 
         // document.getElementById('btn-pedir-voluntario').disabled = true; - ATENÇÃO: Não funcionou
@@ -473,6 +430,19 @@ function reportarProblema (indexDoacao) {
 
 }
 
+function doacaoVencida (indexDoacao) {
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+
+    let dataAtual = new Date();
+    let dataValidade = new Date(doacoes[indexDoacao].validade);
+    if (dataValidade < dataAtual) {
+        console.log('Doação venceu');
+        doacoes[indexDoacao].status = 'Vencida antes da doação';
+        doacoes[indexDoacao].situacao = 'expirada'
+        localStorage.setItem("doacoes", JSON.stringify(doacoes));
+    }
+}
+
 
 /* DOADOR - EXIBIÇÃO DOS ITENS NA TELA DO DOADOR */
 
@@ -527,7 +497,10 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 } else { /* Caso existam dados no local storage */
     
     /* Percorre os itens da lista de doações */
-    doacoes.forEach(doacao => {
+    doacoes.forEach((doacao, index) => {
+
+        doacaoVencida(index);
+
         if (doacao.doador === doadorLogado) {
             
             /* Permite nomear cada modal individualmente para poder acessar os itens específicos */
@@ -562,6 +535,8 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                 nomeCategoria = "Refeições Prontas";
             } else if (doacao.categoria == "outros") {
                 nomeCategoria = "Outros";
+            } else if (doacao.categoria == 'frios') {
+                nomeCategoria = 'Frios';
             }
             
             /* Cria e dá classe para cada div de exibição das doações mostradas */
@@ -1279,6 +1254,14 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
                 } else if (doacao.status == "Doação finalizada" || doacao.status == "Aguardando confirmação do donatário" || doacao.status == 'Aguardando demais confirmações') {
 
+                    // ATENÇÃO: PARA TESTE - Remover depois - Simulação de funcionalidade do donatário
+                    if (doacao.titulo === 'mndnd') {
+                        doacao.confirmacaoDonatario = true;
+                        localStorage.setItem("doacoes", JSON.stringify(doacoes));
+
+                    }
+
+                    // ATENÇÃO
                     const usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
                     const idDonatario = doacao.donatario;
                     const idVoluntario = doacao.voluntario;
@@ -1339,9 +1322,8 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
              
         }
 
-    });
-}   
-});
+    }); 
+};
 
 // contador de doações
 function atualizarDoacoesNoLocalStorage(novasDoacoes) {
