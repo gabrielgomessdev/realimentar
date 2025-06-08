@@ -33,7 +33,7 @@ function solicitarDoacao(indexDoacao) {
         dataPedido: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
         situacaoPedido: 'realizado', // Alterado para 'realizado' para compatibilidade
         nome: usuarioLogado.nomeUser || usuarioLogado.nomefantasiaUser,
-        localizacao: usuarioLogado.cidadeUser,
+        localidade: usuarioLogado.cidadeUser,
         
     };
 

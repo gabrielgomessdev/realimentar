@@ -89,13 +89,13 @@ function cadastrarDoacao(){
             let novaDoacao = {
                 titulo: document.getElementById('tituloDoacao').value,
                 categoria: document.getElementById('categoriaDoacao').value,
-                validade: formatarData(document.getElementById('dataValidade').value),
+                validade: validadeInserida,
                 peso: document.getElementById('pesoDoacao').value,
                 descricao: document.getElementById('detalheDoacao').value,
                 cidadeOrigem: document.getElementById('cidadeOrigem').value,
                 ufOrigem: document.getElementById('ufOrigem').value,
                 imagem: imagemBase64 || "",
-                dataCadastro: dataHoraFormatada,
+                dataCadastro: new Date().toString('pt-BR'),
                 id: novoId,
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
@@ -372,8 +372,8 @@ function confirmarEntregaDoador(indexDoacao) {
             doacoes[indexDoacao].status = "Doação finalizada";
             doacoes[indexDoacao].situacao = "concluída";
 
-            doadorDoacao.doacoesRealizadas += 1;
-            donatarioDoacao.doacoesRecebidas += 1;
+            doadorDoacao.doacoesRealizadas = (doadorDoacao.doacoesRealizadas || 0) + 1;
+            donatarioDoacao.doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
 
         } else {
             doacoes[indexDoacao].status = "Aguardando confirmação do donatário";
@@ -403,6 +403,7 @@ function confirmarEntregaDoador(indexDoacao) {
 
     doacoes[indexDoacao].confirmacaoDoador = true;
     localStorage.setItem('doacoes', JSON.stringify(doacoes));
+    localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
     location.reload();
 }
 
@@ -495,25 +496,17 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             
             /* Permite nomear cada modal individualmente para poder acessar os itens específicos */
             let indiceDoacao = doacoes.indexOf(doacao);
-            
-            // ATENÇÃO: Para teste, retirar
-            if (doacao.titulo === 'Leite em pó (caixa)') {
-                doacao.voluntario = false;
-                doacao.confirmacaoDonatario = true;
-                doacao.confirmacaoDoador = true;
-                localStorage.setItem('doacoes', JSON.stringify(doacoes));
-            }
 
             // Verificação das confirmações
             const semVoluntario = doacao.voluntario === false;
             const comVoluntario = typeof doacao.voluntario === 'string';
 
             if (semVoluntario && doacao.confirmacaoDoador && doacao.confirmacaoDonatario) {
-                console.log(`Doação ${doacao.titulo}: Sem voluntário, doador e donatário confirmados`);
+                doacao.status = 'Doação finalizada';
             }
 
             if (comVoluntario && doacao.confirmacaoDoador && doacao.confirmacaoDonatario && doacao.confirmacaoVoluntario) {
-                console.log(`Doação ${doacao.titulo}: Com voluntário, doador, donatário e confirmados`);
+                doacao.status = 'Doação finalizada';
             }
             
             /* Trata a informação da cateria de cada doação para exibir corretamente */
@@ -616,7 +609,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                         </div>
                                         <div class="itemEdicao">
                                             <label for="dataValidadeEdicao_${indiceDoacao}">Data de validade:</label>
-                                            <input type="date" id="dataValidadeEdicao_${indiceDoacao}" data-toggle="tooltip" data-placement="top" title="Validade informada no cadastro: ${doacao.validade}">
+                                            <input type="date" id="dataValidadeEdicao_${indiceDoacao}" data-toggle="tooltip" data-placement="top" title="Validade informada no cadastro: ${doacao.validade}"> <!-- ATENÇÃO -->
                                         </div>
                     
                                         <div class="itemEdicao">
@@ -864,7 +857,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         containerExibirSolicitacoes.appendChild(divCabecalho);
 
                         doacao.pedidos.forEach((pedido, indicePedido) => {
-
+                            
 
                             if (pedido.situacaoPedido === "realizado") {
                                 /* Cria e dá classe para cada div de exibição das solicitações recebidas */
@@ -887,7 +880,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     </div>
                                     <div class="info-solicitante">
                                         <p class="rotulo">Reputação</p>
-                                        <p class="conteudo"><i class="bi bi-star"></i> X/5</p>
+                                        <p class="conteudo"><i class="bi bi-star"></i>X/5</p>
                                     </div>
                                     <div class="acao-solicitante">
                                         <button class="interacaoDoacao" onclick="aceitarSolicitacao(${indiceDoacao}, ${indicePedido})">Aceitar</button>
@@ -1002,18 +995,10 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                         <p>Abaixo estão as informações de contato e de entrega necessários para concluir essa doação. Para sua segurança, recomendamos que utilize o código gerado para confirmar a identidade dos demais envolvidos.</p>
                                         <div class="infos-donatario">
                                             <h6>Informações do donatário</h6>
-                                            <div class="item-info-entrega">
-                                                <p class="rotulo">Nome</p>
-                                                <p class="conteudo">${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
-                                            </div>
-
+                                            
                                             <!-- INSERIR AQUI -->
                                             <div class='exibicao-donatario'></div>
 
-                                            <div class="item-info-entrega">
-                                                <p class="rotulo">Email</p>
-                                                <p class="conteudo">${infosDonatario.emailUser}</p>
-                                            </div>
                                             <div class="item-info-entrega">
                                                 <p class="rotulo">Endereço</p>
                                                 <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}, bairro ${infosDonatario.bairroUser} - ${infosDonatario.cidadeUser}/${infosDonatario.ufUser} - ${infosDonatario.cepUser}</p>
@@ -1106,27 +1091,33 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                     if (infosDonatario.cpfUser) {
                         if (infosDonatario.telefone2User === '') {
                             divDadosDonatario.innerHTML = `
+
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Nome</p>
+                                    <p class="conteudo">${infosDonatario.nomeUser}</p>
+                                </div>
+
                                 <div class="item-info-entrega">
                                     <p class="rotulo">Código</p>
                                     <p class="conteudo">${doacao.codigoSeguranca}</p>
                                 </div>
-                                <div class="item-info-entrega">
+                                <div class="item-info-entrega-um-tel">
                                     <p class="rotulo">Telefone 01</p>
                                     <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
                                 </div>
-                                <div class="item-info-entrega">
+                                <div class="item-info-entrega-um-tel">
                                     <p class="rotulo">Email</p>
                                     <p class="conteudo">${infosDonatario.emailUser}</p>
-                                </div>
-                                <div class="item-info-entrega">
-                                    <p class="rotulo">Endereço</p>
-                                    <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}, bairro ${infosDonatario.bairroUser} - ${infosDonatario.cidadeUser}/${infosDonatario.ufUser} - ${infosDonatario.cepUser}</p>
                                 </div>
                             `;
                             espacoInfosDonatario.appendChild(divDadosDonatario);
 
                         } else {
                             divDadosDonatario.innerHTML = `
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Nome</p>
+                                    <p class="conteudo">${infosDonatario.nomeUser}</p>
+                                </div>
                                 <div class="item-info-entrega">
                                     <p class="rotulo">Código</p>
                                     <p class="conteudo">${doacao.codigoSeguranca}</p>
@@ -1139,39 +1130,51 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     <p class="rotulo">Telefone 02</p>
                                     <p class="conteudo"><a class="link-wpp wpp2" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone2User}<i class="bi bi-whatsapp"></i></a></p>
                                 </div>
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Email</p>
+                                    <p class="conteudo">${infosDonatario.emailUser}</p>
+                                </div>
                             `;
                             espacoInfosDonatario.appendChild(divDadosDonatario);
                         }
                     } else {
                         
                         divDadosDonatario.innerHTML = `
-                            <div class="item-info-entrega">
+                            <div class="item-info-entrega-pj">
+                                <p class="rotulo">Nome</p>
+                                <p class="conteudo">${infosDonatario.nomefantasiaUser}</p>
+                            </div>
+                            <div class="item-info-entrega-pj">
                                 <p class="rotulo">Atuação</p>
                                 <p class="conteudo">${infosDonatario.atuacaoUser}</p>
                             </div>
-                            <div class="item-info-entrega">
+                            <div class="item-info-entrega-pj">
                                 <p class="rotulo">Código</p>
                                 <p class="conteudo">${doacao.codigoSeguranca}</p>
                             </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Responsável</p>
+                            <div class="item-info-entrega-pj">
+                                <p class="rotulo">Nome do responsável</p>
                                 <p class="conteudo">${infosDonatario.responsavelUser.split(' ')[0]}</p>
                             </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Cargo do responsável</p>
+                            <div class="item-info-entrega-pj">
+                                <p class="rotulo">Cargo</p>
                                 <p class="conteudo">${infosDonatario.cargoUser}</p>
                             </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Telefone principal</p>
+                            <div class="item-info-entrega-pj">
+                                <p class="rotulo">Principal</p>
                                 <p class="conteudo">${infosDonatario.telefone1User}</p>
                             </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Telefone do setor</p>
+                            <div class="item-info-entrega-pj">
+                                <p class="rotulo">Setor</p>
                                 <p class="conteudo">${infosDonatario.telefone2User}</p>
                             </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Telefone do responsável</p>
+                            <div class="item-info-entrega-pj">
+                                <p class="rotulo">Responsável</p>
                                 <p class="conteudo">${infosDonatario.telefone3User}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Email</p>
+                                <p class="conteudo">${infosDonatario.emailUser}</p>
                             </div>
                         `;
                         espacoInfosDonatario.appendChild(divDadosDonatario);
@@ -1222,26 +1225,30 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                     }
 
                 } else if (doacao.status == "Doação finalizada" || doacao.status == "Aguardando confirmação do donatário" || doacao.status == 'Aguardando demais confirmações') {
-                    // ATENÇÃO
-                    doacao.confirmacaoDonatario = true;
-                    doacao.voluntario = false;
-                    localStorage.setItem('doacoes', JSON.stringify(doacoes));
 
                     const usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
                     const idDonatario = doacao.donatario;
                     const idVoluntario = doacao.voluntario;
 
                     const donatario = usuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario); 
+
+                    let voluntario = '';
                     // ATENÇÃO - Se não for do tipo booleano
-                    const voluntario = usuarios.find(usuario => usuario.cpfUser === idVoluntario || usuario.cnpjUser === idVoluntario);
+                    if (typeof(idVoluntario) === 'boolean') {
+                        voluntario = 'Não houve'
+                    }
+                    if (typeof(idVoluntario) === 'string') {
+                        let acharVoluntario = usuarios.find(usuario => usuario.cpfUser === idVoluntario || usuario.cnpjUser === idVoluntario);
+                        voluntario = acharVoluntario.nomeUser;
+                    }
 
                     div.innerHTML = `
                         <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                         <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                         <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                         <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
-                        <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
-                        <p class="exibicaoPesoDoacao"><span class="info-negrito">Voluntário:</span> ${doacao.peso} kg</p>
+                        <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${donatario.nomeUser || donatario.nomefantasiaUser}</p>
+                        <p class="exibicaoPesoDoacao"><span class="info-negrito">Voluntário:</span> ${voluntario}</p>
 
                         <button type="button" class="btn btn-primary interacaoDoacao" onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
                 

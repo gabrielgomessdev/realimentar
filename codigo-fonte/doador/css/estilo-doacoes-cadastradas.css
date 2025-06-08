@@ -451,33 +451,47 @@ main {
 .infos-donatario {
     border: solid 1px rgb(187, 187, 187);
     border-radius: 10px;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
     text-align: center;
     padding: 10px;
 }
 
 .infos-donatario > h6 {
-    grid-column: span 6;
     text-align: center;
     font-size: 18px;
     color: #538b57;
     margin-bottom: 15px;
 }
 
-.item-info-entrega {
+.dados-especificos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.item-info-entrega-pj:first-of-type {
+    grid-column: span 4;
+}
+
+.item-info-entrega-pj:nth-of-type(3), .item-info-entrega-pj:nth-of-type(4), .item-info-entrega-pj:nth-of-type(5), .item-info-entrega-pj:nth-of-type(6), .item-info-entrega-pj:nth-of-type(7), .item-info-entrega-pj:nth-of-type(8) {
+    grid-column: span 2;
+}
+
+.item-info-entrega-um-tel {
+    grid-column: span 3;
+}
+
+.item-info-entrega, .item-info-entrega-pj, .item-info-entrega-um-tel {
     margin-bottom: 15px;
 }
 
-.item-info-entrega > .rotulo {
+.item-info-entrega > .rotulo, .item-info-entrega-pj > .rotulo, .item-info-entrega-um-tel > .rotulo {
     font-weight: 500;
     color: #538b57;
     padding: 0;
     margin: 0;
 }
 
-.item-info-entrega > .conteudo {
+.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo {
     padding: 0;
     margin: 0;
 }
