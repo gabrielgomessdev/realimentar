@@ -1,41 +1,66 @@
-   document.addEventListener("DOMContentLoaded", function () {
-       const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
-       const donatarioLogado = usuarioLogado.tipoUser === 'donatario_pf' ?
-           usuarioLogado.cpfUser :
-           usuarioLogado.cnpjUser;
+document.addEventListener("DOMContentLoaded", function () {
+    const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+    const donatarioLogado = usuarioLogado.tipoUser === 'donatario_pf'
+        ? usuarioLogado.cpfUser
+        : usuarioLogado.cnpjUser;
 
-       const solicitacoes = (JSON.parse(localStorage.getItem('solicitacoes')) || [])
-           .filter(s => s.identificacaoSolicitante === donatarioLogado); // <- filtro por usuário
+    let solicitacoes = (JSON.parse(localStorage.getItem('solicitacoes')) || [])
 
-       const main = document.querySelector('main');
+        .filter(s => s.identificacaoSolicitante === donatarioLogado);
+        console.log(solicitacoes);
 
-       if (solicitacoes.length === 0) {
-           const mensagem = document.createElement('p');
-           mensagem.className = 'text-center mt-5';
-           mensagem.textContent = 'Nenhuma solicitação encontrada.';
-           main.appendChild(mensagem);
-           return;
-       }
+    const doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
-       
+    // Sincroniza status com doacoes
+    solicitacoes.forEach(solicitacao => {
+        const doacaoRelacionada = doacoes.find(d => d.titulo === solicitacao.doacoes.titulo);
 
+        if (doacaoRelacionada && Array.isArray(doacaoRelacionada.pedidos)) {
+            const pedidoAtual = doacaoRelacionada.pedidos.find(p =>
+                p.identificacaoSolicitante === solicitacao.identificacaoSolicitante
+            );
 
+            if (pedidoAtual && pedidoAtual.situacaoPedido) {
+                if (pedidoAtual.situacaoPedido === 'aceito') {
+                    solicitacao.situacaoPedido = 'retirada';
+                } else if (pedidoAtual.situacaoPedido === 'finalizada') {
+                    solicitacao.situacaoPedido = 'finalizada';
+                } else if (pedidoAtual.situacaoPedido === 'recusado') {
+                    solicitacao.situacaoPedido = 'recusado';
+                }
+            }
+        }
+    });
 
-       solicitacoes.forEach((item, index) => {
-           let status = '';
-           if (item.situacaoPedido === 'aguardando_aprovacao') {
-               status = 'Aguardando aprovação pelo doador.';
-           } else if (item.situacaoPedido === 'retirada') {
-               status = 'Aguardando retirada ou entrega.';
-           } else if (item.situacaoPedido === 'finalizada') {
-               status = 'Doação finalizada com sucesso.';
-           }
+    // Atualiza e filtra recusadas
+    localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+    solicitacoes = solicitacoes.filter(s => s.situacaoPedido !== 'recusado');
 
-           const ultimaAtualizacao = new Date(item.dataPedido).toLocaleDateString();
+    const main = document.querySelector('main');
 
-           const card = document.createElement('div');
-           card.className = 'card mb-3';
-           card.innerHTML = `
+    if (solicitacoes.length === 0) {
+        const mensagem = document.createElement('p');
+        mensagem.className = 'text-center mt-5';
+        mensagem.textContent = 'Nenhuma solicitação encontrada.';
+        main.appendChild(mensagem);
+        return;
+    }
+
+    solicitacoes.forEach((item, index) => {
+        let status = '';
+        if (item.situacaoPedido === 'aguardando_aprovacao') {
+            status = 'Aguardando aprovação pelo doador.';
+        } else if (item.situacaoPedido === 'retirada') {
+            status = 'Aguardando retirada ou entrega.';
+        } else if (item.situacaoPedido === 'finalizada') {
+            status = 'Doação finalizada com sucesso.';
+        }
+
+        const ultimaAtualizacao = new Date(item.dataPedido).toLocaleDateString();
+
+        const card = document.createElement('div');
+        card.className = 'card mb-3';
+        card.innerHTML = `
             <div class="row g-0">
                 <div class="col-md-4">
                     <img src="${item.doacoes.imagem}" class="imagemCard img-fluid" alt="${item.doacoes.titulo}">
@@ -50,119 +75,99 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>`;
+        main.appendChild(card);
+    });
+
+    function gerarBotoesPorStatus(status, index) {
+        if (status === 'Aguardando aprovação pelo doador.') {
+            return `<button type="button" class="btn btn-primary btn-sm" onclick="cancelarSolicitacao(${index})">Cancelar solicitação</button>`;
+        } else if (status === 'Aguardando retirada ou entrega.') {
+            return `
+                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#instrucoesModal">Instruções de entrega</button>
+                <button type="button" class="btn btn-secondary btn-sm">Solicitar voluntário</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="confirmarRecebimento(${index})">Confirmar recebimento</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="cancelarSolicitacao(${index})">Cancelar solicitação</button>
             `;
-           main.appendChild(card);
-       });
+        } else if (status === 'Doação finalizada com sucesso.') {
+            return `
+                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#comprovanteModal">Comprovante de entrega</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#problemModal">Relatar um problema</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#ratingModal">Avaliar</button>
+            `;
+        }
+        return '';
+    }
+});
 
-       function gerarBotoesPorStatus(status, index) {
-           if (status === 'Aguardando aprovação pelo doador.') {
-               return `<button type="button" class="btn btn-primary btn-sm" onclick="cancelarSolicitacao(${index})">Cancelar solicitação</button>`;
-           } else if (status === 'Aguardando retirada ou entrega.') {
-               return `
-                    <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#instrucoesModal">Instruções de entrega</button>
-                    <button type="button" class="btn btn-secondary btn-sm">Solicitar voluntário</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#confirmModal">Confirmar recebimento</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="cancelarSolicitacao(${index})">Cancelar solicitação</button>
-                `;
-           } else if (status === 'Doação finalizada com sucesso.') {
-               return `
-                    <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#comprovanteModal">Comprovante de entrega</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#problemModal">Relatar um problema</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#ratingModal">Avaliar</button>
-                `;
-           }
-           return '';
-       }
-   });
+function cancelarSolicitacao(indexSolicitacao) {
+    if (!confirm("Tem certeza que deseja cancelar esta solicitação?")) return;
 
-   // Função para cancelar solicitação
-   function cancelarSolicitacao(indexSolicitacao) {
-       if (!confirm("Tem certeza que deseja cancelar esta solicitação?")) return;
+    let solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+    let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
-       let solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
-       let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+    const tituloCancelado = solicitacoes[indexSolicitacao].doacoes.titulo;
 
-       // Pega o título da doação cancelada
-       const tituloCancelado = solicitacoes[indexSolicitacao].doacoes.titulo;
+    solicitacoes.splice(indexSolicitacao, 1);
+    localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
 
-       // Remove a solicitação
-       solicitacoes.splice(indexSolicitacao, 1);
-       localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+    const doacaoOriginal = doacoes.find(d => d.titulo === tituloCancelado);
+    if (doacaoOriginal) {
+        // NÃO alteramos doacaoOriginal.situacao nem status!
+        if (doacaoOriginal.pedidos) {
+            const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+            const id = usuarioLogado.tipoUser === 'donatario_pf' ? usuarioLogado.cpfUser : usuarioLogado.cnpjUser;
+            doacaoOriginal.pedidos = doacaoOriginal.pedidos.filter(p => p.identificacaoSolicitante !== id);
+        }
+        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+    }
 
-       // Reativa a doação original
-       const doacaoOriginal = doacoes.find(d => d.titulo === tituloCancelado && d.situacao === 'solicitada');
-       if (doacaoOriginal) {
-           doacaoOriginal.situacao = 'ativa';
-           localStorage.setItem('doacoes', JSON.stringify(doacoes));
-       }
+    alert('Solicitação cancelada com sucesso.');
+    location.reload();
+}
 
-       alert('Solicitação cancelada com sucesso.');
-       location.reload();
-   }
-   let selectedRating = 0;
+function confirmarRecebimento(indexSolicitacao) {
+    if (!confirm("Você confirma que recebeu essa doação?")) return;
 
-   const stars = document.querySelectorAll('#stars .star');
-   stars.forEach(star => {
-       star.addEventListener('mouseover', function () {
-           const value = parseInt(this.getAttribute('data-value'));
-           highlightStars(value);
-       });
+    const solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+    const doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
-       star.addEventListener('mouseout', function () {
-           highlightStars(selectedRating);
-       });
+    const solicitacao = solicitacoes[indexSolicitacao];
+    const doacaoRelacionada = doacoes.find(d => d.titulo === solicitacao.doacoes.titulo);
+    if (!doacaoRelacionada) return;
 
-       star.addEventListener('click', function () {
-           selectedRating = parseInt(this.getAttribute('data-value'));
-       });
-   });
+    if (doacaoRelacionada.pedidos) {
+        const pedido = doacaoRelacionada.pedidos.find(p =>
+            p.identificacaoSolicitante === solicitacao.identificacaoSolicitante
+        );
 
-   function highlightStars(rating) {
-       stars.forEach(star => {
-           const value = parseInt(star.getAttribute('data-value'));
-           star.classList.toggle('highlighted', value <= rating);
-       });
-   }
+        if (pedido) {
+            let verificacao = false;
+            pedido.situacaoPedido = "finalizada";
+            console.log(pedido);
+            if (doacaoRelacionada.length > 1 ) {
+                doacaoRelacionada.pedidos.forEach(pedido => {
+                    if (pedido.situacaoPedido !== "finalizada") {
+                        verificacao = true;
+                    }
+                });
+                if (!verificacao) {
+                    doacaoRelacionada.situacao = "finalizada";
+                }
 
-   document.getElementById('submitRating').addEventListener('click', function () {
-       const comment = document.getElementById('ratingComment').value;
+            }
 
-       if (selectedRating === 0) {
-           alert("Por favor, selecione uma nota.");
-           return;
-       }
+        }
+    }
 
-       alert("Avaliação enviada!\nNota: " + selectedRating + "\nComentário: " + comment);
-       $('#ratingModal').modal('hide');
-       setTimeout(() => {
-           const activeCard = document.querySelector('#ratingModal').relatedCard;
-           removerCard(activeCard);
-       }, 300);
+    solicitacao.situacaoPedido = "finalizada";
+    
+    console.log(solicitacao);
+    console.log(doacoes);
 
-       selectedRating = 0;
-       highlightStars(0);
-       document.getElementById('ratingComment').value = '';
-   });
+    localStorage.setItem('doacoes', JSON.stringify(doacoes));
+    localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
 
-   function cancelarSolicitacao(indexSolicitacao) {
-       let solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
-       let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
-
-       // Pega o título da doação cancelada
-       const tituloCancelado = solicitacoes[indexSolicitacao].doacoes.titulo;
-
-       // Remove a solicitação da lista
-       solicitacoes.splice(indexSolicitacao, 1);
-       localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
-
-       // Atualiza a situação da doação original para "ativa"
-       const doacaoOriginal = doacoes.find(d => d.titulo === tituloCancelado && d.situacao === 'solicitada');
-       if (doacaoOriginal) {
-           doacaoOriginal.situacao = 'ativa';
-           localStorage.setItem('doacoes', JSON.stringify(doacoes));
-       }
-
-       alert('Solicitação cancelada.');
-       location.reload();
-   }
+    alert("Recebimento confirmado! O doador agora poderá concluir a doação.");
+    location.reload();
+}
