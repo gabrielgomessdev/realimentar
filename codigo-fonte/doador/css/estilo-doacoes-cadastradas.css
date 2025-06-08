@@ -556,6 +556,7 @@ main {
     margin: 0;
 }
 
+
 /* RODAPÉ */
 footer {
   position: relative;
@@ -628,16 +629,14 @@ footer {
 
 }
 
-#contadorDoacoesFinalizadas {
-    font-style: italic;
-}
+
 
 @media print {
-  #container-doacoes, footer, .botoes {
+  #container-doacoes, #relatorio, footer, .botoes {
         display: none !important;
     }
 
-  #cupom-impressao, #cupom-doacao, #contadorDoacoesFinalizadas {
+  #cupom-impressao, #cupom-doacao {
     visibility: visible;
   }
 
@@ -731,15 +730,3 @@ footer {
     width: 48%;
     margin-left: 0;
   }
-
-
-.star {
-  font-size: 2rem;
-  cursor: pointer;
-  color: #ccc;
-}
-
-.star.selected {
-  color: #ffc107;
-}
-
