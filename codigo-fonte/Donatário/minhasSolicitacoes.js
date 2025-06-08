@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Atualiza e filtra recusadas
     localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+
     solicitacoes = solicitacoes.filter(s => s.situacaoPedido !== 'recusado');
 
     const main = document.querySelector('main');
@@ -80,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     function gerarBotoesPorStatus(status, index) {
+
         if (status === 'Aguardando aprovação pelo doador.') {
             return `<button type="button" class="btn btn-primary btn-sm" onclick="cancelarSolicitacao(${index})">Cancelar solicitação</button>`;
         } else if (status === 'Aguardando retirada ou entrega.') {
@@ -93,7 +95,32 @@ document.addEventListener("DOMContentLoaded", function () {
             return `
                 <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#comprovanteModal">Comprovante de entrega</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#problemModal">Relatar um problema</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#ratingModal">Avaliar</button>
+
+                <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#ratingModal" onclick='abrirModalAvaliacao'>Avaliar</button>
+
+
+                        <div class="modal fade" id="ratingModal" tabindex="-1" role="dialog" aria-labelledby="ratingModal" aria-hidden="true">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Avaliar doação</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                        <span aria-hidden="true">&times;</span>
+                                        </button>
+
+                                    </div>
+                                    <div class="modal-body">
+                                        <div id="avaliacoes-container">
+                                    
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                                        <button class="btn btn-success" id="submitRating">Enviar avaliação</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
             `;
         }
         return '';

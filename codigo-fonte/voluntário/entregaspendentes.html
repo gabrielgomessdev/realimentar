@@ -90,60 +90,139 @@
   </main>
 
   <script>
+    function confirmarEntregaVoluntario(indexDoacao) {
+      let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+      let usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+
+      // Faz o processo básico: confirmar a doação pelo voluntário
+
+      doacoes[indexDoacao].confirmacaoVoluntario = true;
+
+      // Parâmetro para buscar os envolvidos na doação para acrescentar no contador
+
+      let idDoador = doacoes[indexDoacao].doador;
+      let idDonatario = doacoes[indexDoacao].donatario;
+      let idVoluntario = doacoes[indexDoacao].voluntario;
+      function buscarUsuario(identificacao) {
+        return usuarios.find(usuario =>
+          usuario.cpfUser === identificacao || usuario.cnpjUser === identificacao
+
+        );
+
+      }
+
+      let doadorDoacao = buscarUsuario(idDoador);
+      let donatarioDoacao = buscarUsuario(idDonatario);
+      let voluntarioDoacao = buscarUsuario(idVoluntario);
+
+      // verificar se já existem as confirmações do donatário e doador
+
+      if (doacoes[indexDoacao].confirmacaoDonatario === true && doacoes[indexDoacao].confirmacaoDoador === true) {
+        doacoes[indexDoacao].status = "Doação finalizada";
+        doacoes[indexDoacao].situacao = "concluída";
+        doadorDoacao.doacoesRealizadas = (doadorDoacao.doacoesRealizadas || 0) + 1;
+        donatarioDoacao.doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
+        voluntarioDoacao.doacoesEntregues = (voluntarioDoacao.doacoesEntregues || 0) + 1;
+        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+        localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
+        location.reload();
+
+      } else {
+        doacoes[indexDoacao].status = "Aguardando demais confirmações";
+        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+        location.reload();
+
+      };
+
+    }
+
+
     function carregarEntregas() {
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
-      // Filtrar doações com status "Entrega em andamento"
-      const entregasPendentes = todasDoacoes.filter(doacao => doacao.status === 'Entrega em andamento');
+      const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+      const cpfVoluntarioLogado = usuarioLogado.cpfUser;
+      // Filtrar apenas doações que precisam de transporte
+      const doacoesParaEntrega = todasDoacoes.filter(doacoes =>
+        doacoes.voluntario === cpfVoluntarioLogado
+      );
+
+      const existeDoacaoParaEntrega = todasDoacoes.some(doacoes => doacoes.voluntario === cpfVoluntarioLogado);
 
       const container = document.getElementById('entrega-container');
-      const aviso = document.getElementById('aviso-sem-entregas');
+      const aviso = document.getElementById('aviso-sem-doacoes');
 
-      if (entregasPendentes.length === 0) {
+      if (!existeDoacaoParaEntrega) { // Se não houver doação para transportar
         aviso.style.display = 'block';
       } else {
-        aviso.style.display = 'none';
-        container.innerHTML = '';
-
-        entregasPendentes.forEach((doacao, index) => {
-          const painel = document.createElement('div');
-          painel.classList.add('painel');
-          painel.id = `painel${index}`;
-          painel.innerHTML = `
-          <div class="cabecalho-kit">
-            <img class="kit" src="${doacao.imagem}" alt="Imagem do kit">
+        todasDoacoes.forEach((doacoes, index) => {
+          if (doacoes.voluntario === cpfVoluntarioLogado) {
+            const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+            const idDonatario = doacoes.donatario;
+            const idDoador = doacoes.doador;
+            const infosDoador = listaUsuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
+            const infosDonatario = listaUsuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario);
+            const painel = document.createElement('div');
+            painel.classList.add('painel');
+            painel.id = `painel${index}`;
+            painel.innerHTML = `
+         <div class="cabecalho-kit">
+            <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
             <div class="conteudokit">
-              <strong>${doacao.nome}</strong><br>
-              <span>Status: ${doacao.status}</span>
+              <strong>${doacoes.titulo}</strong><br>
+              <span>Status: ${doacoes.status}</span>
             </div>
           </div>
           <div class="info">
-            <p>Retirar em: ${doacao.localRetirada}</p>
-            <p>Entregar em: ${doacao.localEntrega}</p>
-            <p>Cubagem: ${doacao.cubagem} m³</p>
-            <p>Peso total: ${doacao.peso} kg</p>
+            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
+            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
+            <p>Peso total: ${doacoes.peso} kg</p>
           </div>
           <div class="botoes">
             <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
-            <button id="idbotao${index}" onclick="confirmarEntrega(${index})">Confirmar entrega</button>
+            <button id="idbotao${index}" onclick="confirmarEntregaVoluntario(${index})">Confirmar entrega</button>
           </div>
           <div id="popup-entrega-${index}" class="popup-overlay">
             <div class="popup-conteudo">
               <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
               <h2>Informações do doador:</h2>
-              <p>Nome: ${doacao.doador.nome}</p>
-              <p>Email: ${doacao.doador.email}</p>
-              <p>Telefone: ${doacao.doador.telefone}</p>
-              <p>Endereço de coleta: ${doacao.doador.endereco}</p>
+              <p>Nome: ${infosDoador.nomeUser || infosDoador.nomefantasiaUser}</p>
+              <p>Email: ${infosDoador.emailUser}</p>
+              <p>Telefone: ${infosDoador.telefone1User}</p>
+              
+              <br>
+
+              <h6>Endereço de coleta:</h6>
+                <p>
+                Cidade:${doacoes.cidadeOrigem}<br>
+                Estado: ${infosDoador.ufUser}<br>
+                Bairro: ${infosDoador.bairroUser}<br>
+                Logradouro: ${infosDoador.logradouroUser}<br>
+                Número: ${infosDoador.numeroendUser}<br>
+                </p>
+ 
+                <br>
+
               <h2>Informações do donatário:</h2>
-              <p>Nome: ${doacao.donatario.nome}</p>
-              <p>Email: ${doacao.donatario.email}</p>
-              <p>Telefone: ${doacao.donatario.telefone}</p>
-              <p>Endereço de entrega: ${doacao.donatario.endereco}</p>
+              <p>Nome: ${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
+              <p>Email: ${infosDonatario.emailUser}</p>
+              <p>Telefone: ${infosDoador.telefone1User}</p>
+
+              <br>
+
+              <h6>Endereço de entrega:</h6>
+                <p>
+                Cidade:${infosDonatario.cidadeUser}<br>
+                Estado: ${infosDonatario.ufUser}<br>
+                Bairro: ${infosDonatario.bairroUser}<br>
+                Logradouro: ${infosDonatario.logradouroUser}<br>
+                Número: ${infosDonatario.numeroendUser}<br>
+                </p>
             </div>
           </div>
         `;
-          container.appendChild(painel);
+            container.appendChild(painel);
+          }
         });
       }
     }
@@ -151,34 +230,10 @@
     // Carregar entregas quando a página carregar
     window.onload = carregarEntregas;
 
-    // Confirmar entrega: atualiza status e remove card
-    function confirmarEntrega(index) {
-      const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
-      const entregasPendentes = todasDoacoes.filter(doacao => doacao.status === 'Entrega em andamento');
 
-      const doacaoSelecionada = entregasPendentes[index];
 
-      const indiceOriginal = todasDoacoes.findIndex(d =>
-        d.nome === doacaoSelecionada.nome &&
-        d.localRetirada === doacaoSelecionada.localRetirada &&
-        d.localEntrega === doacaoSelecionada.localEntrega
-      );
 
-      if (indiceOriginal !== -1) {
-        todasDoacoes[indiceOriginal].status = 'Entrega Finalizada';
-        localStorage.setItem('doacoes', JSON.stringify(todasDoacoes));
 
-        const painel = document.getElementById(`painel${index}`);
-        if (painel) {
-          painel.remove();
-        }
-
-        const container = document.getElementById('entrega-container');
-        if (container.querySelectorAll('.painel').length === 0) {
-          document.getElementById('aviso-sem-entregas').style.display = 'block';
-        }
-      }
-    }
 
     // Funções de popup
     function abrirPopup(id) {

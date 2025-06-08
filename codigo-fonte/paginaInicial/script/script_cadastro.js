@@ -195,6 +195,15 @@ function cadastrar() {
       anonimoUser: anonimo?.value || "",
       whatsappUser: whatsapp?.value || "",
     });
+
+    // Se for anônimo for SIM, cria nomeExibicao com as iniciais
+    if (anonimo.value === "sim") {
+      const palavras = nome.value.trim().split(/\s+/);
+      const iniciais = palavras.map(p => p.charAt(0).toUpperCase()).join('.') + '.';
+      usuario.nomeExibicao = iniciais;
+    } else {
+      delete usuario.nomeExibicao;
+    }
   }
 
   if (perfil === "doador_pj" || perfil === "donatario_pj") {
@@ -230,13 +239,21 @@ function cadastrar() {
       cargoUser: cargo.value,
       emailsetorUser: emailsetor.value,
     });
+
+    // cria nomeExibicao com as iniciais para anônimos
+    if (anonimo.value === "sim") {
+      const palavras = nome.value.trim().split(/\s+/);
+      const iniciais = palavras.map(p => p.charAt(0).toUpperCase()).join('.') + '.';
+      usuario.nomeExibicao = iniciais;
+    } else {
+      delete usuario.nomeExibicao; // para apagar o campo caso não for
+    }
   }
 
   if (perfil === "voluntario") {
     const cpf = form["cpf"];
     const nome = form["nome"];
     const ocupacao = form["ocupacao"];
-    const anonimo = document.querySelector('input[name="anonimo"]:checked');
     const whatsapp = document.querySelector('input[name="whatsapp"]:checked');
     const frios = document.querySelector('input[name="frios"]:checked');
     const veiculo = form["veiculo"];
@@ -272,7 +289,6 @@ function cadastrar() {
       cpfUser: cpf.value,
       nomeUser: nome.value,
       ocupacaoUser: ocupacao.value,
-      anonimoUser: anonimo?.value || "",
       whatsappUser: whatsapp?.value || "",
       veiculoUser: veiculo.value,
       friosUser: frios.value,
