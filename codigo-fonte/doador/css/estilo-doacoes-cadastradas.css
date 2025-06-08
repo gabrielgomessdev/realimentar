@@ -548,6 +548,13 @@ main {
     padding-top: 10px;
 }
 
+.btn-cancela-voluntario {
+    grid-column: span 3;
+    width: 50%;
+    margin: auto;
+    padding: 5px;
+}
+
 /* MODAL - Reportar um problema */
 .corpo-modal-problema > textarea {
     width: 100%;

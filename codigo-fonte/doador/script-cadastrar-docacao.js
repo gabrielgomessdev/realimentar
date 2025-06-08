@@ -60,8 +60,10 @@ function cadastrarDoacao(){
         /* Parâmetros para conferir a data de validade inserida */
         let input = document.getElementById("dataValidade");
         let validadeInserida = input.value; 
-        let dataDeValidade = new Date(validadeInserida + "T23:00:00Z");
+        let dataDeValidade = new Date(validadeInserida + "T23:59:59Z");
         let dataAtual = new Date();
+
+        console.log(`Data atual: ${dataAtual} e data de validade a ser considerada: ${dataDeValidade}`);
 
         let [ano, mes, dia] = validadeInserida.split("-");
         let dataFormatada = `${dia}/${mes}/${ano}`;
@@ -81,9 +83,9 @@ function cadastrarDoacao(){
         } else if (dataValidade.value == "") {
             dataValidade.focus();
             alert('CADASTRO NÃO REALIZADO!\nInforme a data de validade da doação.');
-        /*} else if (dataDeValidade < dataAtual){
+        } else if (dataDeValidade < dataAtual){
             dataValidade.focus();
-            alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada ou com menos de 1h para que a logística de doação seja realizada antes de a doação expirar.');*/
+            alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada sem tempo suficiente para que a logística de doação seja realizada antes de a doação expirar.');
         } else if (pesoDoacao.value == "") {
             pesoDoacao.focus();
             alert('CADASTRO NÃO REALIZADO!\nInforme o peso da doação.');
@@ -181,7 +183,7 @@ function revisarDoacao(index) {
         let dataFormatada = `${dia}/${mes}/${ano}`;
 
         if (dataDeValidade < dataAtual) {
-            alert('EDIÇÃO NÃO REALIZADA!\nVocê não pode inserir uma doação com data de validade expirada ou com menos de 1h para que a logística de doação seja realizada antes de a doação expirar.');
+            alert('EDIÇÃO NÃO REALIZADA!\nVocê não pode inserir uma doação com data de validade expirada sem tempo suficiente para que a logística de doação seja realizada antes de a doação expirar.');
             return;
 
         } else {
@@ -295,7 +297,7 @@ function aceitarSolicitacao(indexDoacao, indexPedido) {
     doacoes[indexDoacao].status = "Aguardando entrega ou retirada";
     doacoes[indexDoacao].voluntario = false;
     doacoes[indexDoacao].donatario = doacoes[indexDoacao].pedidos[indexPedido].identificacaoSolicitante;
-    doacoes[indexDoacao].confirmacaoDonatario = true;
+    doacoes[indexDoacao].confirmacaoDonatario = false;
 
     /* Recusa automaticamente os demais pedidos recebidos */
     doacoes[indexDoacao].pedidos.forEach(pedido =>{
@@ -329,6 +331,16 @@ function solicitarVoluntario(indexDoacao) {
     }
     location.reload();
     
+}
+
+function retirarVoluntario(indexDoacao) {
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+    if (doacoes[indexDoacao].voluntario === true) {
+        doacoes[indexDoacao].voluntario = false;
+        delete doacoes[indexDoacao].confirmacaoVoluntario;
+        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+        alert('PEDIDO RETIRADO!\nNão haverá mais um voluntário para essa entrega.');
+    }
 }
 
 
@@ -465,7 +477,7 @@ let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 const containerExibirDoacoes = document.getElementById('container-doacoes');
 
 /* Critérios de exibição */
-const existeDoacao = doacoes.some(doacao => doacao.doador === doadorLogado && doacao.situacao === "ativa");
+const existeDoacao = doacoes.some(doacao => (doacao.doador === doadorLogado && doacao.situacao === "ativa") || (doacao.doador === doadorLogado && doacao.situacao === "concluída"));
 
 
 if(!existeDoacao) { /* Caso não exista nada no local storage */
@@ -1223,6 +1235,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     <h6>Buscando um voluntário</h6>
                                     <p class="conteudo">Ainda não encontramos um voluntário para a sua doação. Assim que alguém manifestar interesse, você verá as informações de contato aqui.</p>
                                 </div>
+                                <button class="interacaoDoacao btn-cancela-voluntario" onclick="retirarVoluntario(${indiceDoacao})">Retirar pedido de voluntário</button>
                             `
                             infosEntrega.appendChild(divVoluntario);
                         }
@@ -1234,7 +1247,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                             <h6>Voluntário</h6>
                             <div class="item-info-entrega">
                                 <p class="rotulo">Nome</p>
-                                <p class="conteudo">${infosVoluntario.nomeUser}</p>
+                                <p class="conteudo">${infosVoluntario.nomeExibicao}</p>
                             </div>
                             <div class="item-info-entrega">
                                 <p class="rotulo">Telefone 01</p>
@@ -1283,7 +1296,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                         <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                         <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
-                        <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${donatario.nomeUser || donatario.nomefantasiaUser}</p>
+                        <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${donatario.nomeExibicao}</p>
                         <p class="exibicaoVoluntario"><span class="info-negrito">Voluntário:</span> ${voluntario}</p>
 
                         <button type="button" class="btn btn-primary interacaoDoacao" onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
