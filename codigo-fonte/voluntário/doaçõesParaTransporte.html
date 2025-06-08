@@ -93,8 +93,8 @@
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
       // Filtrar apenas doações que precisam de transporte
-      const doacoesParaTransporte = todasDoacoes.filter(doacao =>
-        doacao.voluntario === true
+      const doacoesParaTransporte = todasDoacoes.filter(doacoes =>
+        doacoes.voluntario === true
       );
 
 
@@ -107,10 +107,10 @@
         aviso.style.display = 'none';
         container.innerHTML = '';
 
-        doacoesParaTransporte.forEach((doacao, index) => {
+        doacoesParaTransporte.forEach((doacoes, index) => {
           const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
-          const idDonatario = doacao.donatario;
-          const idDoador = doacao.doador;
+          const idDonatario = doacoes.donatario;
+          const idDoador = doacoes.doador;
           const infosDoador = listaUsuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
           const infosDonatario = listaUsuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario);
           const painel = document.createElement('div');
@@ -118,7 +118,7 @@
           painel.id = `painel${index}`;
           painel.innerHTML = `
         <div class="cabecalho-kit">
-          <img class="kit" src="${doacoes.inputImagem}" alt="Imagem do kit">
+          <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
           <div class="conteudokit">
             <strong>${doacoes.titulo}</strong><br>
             <span>Status: ${doacoes.status}</span>
@@ -141,6 +141,7 @@
             <p>Email: ${infosDoador.emailUser}</p>
             <p>Telefone: ${infosDoador.telefone1User}</p>
             <p>Endereço de coleta: 
+              <br>
               Cidade:${doacoes.cidadeOrigem}<br>
               Estado: ${infosDoador.ufUser}<br>
               Bairro: ${infosDoador.bairroUser}<br>
@@ -155,6 +156,7 @@
             <p>Email: ${infosDonatario.emailUser}</p>
             <p>Telefone: ${infosDoador.telefone1User}</p>
             <p>Endereço de entrega: 
+              <br>
               Cidade:${infosDonatario.cidadeUser}<br>
               Estado: ${infosDonatario.ufUser}<br>
               Bairro: ${infosDonatario.bairroUser}<br>
