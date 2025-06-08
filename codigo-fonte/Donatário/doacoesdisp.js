@@ -32,7 +32,7 @@ function solicitarDoacao(indexDoacao) {
         identificacaoSolicitante: donatarioLogado,
         dataPedido: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
         situacaoPedido: 'realizado', // Alterado para 'realizado' para compatibilidade
-        nome: usuarioLogado.nomeUser,
+        nome: usuarioLogado.nomeUser || usuarioLogado.nomefantasiaUser,
         localizacao: usuarioLogado.cidadeUser,
         
     };

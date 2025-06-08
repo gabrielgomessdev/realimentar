@@ -56,22 +56,10 @@ function cadastrarDoacao(){
         }
 
         /* Parâmetros para conferir a data de validade inserida */
+        let input = document.getElementById("dataValidade");
+        let validadeInserida = input.value; 
+        let dataDeValidade = new Date(validadeInserida + "T23:59:00");
         let dataAtual = new Date();
-        let dataInserida = dataValidade.value;
-        let dataLimite = new Date(dataInserida);
-
-        console.log(`Data atual: ${dataAtual}`);
-        console.log(`Data inserida pelo usuário: ${dataInserida}`);
-        console.log(`Data considerada limite: ${dataLimite}`);
-
-        /*Ajusta o formato da data*/
-        function formatarData(dataISO) {
-        if (!dataISO) return "";
-        const [ano, mes, dia] = dataISO.split("-");
-        return `${dia}/${mes}/${ano}`;
-        }
-
-        const dataHoraFormatada = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
 
         /* Confere o preenchimento do formulário */
@@ -84,8 +72,8 @@ function cadastrarDoacao(){
         } else if (dataValidade.value == "") {
             dataValidade.focus();
             alert('CADASTRO NÃO REALIZADO!\nInforme a data de validade da doação.');
-        } else if (dataAtual.getTime() > dataLimite.getTime()){
-            dataValidade.focus();
+        } else if (dataDeValidade < dataAtual){
+            //dataValidade.focus();
             alert('CADASTRO NÃO REALIZADO!\nVocê não pode inserir uma doação com data de validade expirada.');
         } else if (pesoDoacao.value == "") {
             pesoDoacao.focus();
@@ -259,6 +247,7 @@ function revisarDoacao(index) {
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));*/
 
     listaDoacoes[index].confirmacaoDoador = false;
+    listaDoacoes[index].pedidos = [];
     listaDoacoes[index].status = "Disponível para solicitações";
     localStorage.setItem('doacoes', JSON.stringify(listaDoacoes));
 
@@ -295,11 +284,12 @@ function excluirDoacao(index) {
 
 function recusarSolicitacao(indexDoacao, indexPedido) {
 
-    alert('Você recusou esse pedido');
     /* Puxa os dados do armazenamento local */
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
 
     doacoes[indexDoacao].pedidos[indexPedido].situacaoPedido = "recusado";
+
+    alert(`PEDIDO RECUSADO!\n${doacoes[indexDoacao].pedidos[indexPedido].nome} verá que seu pedido foi retirado da lista de possíveis donatários.`);
 
     localStorage.setItem('doacoes', JSON.stringify(doacoes));
     location.reload(); /* ATENÇÃO - Tentar outra alternativa */
@@ -315,8 +305,6 @@ function gerarCodigoSeguranca() {
 }
 
 function aceitarSolicitacao(indexDoacao, indexPedido) {
-
-    alert('Você aceitou esse pedido');
 
     /* Puxa os dados do armazenamento local */
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
@@ -336,6 +324,8 @@ function aceitarSolicitacao(indexDoacao, indexPedido) {
 
     let codigoSeguranca = gerarCodigoSeguranca();
     doacoes[indexDoacao].codigoSeguranca = codigoSeguranca;
+
+    alert(`PEDIDO ACEITO!\n${doacoes[indexDoacao].pedidos[indexPedido].nome} verá que se tornou o donatário da sua doação.`);
 
     localStorage.setItem('doacoes', JSON.stringify(doacoes));
     location.reload(); /* ATENÇÃO - Tentar outra alternativa */
@@ -359,50 +349,93 @@ function solicitarVoluntario(indexDoacao) {
 }
 
 
-function confirmarDoacaoDoador(indexDoacao) {
-    let doacoes = JSON.parse(localStorage.getItem('doacoes')); // ATENÇÃO: Acrescentar contador de doações concluidas nas contas
+function confirmarEntregaDoador(indexDoacao) {
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
     let usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
 
     let idDoador = doacoes[indexDoacao].doador;
     let idDonatario = doacoes[indexDoacao].donatario;
 
-    let doadorDoacao = '';
-    let donatarioDoacao = '';
+    function buscarUsuario (identificacao) {
+        return usuarios.find(usuario => 
+            usuario.cpfUser === identificacao || usuario.cnpjUser === identificacao
+        );
+    }
 
-    // achar cnpj ou cpf com valor do id
+    let doadorDoacao = buscarUsuario(idDoador);
+    let donatarioDoacao = buscarUsuario(idDonatario);
 
     if (doacoes[indexDoacao].voluntario === false) { // Checa se são necessárias duas ou três confirmações (há voluntário ou não no processo)
-        alert('Só tem o doador e o donatário');
 
         // verificar se já existe confirmação do donatário
         if (doacoes[indexDoacao].confirmacaoDonatario === true) {
             doacoes[indexDoacao].status = "Doação finalizada";
             doacoes[indexDoacao].situacao = "concluída";
 
+            doadorDoacao.doacoesRealizadas += 1;
+            donatarioDoacao.doacoesRecebidas += 1;
+
         } else {
-            console.log('Donatário ainda não confirmou a entrega. Status de aguardando.');
             doacoes[indexDoacao].status = "Aguardando confirmação do donatário";
         }
 
     } else {
-        alert('Existem três envolvidos');
+
+        let idVoluntario = doacoes[indexDoacao].voluntario;
+        let voluntarioDoacao = buscarUsuario(idVoluntario);
 
         // verificar se já existem confirmações do donatário e voluntário
         if (doacoes[indexDoacao].confirmacaoDonatario === true && doacoes[indexDoacao].confirmacaoVoluntario === true) {
             doacoes[indexDoacao].status = "Doação finalizada";
-            doacoes[indexDoacao].status = "concluída";
+            doacoes[indexDoacao].situacao = "concluída";
+
+            
+            doadorDoacao.doacoesRealizadas = (doadorDoacao.doacoesRealizadas || 0) + 1;
+            donatarioDoacao.doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
+            voluntarioDoacao.doacoesEntregues = (voluntarioDoacao.doacoesEntregues || 0) + 1;
 
         } else {
             doacoes[indexDoacao].status = "Aguardando demais confirmações";
+            console.log('Nem todos confirmaram');
 
-        }
+        };
     }
 
     doacoes[indexDoacao].confirmacaoDoador = true;
     localStorage.setItem('doacoes', JSON.stringify(doacoes));
-    
+    location.reload();
 }
 
+function reportarProblema (indexDoacao) {
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+    let problemasReportados = JSON.parse(localStorage.getItem('problemasReportados')) || [];
+
+    // Confere o preenchimento do formulário
+    if (naturezaProblema.value === '') {
+        alert('PROBLEMA NÃO REPORTADO!\nSelecione a natureza do problema enfrentado.');
+        naturezaProblema.focus();
+
+    } else if (descrSituacao.value === '' || descrSituacao.value.length < 10) {
+        alert('PROBLEMA NÃO REPORTADO!\nDescreva o problema enfrentado.');
+        descrSituacao.focus();
+    } else {
+        let novoProblema = {
+            idDoacao: doacoes[indexDoacao].id,
+            relator: 'doador',
+            natureza: document.getElementById('naturezaProblema').value,
+            descricao: document.getElementById('descrSituacao').value,
+            doador: doacoes[indexDoacao].doador,
+            donatario: doacoes[indexDoacao].donatario,
+            voluntario: doacoes[indexDoacao].voluntario,
+        };
+        problemasReportados.push(novoProblema);
+        localStorage.setItem('problemasReportados', JSON.stringify(problemasReportados));
+
+        alert('PROBLEMA REPORTADO COM SUCESSO!\nSua notificação foi enviada à equipe ReAlimentar, que em breve retornará através do email principal cadastrado. Fique atento.');
+    };
+    location.reload();
+
+}
 
 /* DOADOR - EXIBIÇÃO DOS ITENS NA TELA DO DOADOR */
 
@@ -429,23 +462,28 @@ const existeDoacao = doacoes.some(doacao => doacao.doador === doadorLogado && do
 
 
 if(!existeDoacao) { /* Caso não exista nada no local storage */
+
+    if (contadorDoacoesFinalizadas) {
+    contadorDoacoesFinalizadas.style.display = 'none';
+   }
+
+
     const div = document.createElement('div'); /* Informa qual elemento será criado */
     div.classList.add('doacao'); /* Atribui classe ao elemento criado */
     /* Informa o conteúdo contido na div criada */
     div.innerHTML = `
     <p class="msg-sem-doacao">
-    <span class="sem-doacao">Você ainda não tem nenuma doação cadastrada.</span><br><br>
+    <span class="sem-doacao">Você ainda não tem nenuma doação ativa cadastrada.</span><br><br>
     Para inserir uma doação na ReAlimentar, acesse o gerenciamento de conta no menu "Doador" da barra de navegação e, em seguida, acesse a opção "Cadastrar Doação".<br><br>
     Sua doação precisará ser confirmada no menu "Doações Cadastradas" e depois disso ficará disponível para os donatários.<br><br>
     Sua ajuda faz a diferença na vida de outras pessoas!
     </p>
 
-
     `;
 
     const ocultar = document.querySelector('.ocultar'); // Seleciona a div que contém o filtro
     if (ocultar) { // Verifica se existe 
-        ocultar.style.display = 'none'; // Oculta a o botão filtro
+        ocultar.style.display = 'none'; // Oculta o botão filtro
     }
     
     containerExibirDoacoes.appendChild(div); /* Coloca a div criada dentro da existente no HTML */
@@ -458,6 +496,25 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             /* Permite nomear cada modal individualmente para poder acessar os itens específicos */
             let indiceDoacao = doacoes.indexOf(doacao);
             
+            // ATENÇÃO: Para teste, retirar
+            if (doacao.titulo === 'Leite em pó (caixa)') {
+                doacao.voluntario = false;
+                doacao.confirmacaoDonatario = true;
+                doacao.confirmacaoDoador = true;
+                localStorage.setItem('doacoes', JSON.stringify(doacoes));
+            }
+
+            // Verificação das confirmações
+            const semVoluntario = doacao.voluntario === false;
+            const comVoluntario = typeof doacao.voluntario === 'string';
+
+            if (semVoluntario && doacao.confirmacaoDoador && doacao.confirmacaoDonatario) {
+                console.log(`Doação ${doacao.titulo}: Sem voluntário, doador e donatário confirmados`);
+            }
+
+            if (comVoluntario && doacao.confirmacaoDoador && doacao.confirmacaoDonatario && doacao.confirmacaoVoluntario) {
+                console.log(`Doação ${doacao.titulo}: Com voluntário, doador, donatário e confirmados`);
+            }
             
             /* Trata a informação da cateria de cada doação para exibir corretamente */
             let nomeCategoria = '';
@@ -470,6 +527,8 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                 nomeCategoria = "Laticínios";
             } else if (doacao.categoria == "proteinas") {
                 nomeCategoria = "Proteínas";
+            } else if (doacao.categoria == "frios") {
+                nomeCategoria = "Frios";
             } else if (doacao.categoria == "refeicoesProntas") {
                 nomeCategoria = "Refeições Prontas";
             } else if (doacao.categoria == "outros") {
@@ -481,7 +540,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             div.classList.add('doacao');
             
             /* Trata a informação do status para controlar a exibição */
-            if (doacao.situacao == 'ativa') {
+            if (doacao.situacao == 'ativa' || doacao.situacao == 'concluída') {
                 
                 if (doacao.status == "Aguardando confirmação do doador") {
                     div.innerHTML = `
@@ -550,6 +609,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                                 <option value="hortifruti">Hortifruti</option>
                                                 <option value="laticinios">Laticínios</option>
                                                 <option value="proteinas">Proteínas</option>
+                                                <option value="frios">Frios</option>
                                                 <option value="refeicoesProntas">Refeições Prontas</option>
                                                 <option value="outros">Outros</option>
                                             </select>
@@ -695,10 +755,6 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#mostrarSolicitacoes_${indiceDoacao}">Ver solicitações</button>
 
                         <button type="button" class="btn btn-primary excluirDoacao" data-toggle="modal" data-target="#modalExcluirDoacao_${indiceDoacao}">Excluir</button>  
-
-                        <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalAvaliacao_${indiceDoacao}">Avaliar</button>
-
-
 
 
                         <!-- MODAL DE EXIBIÇÃO DE SOLICITAÇÕES -->
@@ -854,7 +910,6 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
 
                 } else if (doacao.status == "Aguardando entrega ou retirada") {
-
                     
                     const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
                     const idDonatario = doacao.donatario;
@@ -899,7 +954,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                         <figure class="exib-padrao-donatario">
                                             <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png">
                                         </figure>
-                                        <p class="nome-solicitante">${infosDonatario.nomeUser}</p>
+                                        <p class="nome-solicitante">${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
                                         <p class= "intro-solicitante">irá receber sua doação!</p>
 
                                         <div class="info-solicitante">
@@ -949,20 +1004,12 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                             <h6>Informações do donatário</h6>
                                             <div class="item-info-entrega">
                                                 <p class="rotulo">Nome</p>
-                                                <p class="conteudo">${infosDonatario.nomeUser}</p>
+                                                <p class="conteudo">${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
                                             </div>
-                                            <div class="item-info-entrega">
-                                                <p class="rotulo">Código</p>
-                                                <p class="conteudo">${doacao.codigoSeguranca}</p>
-                                            </div>
-                                            <div class="item-info-entrega">
-                                                <p class="rotulo">Telefone 01</p>
-                                                <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
-                                            </div>
-                                            <div class="item-info-entrega">
-                                                <p class="rotulo">Telefone 02</p>
-                                                <p class="conteudo"><a class="link-wpp wpp2" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone2User}<i class="bi bi-whatsapp"></i></a></p>
-                                            </div>
+
+                                            <!-- INSERIR AQUI -->
+                                            <div class='exibicao-donatario'></div>
+
                                             <div class="item-info-entrega">
                                                 <p class="rotulo">Email</p>
                                                 <p class="conteudo">${infosDonatario.emailUser}</p>
@@ -971,6 +1018,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                                 <p class="rotulo">Endereço</p>
                                                 <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}, bairro ${infosDonatario.bairroUser} - ${infosDonatario.cidadeUser}/${infosDonatario.ufUser} - ${infosDonatario.cepUser}</p>
                                             </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -980,6 +1028,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                             </div>
                         </div>
                     </div>
+
 
                     <!-- Modal reportar um problema -->
                     <div class="modal fade" id="modalReportarProblema_${indiceDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalReportarProblema_${indiceDoacao}Label" aria-hidden="true">
@@ -994,23 +1043,23 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                 <div class="modal-body corpo-modal-problema">
                                     <h5>Comunicar um problema</h5>
                                     <p>Caso você esteja enfrentando algum tipo de problema com essa doação, descreva a situação abaixo.</p>
-                                    <label for="">Natureza do problema</label>
-                                    <select id="reportar-problema">
+                                    <label for="naturezaProblema">Natureza do problema</label>
+                                    <select id="naturezaProblema">
                                         <option value="">Selecione uma opção</option>
-                                        <option value="">Contato com o donatário</option>
-                                        <option value="">Contato com o voluntário</option>
-                                        <option value="">Entrega da doação ao donatário</option>
-                                        <option value="">Retirada da doação pelo donatário</option>
+                                        <option value="contato-donatario">Contato com o donatário</option>
+                                        <option value="contato-voluntario">Contato com o voluntário</option>
+                                        <option value="entrega-donatario">Entrega da doação ao donatário</option>
+                                        <option value="retirada-voluntario">Retirada da doação pelo donatário</option>
                                         <option value="">Retirada da doação pelo voluntário</option>
                                         <option value="">Outra</option>
                                     </select>
 
-                                    <label for="">Descrição da situação</label>
-                                    <textarea id="" placeholder="Detalhe ao máximo possível o problema enfrentado"></textarea>
+                                    <label for="descrSituacao">Descrição da situação</label>
+                                    <textarea id="descrSituacao" placeholder="Detalhe ao máximo possível o problema enfrentado"></textarea>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary btn-atencao" data-dismiss="modal">Fechar</button>
-                                    <button type="button" class="btn btn-primary btn-seguro">Enviar mensagem</button>
+                                    <button type="button" class="btn btn-primary btn-seguro" onclick="reportarProblema(${indiceDoacao})">Enviar mensagem</button>
                                 </div>
                                 </div>
                             </div>
@@ -1039,7 +1088,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary btn-atencao" data-dismiss="modal">Fechar</button>
-                                        <button type="button" class="btn btn-primary btn-seguro" onclick="confirmarDoacaoDoador(${indiceDoacao})" >Confirmar</button>
+                                        <button type="button" class="btn btn-primary btn-seguro" onclick="confirmarEntregaDoador(${indiceDoacao})" >Confirmar</button>
                                     </div>
                                 </div>
                             </div>
@@ -1047,8 +1096,89 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                     `
                     containerExibirDoacoes.appendChild(div);
 
-                    /* Controle da exibição das informações de entrega */
+
+                    // Controle da exibição das informações do donatário
                     const modalEntrega = document.getElementById(`modalInformacoesEntrega_${indiceDoacao}`);
+                    const espacoInfosDonatario = modalEntrega.querySelector('.exibicao-donatario');
+                    let divDadosDonatario = document.createElement('div');
+                    divDadosDonatario.classList.add('dados-especificos');
+
+                    if (infosDonatario.cpfUser) {
+                        if (infosDonatario.telefone2User === '') {
+                            divDadosDonatario.innerHTML = `
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Código</p>
+                                    <p class="conteudo">${doacao.codigoSeguranca}</p>
+                                </div>
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Telefone 01</p>
+                                    <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
+                                </div>
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Email</p>
+                                    <p class="conteudo">${infosDonatario.emailUser}</p>
+                                </div>
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Endereço</p>
+                                    <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}, bairro ${infosDonatario.bairroUser} - ${infosDonatario.cidadeUser}/${infosDonatario.ufUser} - ${infosDonatario.cepUser}</p>
+                                </div>
+                            `;
+                            espacoInfosDonatario.appendChild(divDadosDonatario);
+
+                        } else {
+                            divDadosDonatario.innerHTML = `
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Código</p>
+                                    <p class="conteudo">${doacao.codigoSeguranca}</p>
+                                </div>
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Telefone 01</p>
+                                    <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
+                                </div>
+                                <div class="item-info-entrega">
+                                    <p class="rotulo">Telefone 02</p>
+                                    <p class="conteudo"><a class="link-wpp wpp2" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone2User}<i class="bi bi-whatsapp"></i></a></p>
+                                </div>
+                            `;
+                            espacoInfosDonatario.appendChild(divDadosDonatario);
+                        }
+                    } else {
+                        
+                        divDadosDonatario.innerHTML = `
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Atuação</p>
+                                <p class="conteudo">${infosDonatario.atuacaoUser}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Código</p>
+                                <p class="conteudo">${doacao.codigoSeguranca}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Responsável</p>
+                                <p class="conteudo">${infosDonatario.responsavelUser.split(' ')[0]}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Cargo do responsável</p>
+                                <p class="conteudo">${infosDonatario.cargoUser}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Telefone principal</p>
+                                <p class="conteudo">${infosDonatario.telefone1User}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Telefone do setor</p>
+                                <p class="conteudo">${infosDonatario.telefone2User}</p>
+                            </div>
+                            <div class="item-info-entrega">
+                                <p class="rotulo">Telefone do responsável</p>
+                                <p class="conteudo">${infosDonatario.telefone3User}</p>
+                            </div>
+                        `;
+                        espacoInfosDonatario.appendChild(divDadosDonatario);
+
+                    };
+
+                    /* Controle da exibição das informações de entrega */
                     const infosEntrega = modalEntrega.querySelector('.informacoes-doacao');
                     const divVoluntario = document.createElement('div');
                     divVoluntario.classList.add('infos-voluntario');
@@ -1091,44 +1221,57 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         infosEntrega.appendChild(divVoluntario);
                     }
 
-                } else if (doacao.status == "Doação finalizada") {
+                } else if (doacao.status == "Doação finalizada" || doacao.status == "Aguardando confirmação do donatário" || doacao.status == 'Aguardando demais confirmações') {
+                    // ATENÇÃO
+                    doacao.confirmacaoDonatario = true;
+                    doacao.voluntario = false;
+                    localStorage.setItem('doacoes', JSON.stringify(doacoes));
+
+                    const usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+                    const idDonatario = doacao.donatario;
+                    const idVoluntario = doacao.voluntario;
+
+                    const donatario = usuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario); 
+                    // ATENÇÃO - Se não for do tipo booleano
+                    const voluntario = usuarios.find(usuario => usuario.cpfUser === idVoluntario || usuario.cnpjUser === idVoluntario);
+
                     div.innerHTML = `
                         <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                         <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                         <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                         <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                         <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${doacao.donatario}</p>
-                        <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacao.peso} kg</p>
+                        <p class="exibicaoPesoDoacao"><span class="info-negrito">Voluntário:</span> ${doacao.peso} kg</p>
 
-                        <button type="button" class="btn btn-primary interacaoDoacao"  onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
+                        <button type="button" class="btn btn-primary interacaoDoacao" onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
+                
+                        <button type="button" class="btn btn-primary interacaoDoacao" onclick="gerarComprovante('${doacao.id}')">Gerar comprovante</button>
 
 
                         <div class="modal fade" id="ratingModal" tabindex="-1" role="dialog" aria-labelledby="ratingModal" aria-hidden="true">
-                        <div class="modal-dialog modal-lg" role="document">
-                            <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title">Avaliar doação</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                                <span aria-hidden="true">&times;</span>
-                                </button>
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Avaliar doação</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                        <span aria-hidden="true">&times;</span>
+                                        </button>
 
-                            </div>
-                            <div class="modal-body">
-                                <div id="avaliacoes-container">
-                               
+                                    </div>
+                                    <div class="modal-body">
+                                        <div id="avaliacoes-container">
+                                    
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                                        <button class="btn btn-success" id="submitRating">Enviar Avaliação</button>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="modal-footer">
-                                <button class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-                                <button class="btn btn-success" id="submitRating">Enviar Avaliação</button>
-                            </div>
-                            </div>
-                        </div>
                         </div>
 
                     `;
-                    
-                    
                     containerExibirDoacoes.appendChild(div);
                     
                 }
@@ -1137,8 +1280,26 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
         }
 
     });
-}    
+}   
 
+
+function atualizarDoacoesNoLocalStorage(novasDoacoes) {
+  localStorage.setItem("doacoes", JSON.stringify(novasDoacoes));
+  atualizarContador();  // chama função para atualizar o contador na tela
+}
+
+function contarDoacoesFinalizadas() {
+  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+  const finalizadas = doacoes.filter(doacao => doacao.status === "Doação finalizada");
+  return finalizadas.length;
+}
+
+function atualizarContador() {
+  document.getElementById("numeroDoacoes").textContent = contarDoacoesFinalizadas();
+}
+
+// Atualiza o contador ao carregar a página
+atualizarContador();
 
 // Gerar relatório
   // Buscando os parametros
@@ -1200,6 +1361,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
           const dataHora = new Date().toLocaleString();
 
           div.innerHTML = `
+
             <div class="linha central">********************************************</div>
             <div class="linha central">ReAlimentar</div>
             <div class="linha central">********************************************</div>
@@ -1219,7 +1381,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             <div class="linha central">********************************************</div>
             <div class="linha central">${dataHora}</div>
           `;
-            // ocultando o botão filtro
+        // ocultando o botão filtro
           const ocultar = document.querySelector('.ocultar');
           if (ocultar) ocultar.style.display = 'none';
 
@@ -1235,3 +1397,93 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
     window.location.href = "minhaconta.html";
     };
   }
+
+
+  //Gerar comprovante de uma unica doação
+function gerarComprovante(idDoacao) {
+  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+  const doacao = doacoes.find(d => String(d.id) === String(idDoacao));
+  console.log("Doação encontrada:", doacao);
+
+  const dataHora = new Date().toLocaleString();
+
+  const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
+
+  const conteudo = `
+    <div style="font-family: monospace; padding: 20px;">
+      <div style="text-align:center;">********************************************</div>
+      <div style="text-align:center;">ReAlimentar</div>
+      <div style="text-align:center;">********************************************</div>
+      <div>Doação: ${doacao.titulo}</div>
+      <div>Peso: ${doacao.peso} kg</div>
+      <div>Categoria: ${doacao.categoria}</div>
+      <div>Status: ${doacao.status}</div>
+      <div>Data da publicação: ${doacao.dataCadastro}</div>
+      <div style="text-align:center;">--------------------------------------------</div>
+      <div>Doador: ${userLogado.nomeUser || ""}</div>
+      <div>E-mail: ${userLogado.emailUser || ""}</div>
+      <div>Telefone: ${userLogado.telefone1User || ""}</div>
+      <div style="text-align:center;">--------------------------------------------</div>
+      <div style="text-align:center;">SUA DOAÇÃO FEZ A DIFERENÇA! 💚</div>
+      <div style="text-align:center;">********************************************</div>
+      <div style="text-align:center;">${dataHora}</div>
+    </div>
+  `;
+  
+
+  // Criar iframe invisível para impressão
+  const iframe = document.createElement("iframe");
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(`
+    <html>
+      <head>
+        <title>Comprovante de Doação</title>
+        <style>
+            @media print {
+            #cupom-impressao {
+                display: flex !important;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                gap: 16px;
+                padding: 16px;
+            }
+
+            .cupom-doacao {
+                width: 45%;
+                border: 1px dashed black;
+                padding: 16px;
+                margin-bottom: 16px;
+                font-family: monospace;
+                font-size: 14px;
+                box-sizing: border-box;
+                page-break-inside: avoid;
+                text-align: justify;
+            }
+
+            .linha {
+                margin: 10px;
+                white-space: pre-wrap;
+                padding: 0 24px;
+                text-align: justify;
+            }
+
+            .linha.central {
+                text-align: center !important;
+                padding: 0;
+            }
+            }
+            </style>
+      </head>
+      <body onload="window.print(); setTimeout(() => window.close(), 100);">
+      <div id="cupom-impressao">
+        <div id="cupom-doacao">${conteudo}</div>
+     </div>
+        
+      </body>
+    </html>
+  `);
+  iframe.contentDocument.close();
+}

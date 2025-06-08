@@ -93,11 +93,13 @@
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
       // Filtrar apenas doações que precisam de transporte
-      const doacoesParaTransporte = todasDoacoes.filter(doacao => doacao.status === 'Precisa de Transporte');
+      const doacoesParaTransporte = todasDoacoes.filter(doacao =>
+        doacao.voluntario === true
+      );
+
 
       const container = document.getElementById('doacao-container');
       const aviso = document.getElementById('aviso-sem-doacoes');
-
 
       if (doacoesParaTransporte.length === 0) {
         aviso.style.display = 'block';
@@ -106,22 +108,26 @@
         container.innerHTML = '';
 
         doacoesParaTransporte.forEach((doacao, index) => {
+          const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+          const idDonatario = doacao.donatario;
+          const idDoador = doacao.doador;
+          const infosDoador = listaUsuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
+          const infosDonatario = listaUsuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario);
           const painel = document.createElement('div');
           painel.classList.add('painel');
           painel.id = `painel${index}`;
           painel.innerHTML = `
         <div class="cabecalho-kit">
-          <img class="kit" src="${doacao.imagem}" alt="Imagem do kit">
+          <img class="kit" src="${doacoes.inputImagem}" alt="Imagem do kit">
           <div class="conteudokit">
-            <strong>${doacao.nome}</strong><br>
-            <span>Status: ${doacao.status}</span>
+            <strong>${doacoes.titulo}</strong><br>
+            <span>Status: ${doacoes.status}</span>
           </div>
         </div>
         <div class="info">
-          <p>Retirar em: ${doacao.localRetirada}</p>
-          <p>Entregar em: ${doacao.localEntrega}</p>
-          <p>Cubagem: ${doacao.cubagem} m³</p>
-          <p>Peso total: ${doacao.peso} kg</p>
+          <p>Retirar em: ${doacoes.cidadeOrigem}</p>
+          <p>Entregar em: ${infosDonatario.cidadeUser}</p>
+          <p>Peso total: ${doacoes.peso} kg</p>
         </div>
         <div class="botoes">
           <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
@@ -131,15 +137,30 @@
           <div class="popup-conteudo">
             <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
             <h2>Informações do doador:</h2>
-            <p>Nome: ${doacao.doador.nome}</p>
-            <p>Email: ${doacao.doador.email}</p>
-            <p>Telefone: ${doacao.doador.telefone}</p>
-            <p>Endereço de coleta: ${doacao.doador.endereco}</p>
+            <p>Nome: ${infosDoador.nomeUser || infosDoador.nomefantasiaUser}</p>
+            <p>Email: ${infosDoador.emailUser}</p>
+            <p>Telefone: ${infosDoador.telefone1User}</p>
+            <p>Endereço de coleta: 
+              Cidade:${doacoes.cidadeOrigem}<br>
+              Estado: ${infosDoador.ufUser}<br>
+              Bairro: ${infosDoador.bairroUser}<br>
+              Logradouro: ${infosDoador.logradouroUser}<br>
+              Número: ${infosDoador.numeroendUser}<br>
+              </p>
+
+              <br>
+
             <h2>Informações do donatário:</h2>
-            <p>Nome: ${doacao.donatario.nome}</p>
-            <p>Email: ${doacao.donatario.email}</p>
-            <p>Telefone: ${doacao.donatario.telefone}</p>
-            <p>Endereço de entrega: ${doacao.donatario.endereco}</p>
+            <p>Nome: ${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
+            <p>Email: ${infosDonatario.emailUser}</p>
+            <p>Telefone: ${infosDoador.telefone1User}</p>
+            <p>Endereço de entrega: 
+              Cidade:${infosDonatario.cidadeUser}<br>
+              Estado: ${infosDonatario.ufUser}<br>
+              Bairro: ${infosDonatario.bairroUser}<br>
+              Logradouro: ${infosDonatario.logradouroUser}<br>
+              Número: ${infosDonatario.numeroendUser}<br>
+              </p>
           </div>
         </div>
       `;
@@ -154,7 +175,7 @@
     // Aceitar entrega: muda status, salva no localStorage e remove o card
     function aceitarEntrega(index) {
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
-      const doacoesParaTransporte = todasDoacoes.filter(doacao => doacao.status === 'Precisa de Transporte');
+      const doacoesParaTransporte = todasDoacoes.filter(doacoes => doacoes.status === 'Aguardando entrega ou retirada');
 
       const doacaoSelecionada = doacoesParaTransporte[index];
 
