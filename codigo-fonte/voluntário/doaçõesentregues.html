@@ -119,34 +119,44 @@
 <script>
   function carregarDoacoesEntregues() {
     const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
-    const entregues = todasDoacoes.filter(d => d.status === 'Entrega Finalizada');
+
+    //Filtra doações finallizadas
+    const entregues = todasDoacoes.filter(doacoes => doacoes.status === 'Doação finalizada');
+
+    const existeDoacaoEntregue = todasDoacoes.some(doacoes => doacoes.status === 'Doação finalizada');
 
     const container = document.getElementById('entregues-container');
     const aviso = document.getElementById('aviso-sem-entregues');
 
-    if (entregues.length === 0) {
-      aviso.style.display = 'block';
-    } else {
-      aviso.style.display = 'none';
-      container.innerHTML = '';
+    if (!existeDoacaoEntregue) { // Se não houver doação para transportar
+        aviso.style.display = 'block';
+      } else {
+        todasDoacoes.forEach((doacoes, index) => {
+          if (doacoes.status === 'Doação finalizada') {
+            const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+            const idDonatario = doacoes.donatario;
+            const idDoador = doacoes.doador;
+            const idVoluntario = doacoes.voluntario;
+            
+            const infosDoador = listaUsuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
+            const infosDonatario = listaUsuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario);
+            const infosVoluntario = listaUsuarios.find(usuario => usuario.cpfUser === idVoluntario || usuario.cnpjUser === idVoluntario);
 
-      entregues.forEach((doacao, index) => {
-        const painel = document.createElement('div');
-        painel.classList.add('painel');
-        painel.id = `painel-${index}`;
-        painel.innerHTML = `
+            const painel = document.createElement('div');
+            painel.classList.add('painel');
+            painel.id = `painel${index}`;
+            painel.innerHTML = `
           <div class="cabecalho-kit">
-            <img class="kit" src="${doacao.imagem}" alt="Imagem do kit">
+            <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
             <div class="conteudokit">
-              <strong>${doacao.nome}</strong><br>
-              <span>Status: ${doacao.status}</span>
+              <strong>${doacoes.titulo}</strong><br>
+              <span>Status: ${doacoes.status}</span>
             </div>
           </div>
           <div class="info">
-            <p>Retirar em: ${doacao.localRetirada}</p>
-            <p>Entregar em: ${doacao.localEntrega}</p>
-            <p>Cubagem: ${doacao.cubagem} m³</p>
-            <p>Peso total: ${doacao.peso} kg</p>
+            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
+            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
+            <p>Peso total: ${doacoes.peso} kg</p>
           </div>
           <div class="botoes">
             <button onclick="abrirPopup('popup-comprovante-${index}')">Comprovante de entrega</button>
@@ -154,18 +164,18 @@
               <div class="popup-conteudo">
                 <a href="#" class="fechar" onclick="fecharPopup('popup-comprovante-${index}')">&times;</a>
                 <h2>Entrega Finalizada</h2>
-                <p>Entrega realizada por: ${doacao.entregador || '-'}</p>
-                <p>Entrega recebida por: ${doacao.receptor || '-'}</p>
-                <p>Entrega confirmada em: ${doacao.confirmacao || '-'}</p>
+                <p>Entrega realizada por: ${infosVoluntario.nomeUser}</p>
+                <p>Entrega recebida por: ${infosDonatario.nomeUser}</p>
               </div>
             </div>
             <button class="button" data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
           </div>
         `;
         container.appendChild(painel);
-      });
+          }
+        });
+      }
     }
-  }
 
   function prepararRelato(index) {
     document.getElementById('indexProblema').value = index;
