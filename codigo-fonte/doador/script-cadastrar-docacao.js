@@ -30,8 +30,6 @@ function redimensionarImagem(base64, maxLargura, maxAltura, callback) {
     img.src = base64;
 }
 
-
-
 /* FUNÇÃO - Alterar o cadastro da doação */
 /* CADASTRO DE DOAÇÕES */
 function cadastrarDoacao(){
@@ -130,7 +128,7 @@ function cadastrarDoacao(){
     }
         // Se não tem imagem, usa a padrão
     if (!file) {
-        prosseguirComCadastro("/codigo-fonte/img/noimage.png");
+        prosseguirComCadastro("/codigo-fonte/img/semimagem.jpg");
     } else {
         let reader = new FileReader();
         reader.onload = function (e) {
@@ -1335,27 +1333,11 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
              
         }
 
-    }); 
-};
+    });
+}   
 
-// contador de doações
-function atualizarDoacoesNoLocalStorage(novasDoacoes) {
-  localStorage.setItem("doacoes", JSON.stringify(novasDoacoes));
-  atualizarContador();  // chama função para atualizar o contador na tela
-}
 
-function contarDoacoesFinalizadas() {
-  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
-  const finalizadas = doacoes.filter(doacao => doacao.status === "Doação finalizada");
-  return finalizadas.length;
-}
 
-function atualizarContador() {
-  document.getElementById("numeroDoacoes").textContent = contarDoacoesFinalizadas();
-}
-
-// Atualiza o contador ao carregar a página
-atualizarContador();
 
 // Gerar relatório
   // Buscando os parametros
