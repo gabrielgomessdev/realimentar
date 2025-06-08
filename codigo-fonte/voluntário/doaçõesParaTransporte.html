@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
+ 
 <head>
   <meta charset="UTF-8">
   <title>Doações para Transporte</title>
@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="cssVoluntario/styletransporte.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-
+ 
 <body style="background-color: #f0eded">
   <header>
     <!-- Cabeçalho de navegação -->
@@ -77,7 +77,7 @@
       </div>
     </nav>
   </header>
-
+ 
   <main>
     <h1>Doações para transporte</h1>
     <br><br>
@@ -87,133 +87,134 @@
       </div>
     </section>
   </main>
-
+ 
   <script>
     function carregarDoacoes() {
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
-
+ 
       // Filtrar apenas doações que precisam de transporte
       const doacoesParaTransporte = todasDoacoes.filter(doacoes =>
         doacoes.voluntario === true
       );
-
-
+ 
+      const existeDoacaoParaTransportar = todasDoacoes.some(doacoes => doacoes.voluntario === true);
+ 
       const container = document.getElementById('doacao-container');
       const aviso = document.getElementById('aviso-sem-doacoes');
-
-      if (doacoesParaTransporte.length === 0) {
+ 
+      if (!existeDoacaoParaTransportar) { // Se não houver doação para transportar
         aviso.style.display = 'block';
       } else {
-        aviso.style.display = 'none';
-        container.innerHTML = '';
-
-        doacoesParaTransporte.forEach((doacoes, index) => {
-          const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
-          const idDonatario = doacoes.donatario;
-          const idDoador = doacoes.doador;
-          const infosDoador = listaUsuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
-          const infosDonatario = listaUsuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario);
-          const painel = document.createElement('div');
-          painel.classList.add('painel');
-          painel.id = `painel${index}`;
-          painel.innerHTML = `
-        <div class="cabecalho-kit">
-          <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
-          <div class="conteudokit">
-            <strong>${doacoes.titulo}</strong><br>
-            <span>Status: ${doacoes.status}</span>
+        todasDoacoes.forEach((doacoes, index) => {
+          if (doacoes.voluntario === true) {
+            const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+            const idDonatario = doacoes.donatario;
+            const idDoador = doacoes.doador;
+            const infosDoador = listaUsuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
+            const infosDonatario = listaUsuarios.find(usuario => usuario.cpfUser === idDonatario || usuario.cnpjUser === idDonatario);
+            const painel = document.createElement('div');
+            painel.classList.add('painel');
+            painel.id = `painel${index}`;
+            painel.innerHTML = `
+          <div class="cabecalho-kit">
+            <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
+            <div class="conteudokit">
+              <strong>${doacoes.titulo}</strong><br>
+              <span>Status: ${doacoes.status}</span>
+            </div>
           </div>
-        </div>
-        <div class="info">
-          <p>Retirar em: ${doacoes.cidadeOrigem}</p>
-          <p>Entregar em: ${infosDonatario.cidadeUser}</p>
-          <p>Peso total: ${doacoes.peso} kg</p>
-        </div>
-        <div class="botoes">
-          <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
-          <button id="idbotao${index}" onclick="aceitarEntrega(${index})">Aceitar</button>
-        </div>
-        <div id="popup-entrega-${index}" class="popup-overlay">
-          <div class="popup-conteudo">
-            <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
-            <h2>Informações do doador:</h2>
-            <p>Nome: ${infosDoador.nomeUser || infosDoador.nomefantasiaUser}</p>
-            <p>Email: ${infosDoador.emailUser}</p>
-            <p>Telefone: ${infosDoador.telefone1User}</p>
-            <p>Endereço de coleta: 
-              <br>
-              Cidade:${doacoes.cidadeOrigem}<br>
-              Estado: ${infosDoador.ufUser}<br>
-              Bairro: ${infosDoador.bairroUser}<br>
-              Logradouro: ${infosDoador.logradouroUser}<br>
-              Número: ${infosDoador.numeroendUser}<br>
-              </p>
-
-              <br>
-
-            <h2>Informações do donatário:</h2>
-            <p>Nome: ${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
-            <p>Email: ${infosDonatario.emailUser}</p>
-            <p>Telefone: ${infosDoador.telefone1User}</p>
-            <p>Endereço de entrega: 
-              <br>
-              Cidade:${infosDonatario.cidadeUser}<br>
-              Estado: ${infosDonatario.ufUser}<br>
-              Bairro: ${infosDonatario.bairroUser}<br>
-              Logradouro: ${infosDonatario.logradouroUser}<br>
-              Número: ${infosDonatario.numeroendUser}<br>
-              </p>
+          <div class="info">
+            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
+            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
+            <p>Peso total: ${doacoes.peso} kg</p>
           </div>
-        </div>
-      `;
-          container.appendChild(painel);
+          <div class="botoes">
+            <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
+            <button id="idbotao${index}" onclick="aceitarEntrega(${index})">Aceitar</button>
+          </div>
+          <div id="popup-entrega-${index}" class="popup-overlay">
+            <div class="popup-conteudo">
+              <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
+              <h2>Informações do doador:</h2>
+              <p>Nome: ${infosDoador.nomeUser || infosDoador.nomefantasiaUser}</p>
+              <p>Email: ${infosDoador.emailUser}</p>
+              <p>Telefone: ${infosDoador.telefone1User}</p>
+              
+              <br>
+
+              <h6>Endereço de coleta:</h6>
+                <p>
+                Cidade:${doacoes.cidadeOrigem}<br>
+                Estado: ${infosDoador.ufUser}<br>
+                Bairro: ${infosDoador.bairroUser}<br>
+                Logradouro: ${infosDoador.logradouroUser}<br>
+                Número: ${infosDoador.numeroendUser}<br>
+                </p>
+ 
+                <br>
+
+              <h2>Informações do donatário:</h2>
+              <p>Nome: ${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
+              <p>Email: ${infosDonatario.emailUser}</p>
+              <p>Telefone: ${infosDoador.telefone1User}</p>
+
+              <br>
+
+              <h6>Endereço de entrega:</h6>
+                <p>
+                Cidade:${infosDonatario.cidadeUser}<br>
+                Estado: ${infosDonatario.ufUser}<br>
+                Bairro: ${infosDonatario.bairroUser}<br>
+                Logradouro: ${infosDonatario.logradouroUser}<br>
+                Número: ${infosDonatario.numeroendUser}<br>
+                </p>
+            </div>
+          </div>
+        `;
+            container.appendChild(painel);
+          }
         });
       }
     }
-
+ 
     // Carregar as doações assim que a página for carregada
     window.onload = carregarDoacoes;
-
+ 
     // Aceitar entrega: muda status, salva no localStorage e remove o card
     function aceitarEntrega(index) {
-      const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
-      const doacoesParaTransporte = todasDoacoes.filter(doacoes => doacoes.status === 'Aguardando entrega ou retirada');
-
-      const doacaoSelecionada = doacoesParaTransporte[index];
-
-      const indiceOriginal = todasDoacoes.findIndex(d =>
-        d.nome === doacaoSelecionada.nome &&
-        d.localRetirada === doacaoSelecionada.localRetirada &&
-        d.localEntrega === doacaoSelecionada.localEntrega
-      );
-
-      if (indiceOriginal !== -1) {
-        todasDoacoes[indiceOriginal].status = 'Entrega em andamento';
+        // Recupera todas as doações
+        const todasDoacoes = JSON.parse(localStorage.getItem('doacoes'));
+        // Recupera o usuário logado
+        const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+        const cpfVoluntarioLogado = usuarioLogado.cpfUser;
+     
+     
+        // Atualiza o campo voluntario com o CPF do usuário
+        todasDoacoes[index].voluntario = cpfVoluntarioLogado;
+   
+        // Salva de volta no localStorage
         localStorage.setItem('doacoes', JSON.stringify(todasDoacoes));
-
+   
+        // Remove o card da tela (opcional)
         const painel = document.getElementById(`painel${index}`);
         if (painel) {
           painel.remove();
         }
-
-        const container = document.getElementById('doacao-container');
-        if (container.querySelectorAll('.painel').length === 0) {
-          document.getElementById('aviso-sem-doacoes').style.display = 'block';
-        }
-      }
+ 
+ 
     }
-
-
-
+ 
+ 
+ 
     // Funções de popup
     function abrirPopup(id) {
       document.getElementById(id).style.display = 'flex';
     }
-
+ 
     function fecharPopup(id) {
       document.getElementById(id).style.display = 'none';
     }
-
+ 
     window.addEventListener('click', function (e) {
       document.querySelectorAll('.popup-overlay').forEach(popup => {
         if (e.target === popup) {
@@ -222,21 +223,21 @@
       });
     });
   </script>
-
+ 
   <!-- Rodapé -->
   <footer>
     Copyright © 2025 ReAlimentar | Todos os direitos reservados.
   </footer>
-
+ 
   <script>
     function abrirPopup(id) {
       document.getElementById(id).style.display = 'flex';
     }
-
+ 
     function fecharPopup(id) {
       document.getElementById(id).style.display = 'none';
     }
-
+ 
     // Fechar popup ao clicar fora do conteúdo
     window.addEventListener('click', function (e) {
       document.querySelectorAll('.popup-overlay').forEach(popup => {
@@ -246,7 +247,7 @@
       });
     });
   </script>
-
+ 
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
     integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
     crossorigin="anonymous"></script>
@@ -257,5 +258,6 @@
     integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
     crossorigin="anonymous"></script>
 </body>
-
+ 
 </html>
+ 
