@@ -47,20 +47,7 @@ function solicitarDoacao(indexDoacao) {
 
     // Adiciona também na lista geral de solicitações (para donatário)
     // Mantém 'aguardando_aprovacao' apenas para o donatário
-    solicitacoes.push({
-        identificacaoSolicitante: donatarioLogado,
-        dataPedido: novoPedido.dataPedido,
-        situacaoPedido: 'aguardando_aprovacao', // Mantido para o donatário
-        nome: usuarioLogado.nomeUser,
-        localidade: usuarioLogado.cidadeUser,
-        doacoes: {
-            titulo: doacaoSelecionada.titulo,
-            imagem: doacaoSelecionada.imagem,
-            validade: doacaoSelecionada.validade,
-            categoria: doacaoSelecionada.categoria
-        }
-    });
-    localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+    
 
     alert('Doação solicitada com sucesso! Aguarde a aprovação do doador.');
     location.reload();
