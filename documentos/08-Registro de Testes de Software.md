@@ -1,5 +1,7 @@
 # Registro de Testes de Software
 
+(Vídeos de Registros de Teste do Software)[https://drive.google.com/drive/folders/1srC20M_H1Ucywiv-Xxkf5YaAb2IaIJx4?usp=sharing]
+
 Relatório com as evidências dos testes de software realizados na aplicação pela equipe, baseado no plano de testes pré-definido.
 
 Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
