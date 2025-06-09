@@ -17,39 +17,96 @@ As páginas específicas de cada usuário terão como elementos padrão a barra 
 
 ### Telas de cadastro
 Exibe o formulário de cadastro com os campos necessários para a efetivação do registro no site.
+<figure> 
+  <img src=documentos/img/tela-cadastro-doador-pf.png>
+    <figcaption>Figura 3 - Cadastro de Doador PF
+</figure>
+<figure> 
+  <img src=documentos/img/tela-cadastro-doador-pj.png>
+    <figcaption>Figura 3 - Cadastro de Doador PJ
+</figure>
 
 ### Tela "Minha Conta"
 Exibe as opções de gerenciamento de conta e atividades do usuário dentro do site.
+<figure> 
+  <img src=documentos/img/minha-conta-doador.png>
+    <figcaption>Figura 4 - Minha Conta
+</figure>
 
 ### Tela "Cadastrar Doação"
 Exibe o formulário com os campos necessários para a inserção da doação no site.
+<figure> 
+  <img src=documentos/img/cadastrar-doacao.png>
+    <figcaption>Figura 5 - Cadastrar Doação
+</figure>
 
-### Tela "DOações Cadastradas"
+### Tela "Doações Cadastradas"
 Exibe as doações já inseridas pelo usuário no site.
+<figure> 
+  <img src=documentos/img/tela-doacoes-cadastradas.png>
+    <figcaption>Figura 7 - Doações Cadastradas (quando há doações)
+</figure>
+
+<figure> 
+  <img src=>
+    <figcaption>Figura 8 - Doações Cadastradas (quando não há doações)
+</figure>
 
 ### Tela "Disponibilizar Doação"
 Exibe os dados cadastrados da doação para que haja conferência e/ou correção por parte do doador antes de disponibilizar aos donatários.
+<figure> 
+  <img src=documentos/img/tela-disponibilizar-doacao.png>
+    <figcaption>Figura 8 - Disponibilizar Doação
+</figure>
 
 ### Tela "Excluir Doação"
 Exibe dados principais da doação a ser excluída e solicita a justificativa do doador para realizar a exclusão.
+<figure> 
+  <img src=documentos/img/tela-excluir-doacao.png>
+    <figcaption>Figura 9 - Excluir Doação
+</figure>
 
 ### Tela "Solicitações Recebidas"
 Exibe um resumo das informações dos donatários que pediram uma determinada doação sob responsabilidade do doador.
+<figure> 
+  <img src=documentos/img/telas-solicitacoes-recebidas.png>
+    <figcaption>Figura 10 - Solicitações Recebidas
+</figure>
 
 ### Tela "Solicitação Aceita"
 Exibe um resumo das informações do donatário selecionado e opções de ação para o doador.
+<figure> 
+  <img src=documentos/img/tela-solicitacao-aceita.png>
+    <figcaption>Figura 11 - Solicitação Aceita
+</figure>
 
 ### Tela "Instruções de Entrega"
 Exibe os dados do donatário que são necessários para combinar a entrega ou retirada da doação. Também exibe dados do voluntário caso ele exista no processo.
+<figure> 
+  <img src=documentos/img/tela-instrucoes-entrega.pngg>
+    <figcaption>Figura 12 - Instruções de Entrega
+</figure>
 
 ### Tela "Reportar um problema"
 Exibe o formulário com os campos necessários para notificar um problema no processo de doação aos gerenciadores do site.
+<figure> 
+  <img src=>
+    <figcaption>Figura 13 - Reportar um problema
+</figure>
 
 ### Tela "Confirmar Entrega"
 Exibe as informações necessárias para informar ao donatário sobre o processo de confirmação de entrega no site.
+<figure> 
+  <img src=documentos/img/tela-confirmar-entrega.png>
+    <figcaption>Figura 14 - Confirmar Entrega
+</figure>
 
 ### Tela "Avaliar Doação"
 Exibe o formulário com os campos necessários para avaliar cada um dos envolvidos no processo da doação concluída.
+<figure> 
+  <img src=documentos/img/tela-avaliar-doacao.png>
+    <figcaption>Figura 15 - Avaliar Doação
+</figure>
 
 ---
 ## Telas do Donatário
