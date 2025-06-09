@@ -1192,7 +1192,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                             </div>
                             <div class="item-info-entrega-pj">
                                 <p class="rotulo">Nome do responsável</p>
-                                <p class="conteudo">${infosDonatario.responsavelUser.split(' ')[0]}</p>
+                                <p class="conteudo">${infosDonatario.nomeExibicao}</p>
                             </div>
                             <div class="item-info-entrega-pj">
                                 <p class="rotulo">Cargo</p>
@@ -1295,7 +1295,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                         <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                         <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
                         <p class="exibicaoDonatario"><span class="info-negrito">Donatário:</span> ${donatario.nomeExibicao}</p>
-                        <p class="exibicaoVoluntario"><span class="info-negrito">Voluntário:</span> ${voluntario}</p>
+                        <p class="exibicaoVoluntario"><span class="info-negrito">Voluntário:</span> ${voluntario.split(' ')[0]}</p>
 
                         <button type="button" class="btn btn-primary interacaoDoacao" onclick='abrirModalAvaliacao(${JSON.stringify(doacao)})'>Avaliar</button>
                 
