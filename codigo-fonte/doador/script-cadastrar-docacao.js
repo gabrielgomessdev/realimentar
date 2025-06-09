@@ -106,6 +106,7 @@ function cadastrarDoacao(){
                 ufOrigem: document.getElementById('ufOrigem').value,
                 imagem: imagemBase64 || "",
                 dataCadastro: new Date().toString('pt-BR'),
+                dataCadastroExibicao: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
                 id: novoId,
                 situacao: 'ativa',
                 status: 'Aguardando confirmação do doador',
@@ -473,18 +474,31 @@ let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
 /* Identifica o espaço em que elas devem ser inseridas */
 const containerExibirDoacoes = document.getElementById('container-doacoes');
+const contadorDoacoesFinalizadas = document.getElementById("contadorDoacoesFinalizadas");
 
 /* Critérios de exibição */
-const existeDoacao = doacoes.some(doacao => (doacao.doador === doadorLogado && doacao.situacao === "ativa") || (doacao.doador === doadorLogado && doacao.situacao === "concluída"));
+/* Verifica se existe alguma doação ativa ou concluída */
+const existeDoacao = doacoes.some(doacao =>
+  (doacao.doador === doadorLogado && (doacao.situacao === "ativa" || doacao.situacao === "concluída"))
+);
 
+/* Verifica quantas doações com status "Doação finalizada" existem */
+const doacoesFinalizadas = doacoes.filter(doacao =>
+  doacao.doador === doadorLogado && doacao.status === "Doação finalizada"
+);
+
+/* Esconde contador se não houver doações finalizadas */
+if (contadorDoacoesFinalizadas) {
+  if (doacoesFinalizadas.length === 0) {
+    contadorDoacoesFinalizadas.style.display = 'none';
+  } else {
+    contadorDoacoesFinalizadas.style.display = 'block';
+  }
+}
 
 if(!existeDoacao) { /* Caso não exista nada no local storage */
 
-    if (contadorDoacoesFinalizadas) {
-    contadorDoacoesFinalizadas.style.display = 'none';
-   }
-
-
+    
     const div = document.createElement('div'); /* Informa qual elemento será criado */
     div.classList.add('doacao'); /* Atribui classe ao elemento criado */
     /* Informa o conteúdo contido na div criada */
@@ -1336,6 +1350,24 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
     });
 }   
 
+// Contador das doações
+function atualizarDoacoesNoLocalStorage(novasDoacoes) {
+  localStorage.setItem("doacoes", JSON.stringify(novasDoacoes));
+  atualizarContador();  // chama função para atualizar o contador na tela
+}
+
+function contarDoacoesFinalizadas() {
+  const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+  const finalizadas = doacoes.filter(doacao => doacao.status === "Doação finalizada");
+  return finalizadas.length;
+}
+
+function atualizarContador() {
+  document.getElementById("numeroDoacoes").textContent = contarDoacoesFinalizadas();
+}
+
+// Atualiza o contador ao carregar a página
+atualizarContador();
 
 
 
@@ -1374,12 +1406,12 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
 
         if (doacao.doador !== identificadorUsuario) return false;
-        if (!doacao.dataCadastro) return false;
+        if (!doacao.dataCadastroExibicao) return false;
 
-        const dataCadastro = converteDataCadastro(doacao.dataCadastro);
+        const dataCadastroExibicao = converteDataCadastro(doacao.dataCadastroExibicao);
 
-        if (dataInicio && dataCadastro < dataInicio) return false;
-        if (dataFim && dataCadastro > dataFim) return false;
+        if (dataInicio && dataCadastroExibicao < dataInicio) return false;
+        if (dataFim && dataCadastroExibicao > dataFim) return false;
 
         return true;
       });
@@ -1407,7 +1439,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
             <div class="linha">Peso: ${doacao.peso} kg</div>
             <div class="linha">Categoria: ${doacao.categoria}</div>
             <div class="linha">Status: ${doacao.status}</div>
-            <div class="linha">Data da publicação: ${doacao.dataCadastro}</div>
+            <div class="linha">Data da publicação: ${doacao.dataCadastroExibicao}</div>
             ${seInativa && doacao.justExclusao ? `<div class="linha">Justificativa: ${doacao.justExclusao}</div>
                                                   <div class="linha">Data da exclusão: ${doacao.dataExclusao}</div>` : ""}
             <div class="linha central">--------------------------------------------</div>

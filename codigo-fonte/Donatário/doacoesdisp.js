@@ -104,7 +104,7 @@ if (doacoesDisponiveis.length === 0) {
                     <span class="exibicaoCidadeOrigem">${doacao.cidadeOrigem}</span> - ${doacao.ufOrigem}<br>
                     </p>
                     <p class="card-footer">
-                        <small class="exibicaoValidadeDoacao">Validade: ${doacao.validade}</small>
+                        <small class="exibicaoValidadeDoacao">Validade: ${doacao.validadeExibicao}</small>
                     </p>
                 </a>
 
@@ -145,7 +145,7 @@ if (doacoesDisponiveis.length === 0) {
 
                                     <div class="item-visualizacao-exclusao">
                                         <p class="rotulo">Validade:</p>
-                                        <p class="conteudo">${doacao.validade}</p>
+                                        <p class="conteudo">${doacao.validadeExibicao}</p>
                                     </div>
 
                                     <div class="item-visualizacao-exclusao">
