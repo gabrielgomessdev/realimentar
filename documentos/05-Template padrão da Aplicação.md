@@ -114,7 +114,7 @@ Exibe o formulário com os campos necessários para avaliar cada um dos envolvid
 ### Tela Inicial - Donatário.
 Exibe a Tela Inicial como Donatário após logado.
 <figure>
-  <img src=>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20%20Index%2016.png>
 </figure>
 <figcaption> Figura 1 - Tela Inicial - Donatário.</figcaption>
 
@@ -122,7 +122,7 @@ Exibe a Tela Inicial como Donatário após logado.
 Exibe a Tela de Login para que possa ser logado como - Donatário, após o cadastro.
 
 <figure>
-  <img src=>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20%20Login%2015.png>
 </figure>
 <figcaption> Figura 2 - Tela Login</figcaption>
 
@@ -225,11 +225,11 @@ Filtro Categoria.
 </figure>
 <figcaption> Figura 15 -  Filtro por Categoria.</figcaption>
 
-Filtro Localidae.
+Filtro Localidade.
 <figure>
   <img src= https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20filtro%20localidade%2014.png>
 </figure>
-<figcaption> Figura 16 - Filtro por Localidae.</figcaption>
+<figcaption> Figura 16 - Filtro por Localidade.</figcaption>
 
 
     
