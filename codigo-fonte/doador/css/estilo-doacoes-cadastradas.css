@@ -484,14 +484,14 @@ main {
     margin-bottom: 15px;
 }
 
-.item-info-entrega > .rotulo, .item-info-entrega-pj > .rotulo, .item-info-entrega-um-tel > .rotulo {
+.item-info-entrega > .rotulo, .item-info-entrega-pj > .rotulo, .item-info-entrega-um-tel > .rotulo, .item-info-entrega-doisCtt > .rotulo {
     font-weight: 500;
     color: #538b57;
     padding: 0;
     margin: 0;
 }
 
-.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo {
+.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-doisCtt > .conteudo {
     padding: 0;
     margin: 0;
 }
@@ -506,6 +506,10 @@ main {
 
 .item-info-entrega:last-of-type {
     grid-column: span 6;
+}
+
+.item-info-entrega-doisCtt {
+    grid-column: span 3;
 }
 
 .link-wpp {
@@ -548,6 +552,13 @@ main {
     padding-top: 10px;
 }
 
+.btn-cancela-voluntario {
+    grid-column: span 3;
+    width: 50%;
+    margin: auto;
+    padding: 5px;
+}
+
 /* MODAL - Reportar um problema */
 .corpo-modal-problema > textarea {
     width: 100%;
@@ -568,6 +579,26 @@ main {
 
 .corpo-modal-problema > label {
     margin: 0;
+}
+
+/* MODAL - Confirmar entrega */
+.corpo-modal-confirmacao > h5 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    padding-top: 10px;
+}
+
+.corpo-modal-confirmacao {
+    text-align: justify;
+}
+
+.corpo-modal-confirmacao > p:last-of-type {
+    text-align: center;
+}
+
+.subtitulo-modal-confirmacao {
+    text-align: center;
 }
 
 

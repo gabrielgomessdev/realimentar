@@ -184,7 +184,11 @@ input::placeholder{
     padding: 0;
 }
 
-.dados-registro .item-form:nth-of-type(7), .dados-registro .item-form:nth-of-type(14), .dados-registro .item-form:nth-of-type(15)  {
+.dados-registro .item-form:nth-of-type(8) {
+    grid-column: span 2;
+}
+
+.dados-registro .item-form:nth-of-type(14), .dados-registro .item-form:nth-of-type(15)  {
     grid-column: span 2;
 }
 

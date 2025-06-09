@@ -190,6 +190,15 @@ function cadastrar() {
       return;
     }
 
+    // Se for anônimo for SIM, cria nomeExibicao com as iniciais
+    if (anonimo.value === "sim") {
+      const palavras = nome.value.trim().split(/\s+/);
+      const iniciais = palavras.map(p => p.charAt(0).toUpperCase()).join('.') + '.';
+      usuario.nomeExibicao = iniciais;
+    } else {
+      delete usuario.nomeExibicao;
+    }
+
     Object.assign(usuario, {
       cpfUser: cpf.value,
       nomeUser: nome.value,

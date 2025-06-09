@@ -132,7 +132,7 @@ input::placeholder{
   gap: 20px;
 }
 
-.dados .item-form:first-of-type, .dados .item-form:nth-child(2), .dados .item-form:nth-child(3){
+.dados .item-form:first-of-type, .dados .item-form:nth-child(2), .dados .item-form:nth-child(4){
   grid-column: span 2;
 }
 

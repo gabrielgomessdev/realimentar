@@ -183,9 +183,9 @@ input::placeholder{
     padding: 0;
 }
 
-.dados-registro .item-form:nth-of-type(7), .dados-registro .item-form:nth-of-type(14), .dados-registro .item-form:nth-of-type(15)  {
+/*.dados-registro .item-form:nth-of-type(8), .dados-registro .item-form:nth-of-type(14), .dados-registro .item-form:nth-of-type(15)  {
     grid-column: span 2;
-}
+}*/
 
 
 /* Termos de aceite */
@@ -302,7 +302,7 @@ footer p{
         gap: 10px;
     }
 
-    .dados-registro .item-form:first-of-type, .dados-registro .item-form:nth-of-type(2){
+    .dados-registro .item-form:first-of-type, .dados-registro .item-form:nth-of-type(2), .dados-registro .item-form:nth-of-type(8){
         grid-column: span 1;
     }
 
