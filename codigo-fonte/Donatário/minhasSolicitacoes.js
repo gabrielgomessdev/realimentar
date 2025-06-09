@@ -79,12 +79,13 @@
                     ${gerarModalEntrega(indexDoacao)}
                 `;
             case 'finalizada':
-                return `
-                    <button type="button" class="btn btn-primary btn-sm">Comprovante de entrega</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#modalProblema_${indexDoacao}">Relatar um problema</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalAvaliacao('${tituloDoacao}')">Avaliar</button>
-                    ${gerarModalProblema(indexDoacao)}
-                `;
+    return `
+        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalComprovante_${indexDoacao}">Comprovante de entrega</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#modalProblema_${indexDoacao}">Relatar um problema</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalAvaliacao('${tituloDoacao}')">Avaliar</button>
+        ${gerarModalProblema(indexDoacao)}
+        ${gerarModalComprovante(indexDoacao)}
+    `;
             default:
                 return '';
         }
@@ -161,6 +162,66 @@
         </div>
         `;
     }
+    function gerarModalComprovante(indexDoacao) {
+    const doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+    const usuarios = JSON.parse(localStorage.getItem('listaUsuario')) || [];
+
+    const doacao = doacoes[indexDoacao];
+    if (!doacao) return '';
+
+    const doador = usuarios.find(user =>
+        user.cpfUser === doacao.doador || user.cnpjUser === doacao.doador
+    );
+    const donatario = usuarios.find(user =>
+        user.cpfUser === doacao.donatario || user.cnpjUser === doacao.donatario
+    );
+
+    const nomeDoador = doador?.nomeUser || doador?.nomefantasiaUser || 'Desconhecido';
+    const nomeDonatario = donatario?.nomeUser || donatario?.nomefantasiaUser || 'Desconhecido';
+    const dataEntrega = new Date(doacao.dataCadastro).toLocaleDateString('pt-BR');
+    const cidade = doacao.cidadeOrigem;
+    const uf = doacao.ufOrigem;
+    const peso = doacao.peso;
+    const categoria = doacao.categoria;
+
+    return `
+    <div class="modal fade" id="modalComprovante_${indexDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalComprovanteLabel_${indexDoacao}" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="modalComprovanteLabel_${indexDoacao}">Comprovante de Entrega</h5>
+            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Fechar">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="text-center mb-4">
+              <img src="${doacao.imagem || '/codigo-fonte/img/imgteste.png'}" class="img-fluid rounded" style="max-width: 300px;" alt="Imagem da doação">
+            </div>
+            <h5 class="text-center mb-3">Doação: <strong>${doacao.titulo}</strong></h5>
+            <ul class="list-group mb-3">
+              <li class="list-group-item"><strong>Data da entrega:</strong> ${dataEntrega}</li>
+              <li class="list-group-item"><strong>Categoria:</strong> ${categoria}</li>
+              <li class="list-group-item"><strong>Peso:</strong> ${peso} kg</li>
+              <li class="list-group-item"><strong>Cidade:</strong> ${cidade} / ${uf}</li>
+              <li class="list-group-item"><strong>Doador:</strong> ${nomeDoador}</li>
+              <li class="list-group-item"><strong>Donatário:</strong> ${nomeDonatario}</li>
+              <li class="list-group-item"><strong>Status:</strong> Doação finalizada</li>
+            </ul>
+            <p class="text-muted text-center small">
+              Este é um comprovante digital gerado automaticamente pelo sistema ReAlimentar. Obrigado por fazer parte dessa rede de solidariedade!
+            </p>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    `;
+}
+
 
     function confirmarRecebimento(tituloDoacao) {
         if (!confirm('Você confirma que recebeu essa doação?')) return;
