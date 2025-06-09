@@ -128,6 +128,13 @@ html, body { /* configurações gerais do html e body */
     text-decoration: none;
   }
 
+  .button:hover {
+    text-decoration: none;
+    color: white;
+    background-color: #ff914d;
+    border: 1px solid #c76121;
+  }
+
 .login-button { /* botão de login */
     margin-top: 15px;
     padding: 10px;
@@ -140,6 +147,11 @@ html, body { /* configurações gerais do html e body */
     width: 80%;
     text-decoration: none;
   }
+
+  .login-button:hover {
+    border: 1px solid #c76121;
+  }
+
 
 
   
