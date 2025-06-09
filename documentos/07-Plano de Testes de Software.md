@@ -14,7 +14,12 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 
 | Caso de teste | Requisitos associados | Objetivo do teste | Passos | Critérios de êxito | Responsável |
 |--------------|--------------------------|-----------------|--------|--------------------|-------------|
-| RF-01 | A aplicação deve permitir ocadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | ALTA   |  |
+| CT-01: Verificar o cadastro de voluntário | RF-001: A aplicação deve permitir ocadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | Verificar se o cadastro está sendo realizado corretamente | 1- Acessar o navegador.
+2- Informar o endereço do site.
+3- Visualizar a página Home.
+4- Clicar em "Acessar conta", no Menu.
+5- Clicar em "Voluntário" no painel de cadastro
+5- Preencher o formulário e clicar em “Cadastrar”. | Deve ocorrer uma validação das informações fornecidas pelo usuário, e ao clicar em "Cadastrar", deve aparecer a mensagem "Usuário cadastrado com sucesso". |
  
 > **Links Úteis**:
 > - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
