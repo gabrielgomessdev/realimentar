@@ -88,7 +88,7 @@
 | RF-09 | A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.  | MÉDIA  |
 | RF-10 | A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.  | MÉDIA  |
 | RF-11 | A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.| MÉDIA  |
-| RF-12 | A aplicação deve possuir a possibilidade de feedback por parte dos donatários em relação a doação recebida.  | MÉDIA  |
+| RF-12 | A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.  | MÉDIA  |
 | RF-13 | A aplicação deve permitir que o donatário realize a coleta da doação.  | MÉDIA  |
 | RF-14 | A aplicação deve permitir que o doador entregue a doação.  | MÉDIA  |
 
