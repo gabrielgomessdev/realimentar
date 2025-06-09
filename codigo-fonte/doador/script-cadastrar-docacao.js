@@ -1039,7 +1039,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
                                             <div class="item-info-entrega">
                                                 <p class="rotulo">Endereço</p>
-                                                <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}, bairro ${infosDonatario.bairroUser} - ${infosDonatario.cidadeUser}/${infosDonatario.ufUser} - ${infosDonatario.cepUser}</p>
+                                                <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}${infosDonatario.complementoUser == ''? ', bairro' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser : ' - ' + infosDonatario.complementoUser + ', bairro' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser}</p>
                                             </div>
 
                                         </div>
@@ -1103,7 +1103,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                         <p>${doadorLogado.nomeUser.split(' ')[0]}, ao confirmar entrega você declara que a doação de ${doacao.titulo.toLowerCase()} cadastrada na ReAlimentar foi retirada pelo donatário ou pelo voluntário responsável (caso um tenha sido solicitado) ou foi entregue ao donatário sob sua responsabilidade.</p>
 
                                         <div class="mensagem-destaque">
-                                            <p class="info-negrito">Esteja ciente das informações abaixo</p>
+                                            <p class="info-negrito subtitulo-modal-confirmacao">Esteja ciente das informações abaixo</p>
                                             <p>A doação só ganhará status definitivo de finalizada quando houver a confirmação de todos os envolvidos no processo.</p>
                                             <p>É muito importante para o gerenciamento e para a funcionalidade da plataforma que você realize a avaliação dos demais usuários e do processo de doação na ReAlimentar.</p>
                                         </div>
@@ -1160,11 +1160,11 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     <p class="rotulo">Código</p>
                                     <p class="conteudo">${doacao.codigoSeguranca}</p>
                                 </div>
-                                <div class="item-info-entrega">
+                                <div class="item-info-entrega-doisCtt">
                                     <p class="rotulo">Telefone 01</p>
                                     <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
                                 </div>
-                                <div class="item-info-entrega">
+                                <div class="item-info-entrega-doisCtt">
                                     <p class="rotulo">Telefone 02</p>
                                     <p class="conteudo"><a class="link-wpp wpp2" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone2User}<i class="bi bi-whatsapp"></i></a></p>
                                 </div>
