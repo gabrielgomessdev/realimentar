@@ -180,7 +180,46 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 ## Testes das Funcionalidades do Donatário
 
+| Caso de Teste | CT-01: Verificar o filtro de buscas |
+|:---|:---|
+| Objetivo | Verificar se o filtro está filtrando, pelo tipo (categoria) e pela localidade. |
+| Resultados obtidos | O filtro exibe as doações por categoria e localidade. |
+| Responsável pela execução | Caio |
+
+### Evidência
+
 <hr>
+
+| Caso de Teste | CT-02: Verificar se a aplicação mostra as doações disponíveis |
+|:---|:---|
+| Objetivo | Verificar se a aplicação oferece visualização dos posts das doações disponíveis. |
+| Resultados obtidos | A página exibe as doações disponíveis em seu catálogo e exibe mais detalhes ao clicar na doação. |
+| Responsável pela execução | Caio |
+
+### Evidência
+
+<hr>
+
+| Caso de Teste | CT-03: Verificar se a aplicação, exibe e permite a solicitação de doações. |
+|:---|:---|
+| Objetivo | Verifica se exibe as doações e permite que solicite com base nos posts disponíveis |
+| Resultados obtidos | Exibe as doações disponíveis na tela e ao clicar na doação é possível solicita-la. |
+| Responsável pela execução | Caio |
+
+### Evidência
+
+<hr>
+
+| Caso de Teste | CT-04: Verificar se a aplicação exibe instruções para coleta da doação.  |
+|:---|:---|
+| Objetivo | Permite que o Donatário tenha acesso as intruções de retirada, para coleta de doação solicitada. |
+| Resultados obtidos | Após o aceite do doador, a doação solicitada recebe o status de disponível para entrega ou retirada, exibe o botão com a instruções de retirada para que possa ser feita a coleta dessa doação. |
+| Responsável pela execução | Igor |
+
+### Evidência
+
+<hr>
+
 
 ## Testes das Funcionalidades do Voluntário
 
