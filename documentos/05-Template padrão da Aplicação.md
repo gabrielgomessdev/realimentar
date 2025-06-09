@@ -111,5 +111,136 @@ Exibe o formulário com os campos necessários para avaliar cada um dos envolvid
 ---
 ## Telas do Donatário
 
+### Tela Inicial - Donatário.
+Exibe a Tela Inicial como Donatário após logado.
+<figure>
+  <img src=>
+</figure>
+<figcaption> Figura 1 - Tela Inicial - Donatário.</figcaption>
+
+### Tela Login
+Exibe a Tela de Login para que possa ser logado como - Donatário, após o cadastro.
+
+<figure>
+  <img src=>
+</figure>
+<figcaption> Figura 2 - Tela Login</figcaption>
+
+### Telas de cadastro
+Exibe o formulário de cadastro com os campos necessários para a efetivação do registro no site.
+
+<figure>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Cadastro%20de%20Donatario%20PF%202.png>
+   <figcaption> Figura 3 - Casdastro de Donatário PF.</figcaption>
+</figure>
+<figure>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Cadastro%20de%20Donatario%20PJ%201.png>
+</figure>
+ <figcaption> Figura 4 - Casdastro de Donatário PJ.</figcaption>
+
+ ### Tela de Doações Disponíveis
+ Exibe o catalogo de doações disponíveis.
+
+ <figure>
+   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Doa%C3%A7%C3%B5es%20Dispon%C3%ADveis%203.png>
+ </figure>
+  <figcaption> Figura 5 - Doações Disponpiveis.</figcaption>
+
+ ### Tela de Solicitar Doações.
+ Exibe mais detalhes da doação e dá a opção de solicitá-la.
+
+ <figure>
+   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Solicitar%204.png>
+ </figure>
+  <figcaption> Figura 6 - Solicitar Doação.</figcaption>
+
+  ### Telas de minhas solicitações.
+  Exibe uma tela com as solicitações feitas.
+  Status - Aguardando aprovação pelo doador.
+ 
+<figure>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Minhas%20Solicita%C3%A7%C3%B5es%205.png>
+</figure>
+ <figcaption> Figura 7 - Aguardando aprovação pelo doador.</figcaption>
+ 
+Exibe novas opções no card da doação.
+Status - Aguardando retira ou entrega.
+ <figure>
+   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Minhas%20Solicita%C3%A7%C3%B5es%206.png>
+ </figure>
+  <figcaption> Figura 8 - Aguardando retira ou entrega. </figcaption>
+
+  ### Tela de instruções de entrega.
+  Exibe a tela com as instruções de entrega daquela doação.
+
+  <figure>
+    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Instru%C3%A7%C3%B5es%20de%20Entrega%207.png>
+  </figure>
+   <figcaption> Figura 9 -  Instruções de entrega.</figcaption>
+   
+   ### Tela de Solicitar Voluntário.
+   Exibe a tela para solicitar um voluntário.
+
+   <figure>
+     <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Solicitar%20volunt%C3%A1rio%208.png>
+   </figure>
+    <figcaption> Figura 10 - Solicitar Voluntário. </figcaption>
+    
+  ### Tela de Minhas Solicitações Finalizadas.
+  Exibe a tela da doação com o Status - Doação Finalizada.
+      <figure>
+        <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20finalizada%209.png>
+      </figure>
+      <figcaption> Figura 11 -  Doação Finalizada.</figcaption>
+    
+  ### Tela de Comprovante de Entrega.
+  Exibe na tela o Comprovante da entrega.
+     <figure>
+       <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20comprovente%20de%20entrega%2010.png>
+     </figure>
+     <figcaption> Figura 12 - Comprovante de Entrega.</figcaption>
+
+  ### Tela de relatar um problema.
+  Exibe a tela para relatar um problema.
+
+  <figure>
+    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20comprovante%20de%20entrega%2011.png>
+  </figure>
+  <figcaption> Figura 13 -  Relatar um Problema.</figcaption>
+
+  ### Tela de Minha Conta - Donatário.
+  Exibe a tela de Minha Conta - Donatário com as opções de gerenciamento de conta e atividades do usuário dentro do site.
+
+  <figure>
+    <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20minha%20conta%20donat%C3%A1rio%2012.png
+  </figure>
+  <figcaption> Figura 14 -  Minha Conta - Donatário.</figcaption>
+
+  ### Telas de Filtros
+Exibe a tela com os filtros podendo filtrar por Categoria e Localidade. 
+Filtro Categoria.
+
+<figure>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20filtro%20categoria%2013.png>
+</figure>
+<figcaption> Figura 15 -  Filtro por Categoria.</figcaption>
+
+Filtro Localidae.
+<figure>
+  <img src= https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20filtro%20localidade%2014.png>
+</figure>
+<figcaption> Figura 16 - Filtro por Localidae.</figcaption>
+
+
+    
+
+  
+
+    
+
+ 
+
+
+
 ---
 ## Telas do Voluntário
