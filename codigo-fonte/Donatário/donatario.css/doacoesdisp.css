@@ -90,7 +90,20 @@ main {
   letter-spacing: 1px;
   margin-top: 10px;
 }
-
+.mensagemAceite {
+  background-color: #8cc7263a ;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem;
+}
+#solicitar {
+  background-color: #8cc726 !important;
+  color: #fff !important;
+}
+#fechar {
+  background-color: #ff914d !important;
+  color: #fff !important;
+}
 
 
 

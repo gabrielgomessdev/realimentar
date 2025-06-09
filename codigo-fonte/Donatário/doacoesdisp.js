@@ -148,11 +148,11 @@ if (doacoesDisponiveis.length === 0) {
                                 </div>
                                 
                     </div>
-                                    <p>Ao clicar em solicitar doação você confirma que deseja a doação.</p>
+                                    <p class="mensagemAceite">Para solicitar esta doação, você pode clicar no botão "Solicitar"  e aguardar o aceite do doador, que disponibilizará em breve para coleta ou recusará o pedido.<br><br> ATENÇÃO! solicitar a doação não é garantido que irá recebe-la. <br><br> Ao clicar em solicitar, você confirma que realmente deseja essa doação ?  </p>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-                        <button type="button" class="btn btn-primary" onclick="solicitarDoacao(${indiceDoacao})">Solicitar Doação</button>
+                        <button type="button" class="btn btn-secondary" id="fechar" data-dismiss="modal">Fechar</button>
+                        <button type="button" class="btn btn-primary" id="solicitar" onclick="solicitarDoacao(${indiceDoacao})">Solicitar Doação</button>
                     </div>
                     </div>
                 </div>
