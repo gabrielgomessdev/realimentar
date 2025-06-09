@@ -164,6 +164,8 @@ function cadastrar() {
     avaliacao: "",
   };
 
+  
+
   // Campos específicos por perfil
   if (perfil === "doador_pf" || perfil === "donatario_pf") {
     const cpf = form["cpf"];
@@ -205,14 +207,15 @@ function cadastrar() {
       whatsappUser: whatsapp?.value || "",
     });
 
-    // Se for anônimo for SIM, cria nomeExibicao com as iniciais
-    if (anonimo.value === "sim") {
+    if (anonimo?.value === "sim") {
       const palavras = nome.value.trim().split(/\s+/);
       const iniciais = palavras.map(p => p.charAt(0).toUpperCase()).join('.') + '.';
       usuario.nomeExibicao = iniciais;
     } else {
-      delete usuario.nomeExibicao;
+      usuario.nomeExibicao = nome.value.trim().split(/\s+/)[0];
     }
+
+  
   }
 
   if (perfil === "doador_pj" || perfil === "donatario_pj") {
@@ -249,14 +252,22 @@ function cadastrar() {
       emailsetorUser: emailsetor.value,
     });
 
-    // cria nomeExibicao com as iniciais para anônimos
-    if (anonimo.value === "sim") {
-      const palavras = nome.value.trim().split(/\s+/);
-      const iniciais = palavras.map(p => p.charAt(0).toUpperCase()).join('.') + '.';
-      usuario.nomeExibicao = iniciais;
-    } else {
-      delete usuario.nomeExibicao; // para apagar o campo caso não for
+        // Se for anônimo for SIM, cria nomeExibicao com as iniciais
+    if (perfil === "doador_pf" || perfil === "donatario_pf") {
+      if (anonimo.value === "sim") {
+        const palavras = nome.value.trim().split(/\s+/);
+        const iniciais = palavras.map(p => p.charAt(0).toUpperCase()).join('.') + '.';
+        usuario.nomeExibicao = iniciais;
+      } else {
+        // Apenas o primeiro nome
+        usuario.nomeExibicao = nome.value.trim().split(/\s+/)[0];
+      }
+    } else if (perfil === "doador_pj" || perfil === "donatario_pj") {
+      // Nome fantasia completo
+      usuario.nomeExibicao = nomefantasia.value.trim();
     }
+
+
   }
 
   if (perfil === "voluntario") {
@@ -308,6 +319,8 @@ function cadastrar() {
   const valorEmail = email.value.trim();
   const valorCpf = form["cpf"]?.value.trim();
   const valorCnpj = form["cnpj"]?.value.trim();
+
+  
 
   let listaUsuario = JSON.parse(localStorage.getItem("listaUsuario") || "[]");
 
