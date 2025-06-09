@@ -10,7 +10,9 @@ Para o desenvolvimento de todas as funções do site foram usadas as linguagens 
 
 Responsável: Gabriel
 
-<img src="">
+<figure>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-cadastro-doador-pf.png>
+</figure>
 
 
 #### Requisito atendido
@@ -20,32 +22,19 @@ RF-01: A aplicação deve permitir o cadastro de usuários em diferentes categor
 
 #### Artefatos da funcionalidade
 
-• index.html
-
-• login.html
-
-• CadastroPF.html
-
-• CadastroPJ.html
-
-• cadastroVoluntario.html
-
-• cadastro_doador_pf.html
-
-• cadastro_doador_pj.html
-
-• CadastroPF.css
-
-• CadastroPJ.css
-
-• estilo-cadastro-pf.css
-
-• estilo-cadastro.css
-
-• styecadastro.css
-
-• script.js
-
+• index.html<br>
+• login.html<br>
+• CadastroPF.html<br>
+• CadastroPJ.html<br>
+• cadastroVoluntario.html<br>
+• cadastro_doador_pf.html<br>
+• cadastro_doador_pj.html<br>
+• CadastroPF.css<br>
+• CadastroPJ.css<br>
+• estilo-cadastro-pf.css<br>
+• estilo-cadastro.css<br>
+• styecadastro.css<br>
+• script.js<br>
 • script_cadastro.js
 
 
@@ -57,6 +46,8 @@ RF-01: A aplicação deve permitir o cadastro de usuários em diferentes categor
 
 A tela de cadastro de um usuário é acessada através da [página principal](URL index). Por meio da opção "Acessar Conta", localizada na barra de navegação, basta selecionar na parte direita da tela o tipo de doador a ser cadastrado: civil (pessoa física) ou pessoa jurídica (instituição).
 
+Caminho: Index > Acessar Conta > Tela de Cadastro
+
 <hr>
 
 
@@ -64,7 +55,7 @@ A tela de cadastro de um usuário é acessada através da [página principal](UR
 
 Responsável: Gabriel
 
-<img src="">
+<img src=>
 
 
 #### Requisito atendido
@@ -78,18 +69,17 @@ RF-?
 
 #### Artefatos da funcionalidade
 
-• index.html
-
-• login.html
-
-• login.css
-
-• script_login.js
+• index.html<br>
+• login.html<br>
+• login.css<br>
+• script_login.js<br>
 
 
 #### Instruções de acesso
 
 A tela de login é acessada através da página principal, por meio da opção "Acessar Conta", localizada na barra de navegação. Após esse direcionamento, basta que o usuário insira credenciais (email, CPF ou CNPJ e senha) válidas.
+
+Caminho: Index > Acessar Conta
 
 <hr>
 
@@ -114,6 +104,31 @@ RF-?
 #### Instruções de acesso
 
 A opção de recuperação de senha é acessada através da página de login, acessando o link que fica abaixo do espaço de inserção das credenciais.
+
+<hr>
+
+### Entrar em Contato
+
+Responsável: Gabriel
+
+<img src="">
+
+
+#### Requisito atendido
+
+RF-?
+
+
+#### Artefatos da funcionalidade
+
+• login.html<br>
+• contato.html (ATENÇÃO: correto?)
+
+
+#### Instruções de acesso
+
+[Texto explicando como acessar]
+
 
 <hr>
 
@@ -205,60 +220,101 @@ RF-?
 
 Responsável: Ana
 
-Permite que um usuário do tipo doador insira uma doação sob sua responsabilidade na plataforma a fim de que algum donatário se interesse por ela.
+Permite que um usuário do tipo doador insira uma doação sob sua responsabilidade na plataforma a fim de que algum donatário se interesse por ela. Não deve ser possível que nenhum dos campos marcados como obrigatórios sejam deixados em branco, assim como não deve ser permitido o cadastro de uma doação com data expirada.
 
-<img src="">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/cadastrar-doacao.png>
 
 
 #### Requisito atendido
 
-RF-?
+RF-03: A aplicação deve permitir a criação de um post para a doação de alimentos, onde os doadores possam fornecer informações detalhadas, como: tipo de alimento, data de validade, quantidade e local de retirada dos alimentos;
 
 
 #### Estrutura de dados
 
-<!-- print local storage -->
+!! print local storage da doação !!
 
 
 #### Artefatos da funcionalidade
 
-• 
+• cadastrar_doacao.html<br>
+• estilo.css<br>
+• script-cadastrar-docacao.js
+
 
 #### Instruções de acesso
 
 Após logar como um doador e acessar o menu "Doador" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Cadastrar Doação", que permite acesso ao formulário.
 
 
+Caminho: Login > Doador > Minha Conta > Cadastrar Doação
+
 
 <hr>
 
-### Disponibilizar Doação 
+### Visualizar Doações Cadastradas
 
 Responsável: Ana
 
-Permite que o doador visualize novamente os dados inseridos no cadastro da doação a fim de verificar e corrigir, se necessário, antes de disponibilizar aos donatários.
+Permite que um usuário do tipo doador visualize todas as doações ativas ou concluídas cadastradas por ele, juntamente com as opções de interação com cada uma delas. Caso não haja ainda nenhuma doação ativa ou concluída, deve ser exibida uma mensagem instrucional do processo de cadastro de doação.
 
-<img src="">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-doacoes-cadastradas.png>
 
 
 #### Requisito atendido
 
-RF-?
-
-
-#### Estrutura de dados (caso haja)
-
-Há mudança dos valores das propriedades do objeto doação caso haja inserção de novo valor num dos campos do modal de revisão.
+RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
 
 
 #### Artefatos da funcionalidade
 
-• [arquivo produzido]
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Depois de logado como um user doador, basta acessar o atalho "Doaçõs Cadastradas" na barra de navegação para visualizar essa tela. Outro possivel caminho é através do menu "Minha Conta", que fornece um botão para acessar a tela de doações cadastradas.
+
+
+Caminho: Login > Docações Cadastradas // Login > Doador > Doações Cadastradas
+
+
+<hr>
+
+### Visualizar, Corrigir e Disponibilizar Doação
+
+Responsável: Ana
+
+Permite que o doador visualize novamente os dados inseridos no cadastro da doação a fim de verificar e corrigir, se necessário, antes de disponibilizar aos donatários. Não é obrigatório que seja preenchido nenhum campo, porém a validade, se for modificada, não pode ser anterior à data atual.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-disponibilizar-doacao.png>
+
+
+#### Requisito atendido
+
+RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
+
+
+#### Estrutura de dados (caso haja)
+
+!! Há mudança dos valores das propriedades do objeto doação caso haja inserção de novo valor num dos campos do modal de revisão. !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
 
 
 #### Instruções de acesso
 
 Após o login como usuário tipo doador, um atalho na barra de navegação intitulado "Doações Cadastradas" permite acesso rápido à lista de doações inseridas pelo usuário na plataforma. Ao localizar alguma doação cujo status é "Aguardando disponibilização do doador" (ATENÇÃO: CONFERIR), existirá um botão de interação "Disponibilizar", que abrirá o modal com os dados cadastrados e campos de alteração.
+
+
+Caminho: Login > Doações Cadastradas > Disponibilizar
 
 
 <hr>
@@ -267,19 +323,301 @@ Após o login como usuário tipo doador, um atalho na barra de navegação intit
 
 Responsável: Ana
 
-Permite que o doador retire uma doação cadastrada por ele da plataforma, desde que não haja ainda um donatário para recebê-la.
+Permite que o doador retire uma doação cadastrada por ele da plataforma, desde que não haja ainda um donatário para recebê-la e mediante justificativa obrigatória.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-excluir-doacao.png>
+
+
+#### Requisito atendido
+
+RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
+
+
+#### Estrutura de dados (caso haja)
+
+!! Criação da justExclusao e mudança da situação e do status da doação !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Após acessar a lista das doações que cadastrou no site, em qualquer doação que ainda não tiver sido direcionada a um donatário, haverá, ao lado das opções "Disponibilizar" ou "Ver Solicitações" o botão "Excluir". Quando acionado, ele abrirá o modal em que será, obrigatoriamente, colhida a justificativa do doador para a exclusão da doação.
+
+Caminho: Login > Doações Cadastradas > Excluir
+
+
+<hr>
+
+### Visualizar, Recusar e Aceitar Solicitações
+
+Responsável: Ana
+
+Permite que o doador veja se e quais foram os donatários que se interessam em receber uma doação cadastrada por ele. Ao recusar um pedido ele deve ser eliminado da lista e, ao aceitar algum, os demais devem ganhar a situação de recusado automaticamente.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telas-solicitacoes-recebidas.png>
+
+
+#### Requisito atendido
+
+RF-06: A aplicação deve permitir que o doador confirme a solicitação de doação realizada por um donatário.
+
+
+### Estrutura de dados
+
+!! Mudanças no situacaoPedido, no status e no valor do donatário da doação !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Ao localizar, na tela das doações cadastradas, uma doação cujo status é "Disponível para Solicitações", o doador poderá ver a relação dos pedidos daquela doação através do botão "Ver Solicitações".
+
+Caminho: Login > Doações Cadastradas > Ver Solicitações
+
+
+<hr>
+
+<!-- !! ATENÇÃO: Gerar código de segurança da doação é funcionalidade a inserir separadamente? !! -->
+
+### Visualizar as Informações Para Contato
+
+Responsável: Ana
+
+Para que seja possível que o doador entre em contato com o donatário para combinar a logística da entrega, é necessário que visualize dados considerados sensíveis no cadastro, como nome completo, endereço, email e telefones de contato. Nesse processo também é gerado um código de segurança para a logística da doação, permitindo que os envolvidos confirmem novamente suas identidades e conhecimentos do processo de doação da ReAlimentar.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-instrucoes-entrega.png>
+
+
+#### Requisito atendido
+
+RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário;<br>
+RF-14: A aplicação deve permitir que o doador entregue a doação.
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Após logado e possuir uma doação cujo donatário já foi aceito pelo doador, é possível localizar o botão "Mais Opções" na tela das doações cadastradas e, a partir dele, acessar o modal das instruções de entrega pelo botão "Instruções".
+
+Caminho: Login > Doações Cadastradas > Mais Opções > Instruções
+
+
+<hr>
+
+### Solicitar Voluntário
+
+Responsável: Ana
+
+Caso o doador e o donatário não consigam estabelecer sozinhos a logística de entrega ou retirada da doação, é possível que o doador solicite a mediação de um voluntário para a conclusão do processo.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-solicitacao-aceita.png>
+
+
+#### Requisito atendido
+
+RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
+
+
+#### Estrutura de dados (caso haja)
+
+!! Mudança do valor da propriedade voluntário de false para true !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Na tela das doações cadastradas, a opção "Solicitar Voluntário" se encontrará no modal aberto pelo botão "Mais Opções" de uma doação com status "Aguardando entrega ou retirada".
+
+Caminho: Login > Doações Cadastradas > Mais Opções > Solicitar Voluntário
+
+
+<hr>
+
+### Cancelar Solicitação de Voluntário
+
+Responsável: Ana
+
+Enquanto um voluntário ainda não se comprometeu com a logística da doação, é possível que o doador retire o pedido de busca por um voluntário caso chegue a um acordo com o donatário sobre a conclusão do processo.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-instrucoes-entrega.png>
+
+
+#### Requisito atendido
+
+RF-14: A aplicação deve permitir que o doador entregue a doação.
+
+
+#### Estrutura de dados (caso haja)
+
+!! Retorno do valor voluntário de true para false novamente // Deleta a propriedade de confirmação do voluntário (?) !!
+
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Dentro das instruções de entrega é possível visualizar os dados do donatário e do voluntário, se tiver sido solicitado. Caso um voluntário ainda não tiver sido determinado, uma mensagem informativa é exibida e, abaixo dela, é possível interagir com o botão que retira o pedido de busca por um voluntário.
+
+Caminho: Login > Doações Cadastradas > Mais Opções > Instruções > Retirar pedido de voluntário
+
+
+<hr>
+
+### Reportar um Problema
+
+Responsável: Ana
+
+Caso o doador esteja enfrentando algum problema que impeça ou dificulte a realização da doação, é possível registrar uma notificação à ReAlimentar informando a situação. Basta que seja selecionada a natureza do problema enfrentado e preenchido o campo do detalhamento da situação com as informações necessárias à resolução
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-reportar-problema.png>
+
+
+#### Requisito atendido
+
+RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário;<br>
+RF-14	A aplicação deve permitir que o doador entregue a doação.
+
+
+#### Estrutura de dados
+
+!! criação da lista problemasReportados !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Após logado e possuir uma doação cujo donatário já foi aceito pelo doador, é possível informar alguma dificuldade enfrentada com os demais envolvidos ou com a própria plataforma aos responsáveis por ela através do botão "Reportar Problema".
+
+Caminho: Login > Doações Cadastradas > Reportar Problema
+
+
+<hr>
+
+### Confirmar Entrega da Doação
+
+Responsável: Ana
+
+Permite que o doador confirme a conclusão da sua participação do processo de doação após fazer a entrega ou depois da retirada pelo donatário ou voluntário. Ao confirmar a entrega da doação, é verificada a confirmação dos demais envolvidos para atualizar o status e a situação daquele pedido. Caso a confirmação do doador seja a última, o pedido ganha status de doação finalizada e sua situação junto à plataforma é concluída. Caso ainda faltem as confirmações do donatário e/ou do voluntário (se ele existir no processo), a situação da doação segue como ativa e ela ganha o status de "Aguardando confirmação do donatário" (caso não haja voluntario no processo) ou "Aguardando demais confirmações" (caso haja voluntário no processo).
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-confirmar-entrega.png>
+
+
+#### Requisitos atendidos
+
+RF-08: A aplicação deve permitir que o voluntário confirme a finalização da entrega;<br>
+RF-14: A aplicação deve permitir que o doador entregue a doação.
+
+
+#### Estrutura de dados (caso haja)
+
+!! Mudança dos status, da situação e dos valores de confirmação !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js
+
+
+#### Instruções de acesso
+
+Dentro do modal "Mais opções" é possível localizar o botão "Confirmar doação" ao visualizar um resumo do perfil do donatário escolhido para receber aquela doação. Esse modal é acessado numa doação de status "Aguardando entrega ou retirada" na tela de doações cadastradas.
+
+Caminho: Login > Doações Cadastradas > Mais Opções > Confirmar Entrega
+
+
+<hr>
+
+### Avaliar Doação
+
+Responsável: Gabriel
+
+Permite que o doador avalie os demais envolvidos no processo da doação com uma nota de 0 a 5 (ATENÇÃO: 0 ou 1?) (obrigatória) e um comentário (opcional). Quando a avaliação é feita, os dados são armazenados numa lista "nomeLista" no local storage.
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-avaliar-doacao.png>
+
+
+#### Requisito atendido
+
+RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
+
+
+#### Estrutura de dados (caso haja)
+
+!! local storage armazenando os dados !!
+
+
+#### Artefatos da funcionalidade
+
+• doacoes_cadastradas.html<br>
+• estilo-doacoes-cadastradas.css<br>
+• script-cadastrar-docacao.js<br>
+• avaliacao.js
+
+
+#### Instruções de acesso
+
+Quando uma doação recebe o status de doação finalizada, ou seja, quando possui a confirmação de entrega de todos os envolvidos, é liberada a opção de avaliação diretamente da tela de doações cadastradas.
+
+Caminho: Login > Doações Cadastradas > Avaliar
+
+
+<hr>
+
+### Imprimir Comprovante da Doação
+
+Responsável: Gabriel
+
+Quando uma doação tem sua entrega confirmada pelo doador, deve ser possível que ele faça a impressão de um comprovante contendo os dados daquela doação.
 
 <img src="">
 
 
 #### Requisito atendido
 
-RF-?
+RF-09: A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
 
 
 #### Estrutura de dados (caso haja)
 
-<!-- Criação da justExclusao, etc-->
+
 
 
 #### Artefatos da funcionalidade
@@ -289,8 +627,42 @@ RF-?
 
 #### Instruções de acesso
 
-Após acessar a lista das doações que cadastrou no site, em qualquer doação que ainda não tiver sido direcionada a um donatário, haverá, ao lado das opções "Disponibilizar" ou "Ver Solicitações" o botão "Excluir". Quando acionado, ele abrirá o modal em que será, obrigatoriamente, colhida a justificativa do doador para a exclusão da doação.
+Possuindo uma doação com a confirmação de entrega do doador realizada, na tela das doações cadastradas, é possível acessar um documento para impressão que reúne as informações daquela determinada doação clicando no botão "Gerar Comprovante".
 
+Caminho: Login > Doações Cadastradas > Gerar Comprovante
+
+
+<hr>
+
+### Gerar ERelatório das Doações
+
+Responsável: Gabriel
+
+É possível que o doador acesse um consolidado de informações das doações inseridas por ele na plataforma a fim de viabilizar análises externas.
+
+<img src="">
+
+
+#### Requisito atendido
+
+RF-09: A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
+
+
+#### Estrutura de dados (caso haja)
+
+
+
+
+#### Artefatos da funcionalidade
+
+• [arquivo produzido]
+
+
+#### Instruções de acesso
+
+Nas opções principais da conta do doador, na tela "Minha Conta", é possível interagir com o botão "Gerar Relatório", que abre a impressão de um documento que reúne as informações das doações inseridas por aquele doador no site.
+
+Caminho: Login > Doador > Gerar Relatório
 
 
 <!-- MODELO -->
