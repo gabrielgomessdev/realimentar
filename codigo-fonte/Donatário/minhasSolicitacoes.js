@@ -73,11 +73,13 @@
             case 'retirada':
                 return `
                     <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalEntrega_${indexDoacao}">Instruções de entrega</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="solicitarVoluntario(${indexDoacao})">Solicitar voluntário</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#modalVoluntario_${indexDoacao}">Solicitar voluntário</button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="confirmarRecebimento('${tituloDoacao}')">Confirmar recebimento</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="cancelarSolicitacao('${tituloDoacao}')">Cancelar solicitação</button>
-                    ${gerarModalEntrega(indexDoacao)}
-                `;
+                    <button type="button" class="btn btn-danger btn-sm" onclick="cancelarSolicitacao('${tituloDoacao}')">Cancelar solicitação</button>
+        ${gerarModalEntrega(indexDoacao)}
+        ${gerarModalVoluntario(indexDoacao)}
+    `;
+
             case 'finalizada':
     return `
         <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalComprovante_${indexDoacao}">Comprovante de entrega</button>
@@ -90,6 +92,32 @@
                 return '';
         }
     }
+function gerarModalVoluntario(indexDoacao) {
+    return `
+    <div class="modal fade" id="modalVoluntario_${indexDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalVoluntarioLabel_${indexDoacao}" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header bg-info text-white">
+            <h5 class="modal-title" id="modalVoluntarioLabel_${indexDoacao}">Solicitar voluntário</h5>
+            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Fechar">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Um voluntário pode ajudar você a receber esta doação entregando-a no seu endereço. 
+              Ao solicitar, a ReAlimentar irá tentar localizar alguém disponível para mediar a entrega.
+            </p>
+            <p class="text-muted small">Assim que um voluntário aceitar, você poderá visualizar os dados para contato.</p>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="solicitarVoluntario(${indexDoacao})">Solicitar voluntário</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
 
     function gerarModalEntrega(indexDoacao) {
         const doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
@@ -328,3 +356,18 @@
         alert('Problema reportado com sucesso!');
         $(`#modalProblema_${indexDoacao}`).modal('hide');
     }
+    function solicitarVoluntario(indexDoacao) {
+    let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+
+    if (doacoes[indexDoacao].voluntario === false) {
+        doacoes[indexDoacao].voluntario = true;
+        doacoes[indexDoacao].confirmacaoVoluntario = false;
+        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+        alert('Voluntário solicitado com sucesso! Aguarde um entregador aceitar o pedido.');
+    } else {
+        alert('Um voluntário já foi solicitado para essa doação.');
+    }
+
+    $(`#modalVoluntario_${indexDoacao}`).modal('hide');
+    location.reload();
+}
