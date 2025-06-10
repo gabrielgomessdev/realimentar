@@ -232,7 +232,7 @@ RF-03: A aplicação deve permitir a criação de um post para a doação de ali
 
 #### Estrutura de dados
 
-!! print local storage da doação !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -299,7 +299,7 @@ RF-04: A aplicação deve oferecer uma visualização dos posts de doação disp
 
 #### Estrutura de dados (caso haja)
 
-!! Há mudança dos valores das propriedades do objeto doação caso haja inserção de novo valor num dos campos do modal de revisão. !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_disponibilizada_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -335,7 +335,7 @@ RF-04: A aplicação deve oferecer uma visualização dos posts de doação disp
 
 #### Estrutura de dados (caso haja)
 
-!! Criação da justExclusao e mudança da situação e do status da doação !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_excluida_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -370,7 +370,7 @@ RF-06: A aplicação deve permitir que o doador confirme a solicitação de doa�
 
 ### Estrutura de dados
 
-!! Mudanças no situacaoPedido, no status e no valor do donatário da doação !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_pedido_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -438,7 +438,7 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 
 #### Estrutura de dados (caso haja)
 
-!! Mudança do valor da propriedade voluntário de false para true !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/voluntario_doacao_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -473,7 +473,7 @@ RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados (caso haja)
 
-!! Retorno do valor voluntário de true para false novamente // Deleta a propriedade de confirmação do voluntário (?) !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/semvoluntario_doacao_localstorage.png>
 
 
 
@@ -510,7 +510,7 @@ RF-14	A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados
 
-!! criação da lista problemasReportados !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/relatarproblema_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -546,7 +546,7 @@ RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados (caso haja)
 
-!! Mudança dos status, da situação e dos valores de confirmação !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/confirmacaodoacao_localstorage.png>
 
 
 #### Artefatos da funcionalidade
@@ -581,7 +581,7 @@ RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Estrutura de dados (caso haja)
 
-!! local storage armazenando os dados !!
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/avaliacao_localstorage.png>
 
 
 #### Artefatos da funcionalidade
