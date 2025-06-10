@@ -19,7 +19,6 @@ Responsável: Gabriel
 
 RF-01: A aplicação deve permitir o cadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários.
 
-
 #### Artefatos da funcionalidade
 
 • index.html<br>
@@ -55,12 +54,12 @@ Caminho: Index > Acessar Conta > Tela de Cadastro
 
 Responsável: Gabriel
 
-<img src=>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_login.png>
 
 
 #### Requisito atendido
 
-RF-?
+RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
 
 
 #### Estrutura de dados
@@ -88,12 +87,12 @@ Caminho: Index > Acessar Conta
 
 Responsável: Gabriel
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_esquecisenha.png">
 
 
 #### Requisito atendido
 
-RF-?
+RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
 
 
 #### Artefatos da funcionalidade
@@ -111,23 +110,23 @@ A opção de recuperação de senha é acessada através da página de login, ac
 
 Responsável: Gabriel
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_contato.png">
 
 
 #### Requisito atendido
 
-RF-?
+RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
 
 
 #### Artefatos da funcionalidade
 
 • login.html<br>
-• contato.html (ATENÇÃO: correto?)
+• contato.html
 
 
 #### Instruções de acesso
 
-[Texto explicando como acessar]
+A página de conatato pode ser acessada em qualquer perfil ao clicar em "Contato" no menu principal.
 
 
 <hr>
@@ -137,12 +136,12 @@ RF-?
 
 Responsável: Gabriel
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_alterarcadastro.png">
 
 
 #### Requisito atendido
 
-RF-?
+RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
 
 
 #### Estrutura de dados (?)
@@ -151,6 +150,7 @@ RF-?
 
 #### Artefatos da funcionalidade
 
+• minhaconta.html
 
 
 #### Instruções de acesso
@@ -164,12 +164,12 @@ O modal que permite a edição do cadastro do usuário é acessada através do b
 
 Responsável: Gabriel
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_depoimento.png">
 
 
 #### Requisito atendido
 
-RF-?
+RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
 
 
 #### Estrutura de dados
@@ -178,11 +178,11 @@ RF-?
 
 #### Artefatos da funcionalidade
 
-
+• minhaconta.html
 
 #### Instruções de acesso
 
-
+O modal que permite a realização de um depoimento é acessada através do botão "Realizar depoimento" na tela "Minha Conta" do usuário logado.
 
 
 <hr>
@@ -191,12 +191,12 @@ RF-?
 
 Responsável: Gabriel
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_solicitarexclusao.png">
 
 
 #### Requisito atendido
 
-RF-?
+RNF-05: A aplicação deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo a privacidade e o tratamento seguro das informações dos usuários.
 
 
 #### Estrutura de dados (?)
@@ -205,11 +205,11 @@ RF-?
 
 #### Artefatos da funcionalidade
 
-
+• minhaconta.html
 
 #### Instruções de acesso
 
-
+O modal que permite a solicitação de exclusão de conta é acessada através do botão "Solicitar exclusão de conta" na tela "Minha Conta" do usuário logado.
 
 <hr>
 
@@ -569,7 +569,7 @@ Caminho: Login > Doações Cadastradas > Mais Opções > Confirmar Entrega
 
 Responsável: Gabriel
 
-Permite que o doador avalie os demais envolvidos no processo da doação com uma nota de 0 a 5 (ATENÇÃO: 0 ou 1?) (obrigatória) e um comentário (opcional). Quando a avaliação é feita, os dados são armazenados numa lista "nomeLista" no local storage.
+Permite que o doador avalie os demais envolvidos no processo da doação com uma nota de 1 a 5 (obrigatória) e um comentário (opcional). Quando a avaliação é feita, os dados são armazenados numa lista "nomeLista" no local storage.
 
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela-avaliar-doacao.png>
 
@@ -607,7 +607,8 @@ Responsável: Gabriel
 
 Quando uma doação tem sua entrega confirmada pelo doador, deve ser possível que ele faça a impressão de um comprovante contendo os dados daquela doação.
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_botaocomprovante.png">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_relatorio.png">
 
 
 #### Requisito atendido
@@ -622,6 +623,7 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Artefatos da funcionalidade
 
+• doacoes_cadastradas.html
 • [arquivo produzido]
 
 
@@ -634,13 +636,14 @@ Caminho: Login > Doações Cadastradas > Gerar Comprovante
 
 <hr>
 
-### Gerar ERelatório das Doações
+### Gerar Relatório das Doações
 
 Responsável: Gabriel
 
 É possível que o doador acesse um consolidado de informações das doações inseridas por ele na plataforma a fim de viabilizar análises externas.
 
-<img src="">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_gerar-relatorio.png">
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_comprovante.png">
 
 
 #### Requisito atendido
@@ -655,6 +658,7 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Artefatos da funcionalidade
 
+• minhaconta.html
 • [arquivo produzido]
 
 
