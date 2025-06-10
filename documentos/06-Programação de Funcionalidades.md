@@ -989,7 +989,10 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+
+
+Caminho: Login > Voluntário > Minha Conta > Doações para transporte
 
 
 ### Confirmação da entrega realizada
@@ -1019,7 +1022,10 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+
+
+Caminho: Login > Voluntário > Minha Conta > Entregas pendentes
 
 
 ### Geração de relatório/comprovante de entrega
@@ -1050,7 +1056,10 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+
+
+Caminho: Login > Voluntário > Minha Conta > Doações entregues
 
 
 ### Exibição de instruções de entrega
@@ -1084,8 +1093,11 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
 
+
+Caminho: Login > Voluntário > Minha Conta > Doações para transporte
+Caminho: Login > Voluntário > Minha Conta > Entregas pendentes
 
 ### Avaliação de usuários envolvidos no processo de doação
 Responsável: Karolainy
@@ -1115,7 +1127,10 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+
+
+Caminho: Login > Voluntário > Minha Conta > Doações entregues
 
 
 ### Relato de possíveis problemas ocorridos no processo
@@ -1146,7 +1161,10 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+
+
+Caminho: Login > Voluntário > Minha Conta > Doações entregues
 
 
 > **Links Úteis**:
