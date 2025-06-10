@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="cssVoluntario/doaçõesentregues.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <script defer src="script/avaliacao.js"></script>
+  <script defer src="/codigo-fonte/doador/script/avaliacao.js"></script>
 
 </head>
 
@@ -168,9 +168,18 @@
             <div id="popup-comprovante-${index}" class="popup-overlay">
               <div class="popup-conteudo">
                 <a href="#" class="fechar" onclick="fecharPopup('popup-comprovante-${index}')">&times;</a>
-                <h2>Entrega Finalizada</h2>
+                <h2>Comprovante de entrega</h2>
+                <br>
+                <h6>Titulo da doação: ${doacoes.titulo}</h6>
+                <p>Doação disponibillizada por: ${infosDoador.nomeUser}</p>
                 <p>Entrega realizada por: ${infosVoluntario.nomeUser}</p>
                 <p>Entrega recebida por: ${infosDonatario.nomeUser}</p>
+                <br>
+                <h6>Doação retirada em:</h6>
+                <p>${doacoes.cidadeOrigem}, ${infosDoador.ufUser}, Bairro ${infosDoador.bairroUser}, ${infosDoador.logradouroUser}, n${infosDoador.numeroendUser}</p>
+                <br>
+                <h6>Doação entregue em:</h6>
+                <p>${infosDonatario.cidadeUser}, ${infosDonatario.ufUser}, Bairro ${infosDonatario.bairroUser}, ${infosDonatario.logradouroUser}, n${infosDonatario.numeroendUser}</p>
               </div>
             </div>
             <button class="button" data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
