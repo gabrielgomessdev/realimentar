@@ -666,6 +666,8 @@ Caminho: Login > Doador > Gerar Relatório
 
 <hr>
 
+## Funcionalidades do Donatário
+
 ### Doações Disponíveis
 
 Responsável: Igor
@@ -845,8 +847,8 @@ Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação 
 
 #### Artefatos da funcionalidade
 
-• MinhasSolicitacoes.html
-• minhasSolicitacoes.js
+• MinhasSolicitacoes.html<br>
+• minhasSolicitacoes.js<br>
 • minhassolicitacoes.css
 
 
@@ -857,28 +859,34 @@ aparecerá um card com status de aguardando entrega ou retirada, com o botão co
 Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações.
 <hr>
 
-### Título da Funcionalidade
+### Relatar um problema e avaliar
 
-Responsável: [nome]
+Responsável: Caio
 
-<img src=link da foto aqui>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20comprovante%20de%20entrega%2011.png>
 
 
 #### Requisito atendido
 
-RF-?
+RF-12	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.	
 
 
 
 #### Artefatos da funcionalidade
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+• MinhasSolicitacoes.html<br>
+• minhasSolicitacoes.js<br>
+• minhassolicitacoes.css
 
 #### Estrutura de Dados
 [Caso exista estrutura de dados, adicione aqui]
 
 #### Instruções de acesso
 
-[Adicione as orientações de acesso à funcionalidade]
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doações Dísponíveis, clicar na doação que deseja e solcitá-la, na aba de minhas solicitações após a aprovação pelo doador
+aparecerá um card com status de aguardando entrega ou retirada, após confirmar o recebimento, aparecerá o botão relatar um problema<br>
+
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações > aguarde o aceite do doador > confirme o recebimento > relatar um problema / avaliar.
 
 
 
