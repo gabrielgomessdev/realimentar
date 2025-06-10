@@ -329,6 +329,6 @@ Exibe uma caixa de texto para relatar problemas encontrados durante a logistica 
 ### Tela "Doações Entregues" Avaliação 
 Exibe uma tela para avaliar os outros usuários envolvidos na doação dentro da tela de "Doações Entregues",
 <figure> 
-  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Relatar%20problema%20voluntario.png>
-    <figcaption>Figura 43 - Relatar problemas voluntário
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Avalia%C3%A7%C3%A3o%20voluntario.png>
+    <figcaption>Figura 43 - Avaliação voluntário
 </figure>
