@@ -664,6 +664,223 @@ Nas opções principais da conta do doador, na tela "Minha Conta", é possível 
 
 Caminho: Login > Doador > Gerar Relatório
 
+<hr>
+
+### Doações Disponíveis
+
+Responsável: Igor
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Doa%C3%A7%C3%B5es%20Dispon%C3%ADveis%203.png>
+
+
+#### Requisito atendido
+
+
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
+
+
+#### Estrutura de dados (caso haja)
+
+
+
+
+#### Artefatos da funcionalidade
+
+• doacoesdisp.html<br>
+• doacoesdisp.css<br>
+• doacoesdisp.js<br>
+• filtro.js
+
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de  Doações Dísponíveis. <br>
+Caminho: Login > aba de Doações > Doações Disponíveis.
+
+<hr>
+
+### Solicitar uma doação
+
+Responsável: Igor
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Solicitar%204.png>
+
+
+#### Requisito atendido
+
+RF-05	A aplicação deve permitir que o donatário faça a solicitação de uma doação com base nos posts disponíveis.
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
+
+
+#### Artefatos da funcionalidade
+
+• doacoesdisp.html<br>
+• doacoesdisp.css<br>
+• doacoesdisp.js<br>
+• filtro.js
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de  Doações Dísponíveis e clicar na doação que deseja e solcitá-la. <br>
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > após ler o conteúdo da doação e o termo de aceite clicar no botão solicitar doação.
+
+<hr>
+
+### Filtro das Doações
+
+Responsável: Igor
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20filtro%20categoria%2013.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20filtro%20localidade%2014.png>
+
+
+#### Requisito atendido
+
+RF-11	A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
+
+
+#### Artefatos da funcionalidade
+
+• doacoesdisp.html<br>
+• doacoesdisp.css<br>
+• doacoesdisp.js<br>
+• filtro.js
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de  Doações Dísponíveis, ao clicar no botão de mostrar filtro, exibe os filtros. <br>
+Caminho: Login > aba de Doações > Doações Disponíveis > Mostrar Filtros > Filtrar.
+
+
+<!-- MODELO -->
+<hr>
+
+### Coleta de doações
+
+Responsável: Caio
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Instru%C3%A7%C3%B5es%20de%20Entrega%207.png>
+
+
+#### Requisito atendido
+
+RF-13	A aplicação deve permitir que o donatário realize a coleta da doação.
+
+
+
+
+#### Artefatos da funcionalidade
+
+• MinhasSolicitacoes.html
+• minhasSolicitacoes.js
+• minhassolicitacoes.css
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doações Dísponíveis, clicar na doação que deseja e solcitá-la, na aba de minhas solicitações após a aprovação pelo doador
+aparecerá um card com status de aguardando entrega ou retirada, com o botão contendo instruções de entrega<br>
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações > aguarde o aceite do doador > intruções de entrega.
+
+<hr>
+
+### Vizualiza as doações já solicitadas.
+
+Responsável: Caio
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Minhas%20Solicita%C3%A7%C3%B5es%205.png>
+
+
+#### Requisito atendido
+
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.	
+
+
+
+
+#### Artefatos da funcionalidade
+
+• MinhasSolicitacoes.html
+• minhasSolicitacoes.js
+• minhassolicitacoes.css
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doações Dísponíveis, clicar na doação que deseja e solcitá-la, na aba de minhas solicitações após a aprovação pelo doador
+aparecerá um card com status de aguardando entrega ou retirada, com o botão contendo instruções de entrega<br>
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações.
+<hr>
+
+### Solicitar um voluntário
+
+Responsável: Igor
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Solicitar%20volunt%C3%A1rio%208.png>
+
+
+#### Requisito atendido
+
+RF-07	A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
+
+
+
+
+#### Artefatos da funcionalidade
+
+• MinhasSolicitacoes.html
+• minhasSolicitacoes.js
+• minhassolicitacoes.css
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doações Dísponíveis, clicar na doação que deseja e solcitá-la, na aba de minhas solicitações após a aprovação pelo doador
+aparecerá um card com status de aguardando entrega ou retirada, com o botão solicitar voluntário<br>
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações > aguarde o aceite do doador > botão solicitar voluntário.
+
+#### Artefatos da funcionalidade
+
+• MinhasSolicitacoes.html
+• minhasSolicitacoes.js
+• minhassolicitacoes.css
+
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doações Dísponíveis, clicar na doação que deseja e solcitá-la, na aba de minhas solicitações após a aprovação pelo doador
+aparecerá um card com status de aguardando entrega ou retirada, com o botão contendo instruções de entrega<br>
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações.
+<hr>
+
+### Título da Funcionalidade
+
+Responsável: [nome]
+
+<img src=link da foto aqui>
+
+
+#### Requisito atendido
+
+RF-?
+
+
+
+#### Artefatos da funcionalidade
+[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+#### Estrutura de Dados
+[Caso exista estrutura de dados, adicione aqui]
+
+#### Instruções de acesso
+
+[Adicione as orientações de acesso à funcionalidade]
+
+
 
 <!-- MODELO -->
 <hr>
