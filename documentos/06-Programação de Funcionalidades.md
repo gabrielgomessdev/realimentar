@@ -1051,7 +1051,48 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Estrutura de Dados
 
-[Caso exista estrutura de dados, adicione aqui]-->
+Origem dos dados:
+localStorage, chave "listaUsuario" — contém um array de objetos com informações das doações.
+{
+bairroUser: "Nossa Senhora da Glória"
+cepUser: "36242200"
+cidadeUser: "Santos Dumont"
+emailUser: "karol@gmail.com"
+logradouroUser: "Rua Maestro Patrocínio"
+nomeExibicao: "Karol"
+nomeUser: "Karol Silva"
+numeroendUser: "300"
+telefone1User: "32 98545266"
+ufUser: "MG"
+tipoUser: "doador_pf"
+}
+
+{
+bairroUser: 
+"Centro"
+cepUser: "36240183"
+cidadeUser: "Santos Dumont"
+emailUser: "jose@gmail.com"
+logradouroUser: "Rua Doutor Guilherme de Castro"
+nomeExibicao: "Jose"
+nomeUser: "Jose Silva"
+numeroendUser: "1100"
+telefone1User: "32 991784040"
+tipoUser: "donatario_pf"
+ufUser: "MG"
+}
+
+Lógica da funcionalidade:
+
+A função carregarDoacoesEntregues():
+
+•Filtra doações com status === 'Doação finalizada';
+
+•Busca informações de doador, donatário e voluntário;
+
+•Exibe os dados em um painel com botão de Comprovante de Entrega;
+
+•Exibe os detalhes da entrega (endereços, nomes, cidades) em um pop-up;
 
 
 #### Instruções de acesso
@@ -1120,7 +1161,8 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 • login.html<br>
 • doaçõesentregues.html<br>
 • doaçõesentregues.css
-
+• doaçõesentregues.css
+• avaliacao.js
 
 #### Estrutura de Dados
 
