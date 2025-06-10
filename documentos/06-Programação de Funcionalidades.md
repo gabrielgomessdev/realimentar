@@ -1129,8 +1129,60 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Estrutura de Dados
 
-[Caso exista estrutura de dados, adicione aqui]-->
+Origem dos dados:
+localStorage, chave "listaUsuario" — contém um array de objetos com informações das doações.<br>
+{<br>
+bairroUser: "Nossa Senhora da Glória"<br>
+cepUser: "36242200"<br>
+cidadeUser: "Santos Dumont"<br>
+emailUser: "karol@gmail.com"<br>
+logradouroUser: "Rua Maestro Patrocínio"<br>
+nomeExibicao: "Karol"<br>
+nomeUser: "Karol Silva"<br>
+numeroendUser: "300"<br>
+telefone1User: "32 98545266"<br>
+ufUser: "MG"<br>
+tipoUser: "doador_pf"<br>
+}<br>
 
+{<br>
+bairroUser: <br>
+"Centro"<br>
+cepUser: "36240183"<br>
+cidadeUser: "Santos Dumont"<br>
+emailUser: "jose@gmail.com"<br>
+logradouroUser: "Rua Doutor Guilherme de Castro"<br>
+nomeExibicao: "Jose"<br>
+nomeUser: "Jose Silva"<br>
+numeroendUser: "1100"<br>
+telefone1User: "32 991784040"<br>
+tipoUser: "donatario_pf"<br>
+ufUser: "MG"<br>
+}<br>
+
+Tela "Entregas pendentes"
+Lógica da funcionalidade:
+carregarEntregas()
+
+•Filtra doacoes.voluntario === cpfVoluntarioLogado;
+
+•Busca doações que tem o cpf do voluntário logado vinculado a doação;
+
+•Exibe os dados em um painel com botão de instruções de entrega e de confirmar entrega;
+
+•Exibe as instruções da entrega (endereços, nomes, cidades, etc) em um pop-up;
+
+Tela "Doações para transporte"
+Lógica da funcionalidade:
+carregarDoacoes()
+
+•Filtra doacoes.voluntario === true;
+
+•Busca doações que solicitam voluntário;
+
+•Exibe os dados em um painel com botão de instruções de entrega e de aceitar a doação para transportar;
+
+•Exibe as instruções da entrega (endereços, nomes, cidades, etc) em um pop-up;
 
 #### Instruções de acesso
 
