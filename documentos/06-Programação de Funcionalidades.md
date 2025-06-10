@@ -701,16 +701,16 @@ RF-?
 
 <!--Implementação da aplicação descritas por meio dos requisitos codificados. 
 
-[Utilize a estrutura abaixo para cada funcionalidade entregue na etapa]
+## Funcionalidades do Voluntário
 
-### Título da funcionalidade
+### Exibição de doações que necessitam de transporte
 
 [Adicione imagem da funcionalidade/tela]
 
 
-#### Requisito atendido
+#### RF-07
 
-[RF-X: adicione a descrição do requisito atendido]
+RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
 
 
 #### Artefatos da funcionalidade
@@ -728,11 +728,142 @@ RF-?
 [Adicione as orientações de acesso à funcionalidade]
 
 
-#### Responsável
+#### Karolainy
 
-[Adicione nome do responsável pelo desenvolvimento da funcionalidade]
+### Confirmação da entrega realizada
+
+[Adicione imagem da funcionalidade/tela]
 
 
+#### RF-08
+
+RF-08: A aplicação deve permitir que o voluntário confirme a finalização da entrega.
+
+
+#### Artefatos da funcionalidade
+
+[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+
+#### Estrutura de Dados
+
+[Caso exista estrutura de dados, adicione aqui]-->
+
+
+#### Instruções de acesso
+
+[Adicione as orientações de acesso à funcionalidade]
+
+
+#### Henrique
+
+### Geração de relatório/comprovante de entrega
+
+[Adicione imagem da funcionalidade/tela]
+
+
+#### RF-09
+
+RF-09: A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
+
+
+#### Artefatos da funcionalidade
+
+[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+
+#### Estrutura de Dados
+
+[Caso exista estrutura de dados, adicione aqui]-->
+
+
+#### Instruções de acesso
+
+[Adicione as orientações de acesso à funcionalidade]
+
+
+#### Karolainy
+
+### Exibição de instruções de entrega
+
+[Adicione imagem da funcionalidade/tela]
+
+
+#### RF-10
+
+RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.
+
+
+#### Artefatos da funcionalidade
+
+[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+
+#### Estrutura de Dados
+
+[Caso exista estrutura de dados, adicione aqui]-->
+
+
+#### Instruções de acesso
+
+[Adicione as orientações de acesso à funcionalidade]
+
+
+#### Henrique
+
+### Avaliação de usuários envolvidos no processo de doação
+
+[Adicione imagem da funcionalidade/tela]
+
+
+#### RF-12
+
+RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
+
+
+#### Artefatos da funcionalidade
+
+[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+
+#### Estrutura de Dados
+
+[Caso exista estrutura de dados, adicione aqui]-->
+
+
+#### Instruções de acesso
+
+[Adicione as orientações de acesso à funcionalidade]
+
+
+#### Karolainy
+
+### Relato de problema ao confirmar a entrega de uma doação
+
+[Adicione imagem da funcionalidade/tela]
+
+
+#### RF-10
+
+RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.
+
+
+#### Artefatos da funcionalidade
+
+[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+
+
+#### Estrutura de Dados
+
+[Caso exista estrutura de dados, adicione aqui]-->
+
+
+#### Instruções de acesso
+
+[Adicione as orientações de acesso à funcionalidade]
+
+
+#### Henrique
 
 
 > **Links Úteis**:
