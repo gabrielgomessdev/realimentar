@@ -37,7 +37,7 @@ RF-01: A aplicação deve permitir o cadastro de usuários em diferentes categor
 
 
 #### Estrutura de dados
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/cadastro_usuarios.png>
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/cadastro_usuarios.png">
 
 
 #### Instruções de acesso
@@ -62,7 +62,7 @@ RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
 
 
 #### Estrutura de dados
-<img src= "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/fazer_login.jpeg>
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/fazer_login.jpeg">
 
 
 #### Artefatos da funcionalidade
@@ -117,7 +117,7 @@ Responsável: Gabriel
 RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
 
 ### Estrutura de dados
-<img src=https://github.comICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/fazer_contato.jpeg>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/fazer_contato.jpeg>
 
 #### Artefatos da funcionalidade
 
@@ -171,7 +171,7 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Estrutura de dados
 
-<img src= https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/realizar_depoimento.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/realizar_depoimento.png>
 
 
 #### Artefatos da funcionalidade
@@ -226,7 +226,7 @@ RF-03: A aplicação deve permitir a criação de um post para a doação de ali
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\Cadastro_nova_doacao.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/Cadastro_nova_doacao.png>
 
 
 #### Artefatos da funcionalidade
@@ -295,7 +295,7 @@ RF-04: A aplicação deve oferecer uma visualização dos posts de doação disp
 
 Caso haja alteração dos valores anteriormente inseridos, eles são sobrescritos no local storage.
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\disponibilizar_doacao.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/disponibilizar_doacao.png>
 
 
 #### Artefatos da funcionalidade
@@ -331,7 +331,7 @@ RF-04: A aplicação deve oferecer uma visualização dos posts de doação disp
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\excluir_doacao.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/excluir_doacao.png>
 
 
 #### Artefatos da funcionalidade
@@ -366,8 +366,8 @@ RF-06: A aplicação deve permitir que o doador confirme a solicitação de doa�
 
 ### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\ver_solicitacoes_recebidas.png>
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\gerenciamento_solicitacoes.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/ver_solicitacoes_recebidas.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/gerenciamento_solicitacoes.png>
 
 
 #### Artefatos da funcionalidade
@@ -435,7 +435,7 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\solicitar_voluntario.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/solicitar_voluntario.png>
 
 
 #### Artefatos da funcionalidade
@@ -470,7 +470,7 @@ RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\cancelar_voluntario.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/cancelar_voluntario.png>
 Também é deletada a propriedade "confirmacaoVoluntario".
 
 
@@ -508,7 +508,7 @@ RF-14	A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\problema_reportado.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/problema_reportado.png>
 
 
 #### Artefatos da funcionalidade
@@ -544,7 +544,7 @@ RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\confirmar_entrega.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/confirmar_entrega.png>
 
 
 #### Artefatos da funcionalidade
@@ -579,7 +579,7 @@ RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Estrutura de dados
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\avaliar_doacoes.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/avaliar_doacoes.png>
 
 
 #### Artefatos da funcionalidade
@@ -613,12 +613,6 @@ Quando uma doação tem sua entrega confirmada pelo doador, deve ser possível q
 
 RF-09: A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
 
-
-#### Estrutura de dados (caso haja)
-
-
-
-
 #### Artefatos da funcionalidade
 
 • doacoes_cadastradas.html
@@ -647,11 +641,6 @@ Responsável: Gabriel
 #### Requisito atendido
 
 RF-09: A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
-
-
-#### Estrutura de dados (caso haja)
-
-
 
 
 #### Artefatos da funcionalidade
