@@ -9,6 +9,10 @@ As páginas específicas de cada usuário terão como elementos padrão a barra 
 ## Telas iniciais
 
 ### Tela index
+Exibe a tela index da aplicação.
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/tela_index%20(2).png>
+    <figcaption>Figura 1 - Tela index
 
 ### Tela de login
 Exibe a tela de login padrão da aplicação.
