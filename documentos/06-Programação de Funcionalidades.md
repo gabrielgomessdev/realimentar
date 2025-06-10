@@ -936,8 +936,8 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 
 #### Artefatos da funcionalidade
 
-• index.html
-• login.html
+• index.html<br>
+• login.html<br>
 • doaçõesParaTransporte.html<br>
 • styletransporte.css
 
@@ -965,9 +965,9 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 
 #### Artefatos da funcionalidade
 
-• index.html
-• login.html
-• entregaspendentes.html
+• index.html<br>
+• login.html<br>
+• entregaspendentes.html<br>
 • entregaspendentes.css
 
 
@@ -994,9 +994,9 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Artefatos da funcionalidade
 
-• index.html
-• login.html
-• doaçõesentregues.html
+• index.html<br>
+• login.html<br>
+• doaçõesentregues.html<br>
 • doaçõesentregues.css
 
 
@@ -1023,11 +1023,11 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Artefatos da funcionalidade
 
-• index.html
-• login.html
-• doaçõesParaTransporte.html
-• styletransporte.css
-• entregaspendentes.html
+• index.html<br>
+• login.html<br>
+• doaçõesParaTransporte.html<br>
+• styletransporte.css<br>
+• entregaspendentes.html<br>
 • entregaspendentes.css
 
 
@@ -1055,9 +1055,9 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Artefatos da funcionalidade
 
-• index.html
-• login.html
-• doaçõesentregues.html
+• index.html<br>
+• login.html<br>
+• doaçõesentregues.html<br>
 • doaçõesentregues.css
 
 
@@ -1084,9 +1084,9 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Artefatos da funcionalidade
 
-• index.html
-• login.html
-• doaçõesentregues.html
+• index.html<br>
+• login.html<br>
+• doaçõesentregues.html<br>
 • doaçõesentregues.css
 
 
