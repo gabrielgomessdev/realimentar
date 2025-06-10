@@ -1052,35 +1052,35 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 #### Estrutura de Dados
 
 Origem dos dados:
-localStorage, chave "listaUsuario" — contém um array de objetos com informações das doações.
-{
-bairroUser: "Nossa Senhora da Glória"
-cepUser: "36242200"
-cidadeUser: "Santos Dumont"
-emailUser: "karol@gmail.com"
-logradouroUser: "Rua Maestro Patrocínio"
-nomeExibicao: "Karol"
-nomeUser: "Karol Silva"
-numeroendUser: "300"
-telefone1User: "32 98545266"
-ufUser: "MG"
-tipoUser: "doador_pf"
-}
+localStorage, chave "listaUsuario" — contém um array de objetos com informações das doações.<br>
+{<br>
+bairroUser: "Nossa Senhora da Glória"<br>
+cepUser: "36242200"<br>
+cidadeUser: "Santos Dumont"<br>
+emailUser: "karol@gmail.com"<br>
+logradouroUser: "Rua Maestro Patrocínio"<br>
+nomeExibicao: "Karol"<br>
+nomeUser: "Karol Silva"<br>
+numeroendUser: "300"<br>
+telefone1User: "32 98545266"<br>
+ufUser: "MG"<br>
+tipoUser: "doador_pf"<br>
+}<br>
 
-{
-bairroUser: 
-"Centro"
-cepUser: "36240183"
-cidadeUser: "Santos Dumont"
-emailUser: "jose@gmail.com"
-logradouroUser: "Rua Doutor Guilherme de Castro"
-nomeExibicao: "Jose"
-nomeUser: "Jose Silva"
-numeroendUser: "1100"
-telefone1User: "32 991784040"
-tipoUser: "donatario_pf"
-ufUser: "MG"
-}
+{<br>
+bairroUser: <br>
+"Centro"<br>
+cepUser: "36240183"<br>
+cidadeUser: "Santos Dumont"<br>
+emailUser: "jose@gmail.com"<br>
+logradouroUser: "Rua Doutor Guilherme de Castro"<br>
+nomeExibicao: "Jose"<br>
+nomeUser: "Jose Silva"<br>
+numeroendUser: "1100"<br>
+telefone1User: "32 991784040"<br>
+tipoUser: "donatario_pf"<br>
+ufUser: "MG"<br>
+}<br>
 
 Lógica da funcionalidade:
 
