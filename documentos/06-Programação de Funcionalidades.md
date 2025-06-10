@@ -912,39 +912,6 @@ aparecerá um card com status de aguardando entrega ou retirada, após confirmar
 Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações > aguarde o aceite do doador > confirme o recebimento > comprovante de entrega.
 
 
-
-
-
-
-<!-- MODELO -->
-<hr>
-
-### [Funcionalidade Desenvolvida]
-
-Responsável: [nome]
-
-<img src=>
-
-
-#### Requisito atendido
-
-RF-?
-
-
-#### Estrutura de dados (caso haja)
-
-
-
-
-#### Artefatos da funcionalidade
-
-• [arquivo produzido]
-
-
-#### Instruções de acesso
-
-[Texto explicando como chegar à página]
-
 ## Funcionalidades do Voluntário
 
 ### Exibição de doações que necessitam de transporte
@@ -1248,11 +1215,4 @@ Após logar como um voluntário e acessar o menu "Voluntário" na barra de naveg
 
 Caminho: Login > Voluntário > Minha Conta > Doações entregues
 
-
-
-> **Links Úteis**:
-> - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
-> - [JSON Tutorial](https://www.w3resource.com/JSON)
-> - [JSON - Introduction (W3Schools)](https://www.w3schools.com/js/js_json_intro.asp)
-> - [JSON Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/json/index.htm)
 
