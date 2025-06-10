@@ -248,7 +248,7 @@ Filtro Localidade.
 ### Telas de cadastro
 Exibe o formulário de cadastro com os campos necessários para a efetivação do registro no site.
 <figure> 
-  <img src=>
+  <img src=ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/Telas voluntário/Alterar cadastro voluntario.png>
     <figcaption>Figura 1 - Cadastro Voluntário
 </figure>
 
