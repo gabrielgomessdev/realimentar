@@ -876,7 +876,8 @@ RF-12	A aplicação deve possuir a possibilidade de feedback para avaliar as eta
 
 • MinhasSolicitacoes.html<br>
 • minhasSolicitacoes.js<br>
-• minhassolicitacoes.css
+• minhassolicitacoes.css<br>
+• avalicao.js
 
 #### Estrutura de Dados
 [Caso exista estrutura de dados, adicione aqui]
@@ -887,6 +888,40 @@ O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doa
 aparecerá um card com status de aguardando entrega ou retirada, após confirmar o recebimento, aparecerá o botão relatar um problema<br>
 
 Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações > aguarde o aceite do doador > confirme o recebimento > relatar um problema / avaliar.
+
+<hr>
+
+### Comprovante de Entrega
+
+Responsável: Igor
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20comprovente%20de%20entrega%2010.png>
+
+
+#### Requisito atendido
+
+RF-09	A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
+
+
+
+#### Artefatos da funcionalidade
+
+• MinhasSolicitacoes.html<br>
+• minhasSolicitacoes.js<br>
+• minhassolicitacoes.css
+
+#### Estrutura de Dados
+[Caso exista estrutura de dados, adicione aqui]
+
+#### Instruções de acesso
+
+O usuário, após logado no site como Donatário, tem acesso ao catálogo de Doações Dísponíveis, clicar na doação que deseja e solcitá-la, na aba de minhas solicitações após a aprovação pelo doador
+aparecerá um card com status de aguardando entrega ou retirada, após confirmar o recebimento, aparecerá o botão comprovante de entregaa<br>
+
+Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação que deseja > solicitar > aba de minhas solicitações > aguarde o aceite do doador > confirme o recebimento > comprovante de entrega.
+
+
+
 
 
 
