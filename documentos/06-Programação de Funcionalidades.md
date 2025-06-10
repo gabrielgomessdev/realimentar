@@ -955,13 +955,14 @@ RF-?
 [Texto explicando como chegar à página]
 
 
-
 ## Funcionalidades do Voluntário
 
 ### Exibição de doações que necessitam de transporte
 Responsável: Karolainy
 
-[Adicione imagem da funcionalidade/tela]
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Doa%C3%A7%C3%B5es%20para%20transporte.png>
+    <figcaption>
 
 
 #### RF-07
@@ -990,7 +991,8 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 ### Confirmação da entrega realizada
 Responsável: Henrique
 
-[Adicione imagem da funcionalidade/tela]
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/entregas%20pendentes.png>
+    <figcaption>
 
 
 #### RF-08
@@ -1019,7 +1021,9 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 ### Geração de relatório/comprovante de entrega
 Responsável: Karolainy
 
-[Adicione imagem da funcionalidade/tela]
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/comprovante%20de%20entrega%20voluntario.png>
+    <figcaption>
 
 
 #### RF-09
@@ -1048,7 +1052,9 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 ### Exibição de instruções de entrega
 Responsável: Henrique
 
-[Adicione imagem da funcionalidade/tela]
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/instru%C3%A7%C3%B5es%20de%20entrega.png>
+    <figcaption>
 
 
 #### RF-10
@@ -1080,7 +1086,9 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 ### Avaliação de usuários envolvidos no processo de doação
 Responsável: Karolainy
 
-[Adicione imagem da funcionalidade/tela]
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Avalia%C3%A7%C3%A3o%20voluntario.png>
+    <figcaption>
 
 
 #### RF-12
@@ -1106,10 +1114,12 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 [Adicione as orientações de acesso à funcionalidade]
 
 
-### Relato de problema ao confirmar a entrega de uma doação
+### Relato de possíveis problemas ocorridos no processo
 Responsável: Henrique
 
-[Adicione imagem da funcionalidade/tela]
+<figure> 
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Relatar%20problema%20voluntario.png>
+    <figcaption>
 
 
 #### RF-10
@@ -1133,6 +1143,7 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 #### Instruções de acesso
 
 [Adicione as orientações de acesso à funcionalidade]
+
 
 > **Links Úteis**:
 > - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
