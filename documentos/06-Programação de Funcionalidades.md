@@ -37,7 +37,7 @@ RF-01: A aplicação deve permitir o cadastro de usuários em diferentes categor
 
 
 #### Estrutura de dados
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/cadastro_usuarios.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/cadastro_usuarios.png>
 
 
 #### Instruções de acesso
@@ -53,7 +53,7 @@ Caminho: Index > Acessar Conta > Tela de Cadastro
 
 Responsável: Gabriel
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_login.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_login.png>
 
 
 #### Requisito atendido
@@ -62,7 +62,7 @@ RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
 
 
 #### Estrutura de dados
-<img src= "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/fazer_login.jpeg">
+<img src= "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/fazer_login.jpeg>
 
 
 #### Artefatos da funcionalidade
@@ -86,7 +86,7 @@ Caminho: Index > Acessar Conta
 
 Responsável: Gabriel
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_esquecisenha.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_esquecisenha.png>
 
 
 #### Requisito atendido
@@ -109,7 +109,7 @@ A opção de recuperação de senha é acessada através da página de login, ac
 
 Responsável: Gabriel
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_contato.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_contato.png>
 
 
 #### Requisito atendido
@@ -117,7 +117,7 @@ Responsável: Gabriel
 RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
 
 ### Estrutura de dados
-<img src="https://github.comICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/fazer_contato.jpeg">
+<img src=https://github.comICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/documentos/img/prints-prog-funcionalidades/fazer_contato.jpeg>
 
 #### Artefatos da funcionalidade
 
@@ -137,7 +137,7 @@ A página de conatato pode ser acessada em qualquer perfil ao clicar em "Contato
 
 Responsável: Gabriel
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_alterarcadastro.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_alterarcadastro.png>
 
 
 #### Requisito atendido
@@ -161,7 +161,7 @@ O modal que permite a edição do cadastro do usuário é acessada através do b
 
 Responsável: Gabriel
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_depoimento.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_depoimento.png>
 
 
 #### Requisito atendido
@@ -189,7 +189,7 @@ O modal que permite a realização de um depoimento é acessada através do bot�
 
 Responsável: Gabriel
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_solicitarexclusao.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_solicitarexclusao.png>
 
 
 #### Requisito atendido
@@ -605,8 +605,8 @@ Responsável: Gabriel
 
 Quando uma doação tem sua entrega confirmada pelo doador, deve ser possível que ele faça a impressão de um comprovante contendo os dados daquela doação.
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_botaocomprovante.png">
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_relatorio.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_botaocomprovante.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_relatorio.png>
 
 
 #### Requisito atendido
@@ -640,8 +640,8 @@ Responsável: Gabriel
 
 É possível que o doador acesse um consolidado de informações das doações inseridas por ele na plataforma a fim de viabilizar análises externas.
 
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_gerar-relatorio.png">
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_comprovante.png">
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_gerar-relatorio.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/tela_comprovante.png>
 
 
 #### Requisito atendido
@@ -934,7 +934,7 @@ Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação 
 
 Responsável: [nome]
 
-<img src="">
+<img src=>
 
 
 #### Requisito atendido
