@@ -921,14 +921,10 @@ RF-?
 
 
 
-
-
-
-<!--Implementação da aplicação descritas por meio dos requisitos codificados. 
-
 ## Funcionalidades do Voluntário
 
 ### Exibição de doações que necessitam de transporte
+Responsável: Karolainy
 
 [Adicione imagem da funcionalidade/tela]
 
@@ -940,7 +936,10 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+• index.html
+• login.html
+• doaçõesParaTransporte.html<br>
+• styletransporte.css
 
 
 #### Estrutura de Dados
@@ -953,9 +952,8 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 [Adicione as orientações de acesso à funcionalidade]
 
 
-#### Karolainy
-
 ### Confirmação da entrega realizada
+Responsável: Henrique
 
 [Adicione imagem da funcionalidade/tela]
 
@@ -967,7 +965,10 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+• index.html
+• login.html
+• entregaspendentes.html
+• entregaspendentes.css
 
 
 #### Estrutura de Dados
@@ -980,9 +981,8 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 [Adicione as orientações de acesso à funcionalidade]
 
 
-#### Henrique
-
 ### Geração de relatório/comprovante de entrega
+Responsável: Karolainy
 
 [Adicione imagem da funcionalidade/tela]
 
@@ -994,7 +994,10 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+• index.html
+• login.html
+• doaçõesentregues.html
+• doaçõesentregues.css
 
 
 #### Estrutura de Dados
@@ -1007,9 +1010,8 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 [Adicione as orientações de acesso à funcionalidade]
 
 
-#### Karolainy
-
 ### Exibição de instruções de entrega
+Responsável: Henrique
 
 [Adicione imagem da funcionalidade/tela]
 
@@ -1021,7 +1023,13 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+• index.html
+• login.html
+• doaçõesParaTransporte.html
+• styletransporte.css
+• entregaspendentes.html
+• entregaspendentes.css
+
 
 
 #### Estrutura de Dados
@@ -1034,9 +1042,8 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 [Adicione as orientações de acesso à funcionalidade]
 
 
-#### Henrique
-
 ### Avaliação de usuários envolvidos no processo de doação
+Responsável: Karolainy
 
 [Adicione imagem da funcionalidade/tela]
 
@@ -1048,7 +1055,10 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+• index.html
+• login.html
+• doaçõesentregues.html
+• doaçõesentregues.css
 
 
 #### Estrutura de Dados
@@ -1061,9 +1071,8 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 [Adicione as orientações de acesso à funcionalidade]
 
 
-#### Karolainy
-
 ### Relato de problema ao confirmar a entrega de uma doação
+Responsável: Henrique
 
 [Adicione imagem da funcionalidade/tela]
 
@@ -1075,7 +1084,10 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+• index.html
+• login.html
+• doaçõesentregues.html
+• doaçõesentregues.css
 
 
 #### Estrutura de Dados
@@ -1086,10 +1098,6 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 #### Instruções de acesso
 
 [Adicione as orientações de acesso à funcionalidade]
-
-
-#### Henrique
-
 
 > **Links Úteis**:
 > - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
