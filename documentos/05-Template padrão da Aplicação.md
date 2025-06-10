@@ -315,7 +315,7 @@ Exibe a tela de "Doações entregues" que consiste em doações que o voluntári
 ### Tela "Doações Entregues" Comprovante
 Exibe o comprovante existente na tela de "Doações Entregues", que resume as informações pertinentes ao processo da entrega da doação 
 <figure> 
-  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/doa%C3%A7%C3%B5es%20entregues%20.png>
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/comprovante%20de%20entrega%20voluntario.png>
     <figcaption>Figura 42 - Comprovante
 </figure>
 
