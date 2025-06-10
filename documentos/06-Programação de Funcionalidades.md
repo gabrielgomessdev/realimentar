@@ -984,7 +984,8 @@ RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doa�
 
 #### Estrutura de Dados
 
-[Caso exista estrutura de dados, adicione aqui]-->
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/voluntario%20true.png>
+ 
 
 
 #### Instruções de acesso
@@ -1017,7 +1018,7 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 
 #### Estrutura de Dados
 
-[Caso exista estrutura de dados, adicione aqui]-->
+  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/entrega%20conftimada%20voluntario.png>
 
 
 #### Instruções de acesso
