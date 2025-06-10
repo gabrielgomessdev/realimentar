@@ -1022,7 +1022,7 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 
 #### Instruções de acesso
 
-Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Entregas pendentes", que permite acesso ao página onde são exibidas as entregas que estão pendentes, ou seja, foram aceitas pelo voluntário mas ainda não foram entregues.
 
 
 Caminho: Login > Voluntário > Minha Conta > Entregas pendentes
@@ -1056,7 +1056,7 @@ RF-09: A aplicação deve gerar um histórico referente às doações finalizada
 
 #### Instruções de acesso
 
-Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações entregues", que permite acesso ao página onde são exibidas as doações as quais o voluntário confirmou a entrega. Nesta tela, há um botão chamado "Comprovante de entrega", que exibe informações relacionadas ao processo logístico realizado.
 
 
 Caminho: Login > Voluntário > Minha Conta > Doações entregues
@@ -1093,7 +1093,9 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Instruções de acesso
 
-Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+As instruções de entrega são visualizadas em duas telas: Doações para transporte e Entregas pendentes.
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", havendo um botão chamado "Instruções de entrega", que exibe informações relacionadas ao processo logístico que deve ser realizado.
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Entregas pendentes", havendo um botão chamado "Instruções de entrega", que exibe informações relacionadas ao processo logístico que deve ser realizado.
 
 
 Caminho: Login > Voluntário > Minha Conta > Doações para transporte
@@ -1127,7 +1129,7 @@ RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as et
 
 #### Instruções de acesso
 
-Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações entregues", que permite acesso a página onde são exibidas as doações cuja confirmação de entrega por parte do voluntário foi realizada. Após confirmação de todas as partes envolvidas, o voluntário poderá avaliar tanto o doador quanto o donatário, com base no processo realizado. 
 
 
 Caminho: Login > Voluntário > Minha Conta > Doações entregues
@@ -1161,8 +1163,7 @@ RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do do
 
 #### Instruções de acesso
 
-Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações para transporte", que permite acesso ao página onde são exibidas as doações que necessitam de transporte.
-
+Após logar como um voluntário e acessar o menu "Voluntário" na barra de navegação, o usuário será direcionado à tela de gerenciamento da conta ("Minha Conta"). A partir daí será possível selecionar o botão "Doações entregues", que permite acesso a página onde são exibidas as doações cuja confirmação de entrega por parte do voluntário foi realizada. Nesta tela, há um botão chamado "Relatar problema", que permite ao voluntário registrar uma mensagem informando possíveis problemas ocorridos no processo logístico.
 
 Caminho: Login > Voluntário > Minha Conta > Doações entregues
 
