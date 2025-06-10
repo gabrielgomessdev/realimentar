@@ -244,3 +244,21 @@ Filtro Localidade.
 
 ---
 ## Telas do Voluntário
+
+### Telas de cadastro
+Exibe o formulário de cadastro com os campos necessários para a efetivação do registro no site.
+<figure> 
+  <img src=>
+    <figcaption>Figura 3 - Cadastro de Doador PF
+</figure>
+<figure> 
+  <img src=>
+    <figcaption>Figura 4 - Cadastro de Doador PJ
+</figure>
+
+### Tela "Minha Conta"
+Exibe as opções de gerenciamento de conta e atividades do usuário dentro do site.
+<figure> 
+  <img src=>
+    <figcaption>Figura 5 - Minha Conta
+</figure>
