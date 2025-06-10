@@ -340,6 +340,7 @@ function retirarVoluntario(indexDoacao) {
         localStorage.setItem('doacoes', JSON.stringify(doacoes));
         alert('PEDIDO RETIRADO!\nNão haverá mais um voluntário para essa entrega.');
     }
+    location.reload();
 }
 
 
@@ -893,8 +894,9 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                     const divCabecalho = document.createElement('div');
                     divCabecalho.classList.add('cabecalho-container-solicitacoes');
 
-                
-                    if (Array.isArray(doacao.pedidos) && doacao.pedidos.length > 0) {
+                    let temPedidoRealizado = doacao.pedidos.some(pedido => pedido.situacaoPedido === "realizado");
+
+                    if (temPedidoRealizado) {
 
                         divCabecalho.innerHTML = `
                                 <h5>Solicitações em aberto</h5>
@@ -947,7 +949,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
                         divCabecalho.innerHTML = `
                                 <h5 style="padding-bottom: 16px">Recebendo solicitações</h5>
-                                <p class="info-destaque">Sua doação já está disponível para os donatários, mas ainda não houve nenhuma solicitação. Confira novamente mais tarde.</p>
+                                <p class="info-destaque">Sua doação já está disponível para os donatários, mas ainda não há nenhuma solicitação. Confira novamente mais tarde.</p>
                             `;
                         containerExibirSolicitacoes.appendChild(divCabecalho);
                     }
@@ -1053,7 +1055,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
                                             <div class="item-info-entrega">
                                                 <p class="rotulo">Endereço</p>
-                                                <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}${infosDonatario.complementoUser == ''? ', bairro' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser : ' - ' + infosDonatario.complementoUser + ', bairro' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser}</p>
+                                                <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}${infosDonatario.complementoUser == ''? ', bairro ' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser : ' - ' + infosDonatario.complementoUser + ', bairro ' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser}</p>
                                             </div>
 
                                         </div>
@@ -1114,7 +1116,7 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
                                     </div>
                                     <div class="modal-body corpo-modal-confirmacao">
                                         <h5>Confirmação</h5>
-                                        <p>${doadorLogado.nomeUser.split(' ')[0]}, ao confirmar entrega você declara que a doação de ${doacao.titulo.toLowerCase()} cadastrada na ReAlimentar foi retirada pelo donatário ou pelo voluntário responsável (caso um tenha sido solicitado) ou foi entregue ao donatário sob sua responsabilidade.</p>
+                                        <p>${doadorLogado.nomeExibicao}, ao confirmar entrega você declara que a doação de ${doacao.titulo.toLowerCase()} cadastrada na ReAlimentar foi retirada pelo donatário ou pelo voluntário responsável (caso um tenha sido solicitado) ou foi entregue ao donatário sob sua responsabilidade.</p>
 
                                         <div class="mensagem-destaque">
                                             <p class="info-negrito subtitulo-modal-confirmacao">Esteja ciente das informações abaixo</p>
@@ -1257,21 +1259,19 @@ if(!existeDoacao) { /* Caso não exista nada no local storage */
 
                         divVoluntario.innerHTML = `
                             <h6>Voluntário</h6>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Nome</p>
-                                <p class="conteudo">${infosVoluntario.nomeExibicao}</p>
-                            </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Telefone 01</p>
-                                <p class="conteudo">${infosVoluntario.telefone1User}</p>
-                            </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Telefone 02</p>
-                                <p class="conteudo">${infosVoluntario.telefone2User}</p>
-                            </div>
-                            <div class="item-info-entrega">
-                                <p class="rotulo">Email</p>
-                                <p class="conteudo">${infosVoluntario.emailUser}</p>
+                            <div class="dados-voluntario">
+                                <div class="item-info-entrega-vol">
+                                    <p class="rotulo">Nome</p>
+                                    <p class="conteudo">${infosVoluntario.nomeUser}</p>
+                                </div>
+                                <div class="item-info-entrega-vol">
+                                    <p class="rotulo">Telefone 01</p>
+                                    <p class="conteudo">${infosVoluntario.telefone1User}</p>
+                                </div>
+                                <div class="item-info-entrega-vol">
+                                    <p class="rotulo">Email</p>
+                                    <p class="conteudo">${infosVoluntario.emailUser}</p>
+                                </div>
                             </div>
                         `
                         infosEntrega.appendChild(divVoluntario);
@@ -1488,7 +1488,7 @@ function gerarComprovante(idDoacao) {
       <div>Peso: ${doacao.peso} kg</div>
       <div>Categoria: ${doacao.categoria}</div>
       <div>Status: ${doacao.status}</div>
-      <div>Data da publicação: ${doacao.dataCadastro}</div>
+      <div>Data da publicação: ${doacao.dataCadastroExibicao}</div>
       <div style="text-align:center;">--------------------------------------------</div>
       <div>Doador: ${userLogado.nomeUser || ""}</div>
       <div>E-mail: ${userLogado.emailUser || ""}</div>

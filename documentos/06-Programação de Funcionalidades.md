@@ -1,5 +1,4 @@
 # Programação de Funcionalidades
-https://drive.google.com/drive/folders/1srC20M_H1Ucywiv-Xxkf5YaAb2IaIJx4?usp=sharing
 
 Para o desenvolvimento de todas as funções do site foram usadas as linguagens HTML, CSS e JS.
 
@@ -232,7 +231,11 @@ RF-03: A aplicação deve permitir a criação de um post para a doação de ali
 
 #### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\Cadastro_nova_doacao.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade
@@ -297,9 +300,15 @@ Permite que o doador visualize novamente os dados inseridos no cadastro da doaç
 RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
 
 
-#### Estrutura de dados (caso haja)
+#### Estrutura de dados
 
+<<<<<<< HEAD
+Caso haja alteração dos valores anteriormente inseridos, eles são sobrescritos no local storage.
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_disponibilizada_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
+
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\disponibilizar_doacao.png>
 
 
 #### Artefatos da funcionalidade
@@ -333,9 +342,13 @@ Permite que o doador retire uma doação cadastrada por ele da plataforma, desde
 RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
 
 
-#### Estrutura de dados (caso haja)
+#### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\excluir_doacao.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_excluida_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade
@@ -370,7 +383,12 @@ RF-06: A aplicação deve permitir que o doador confirme a solicitação de doa�
 
 ### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\ver_solicitacoes_recebidas.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\gerenciamento_solicitacoes.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/doacao_pedido_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade
@@ -436,9 +454,13 @@ Caso o doador e o donatário não consigam estabelecer sozinhos a logística de 
 RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
 
 
-#### Estrutura de dados (caso haja)
+#### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\solicitar_voluntario.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/voluntario_doacao_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade
@@ -471,9 +493,14 @@ Enquanto um voluntário ainda não se comprometeu com a logística da doação, 
 RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 
-#### Estrutura de dados (caso haja)
+#### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\cancelar_voluntario.png>
+Também é deletada a propriedade "confirmacaoVoluntario".
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/semvoluntario_doacao_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 
@@ -510,7 +537,11 @@ RF-14	A aplicação deve permitir que o doador entregue a doação.
 
 #### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\problema_reportado.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/relatarproblema_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade
@@ -544,9 +575,13 @@ RF-08: A aplicação deve permitir que o voluntário confirme a finalização da
 RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 
-#### Estrutura de dados (caso haja)
+#### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\confirmar_entrega.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/confirmacaodoacao_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade
@@ -579,9 +614,13 @@ Permite que o doador avalie os demais envolvidos no processo da doação com uma
 RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
 
 
-#### Estrutura de dados (caso haja)
+#### Estrutura de dados
 
+<<<<<<< HEAD
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar\documentos\img\prints-prog-funcionalidades\avaliar_doacoes.png>
+=======
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/avaliacao_localstorage.png>
+>>>>>>> 9183bf10ede878891f19c9c0030adcac68ea9b65
 
 
 #### Artefatos da funcionalidade

@@ -484,14 +484,14 @@ main {
     margin-bottom: 15px;
 }
 
-.item-info-entrega > .rotulo, .item-info-entrega-pj > .rotulo, .item-info-entrega-um-tel > .rotulo, .item-info-entrega-doisCtt > .rotulo {
+.item-info-entrega > .rotulo, .item-info-entrega-pj > .rotulo, .item-info-entrega-um-tel > .rotulo, .item-info-entrega-doisCtt > .rotulo, .item-info-entrega-vol > .rotulo {
     font-weight: 500;
     color: #538b57;
     padding: 0;
     margin: 0;
 }
 
-.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-doisCtt > .conteudo {
+.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-doisCtt > .conteudo, .item-info-entrega-vol > .conteudo {
     padding: 0;
     margin: 0;
 }
@@ -533,12 +533,30 @@ main {
 .infos-voluntario {
     border: solid 1px rgb(187, 187, 187);
     border-radius: 10px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
     margin-top: 15px;
     padding: 10px;
     text-align: center;
+}
+
+.infos-voluntario > h6 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    margin-bottom: 15px;
+}
+
+.dados-voluntario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.item-info-entrega-vol:first-of-type {
+    grid-column: span 2;
+}
+
+.item-info-entrega-vol:last-of-type {
+    margin-bottom: 15px;
 }
 
 .infos-voluntario > .item-inteiro {
