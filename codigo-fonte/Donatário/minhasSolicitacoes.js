@@ -25,7 +25,7 @@
                     realizado : 'Aguardando aprovação pelo doador.',
                     aceito    : 'Aguardando retirada ou entrega.',
                     retirada  : 'Aguardando retirada ou entrega.',
-                    finalizada: 'Doação finalizada com sucesso.'
+                    finalizada: 'Doação finalizada.'
                 };
 
                 const statusTexto = statusMap[pedido.situacaoPedido] || 'Status indefinido';
