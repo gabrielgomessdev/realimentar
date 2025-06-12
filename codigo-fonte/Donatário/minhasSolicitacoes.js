@@ -267,7 +267,7 @@ function gerarModalVoluntario(indexDoacao) {
         const pedido = pedidosArray.find(p => p.identificacaoSolicitante === donatarioLogado);
         if (!pedido) return;
 
-        pedido.situacaoPedido = 'finalizada';
+        pedido.situacaoPedido = 'aceito';
         doacao.confirmacaoDonatario = true;
 
         if (doacao.confirmacaoDoador || doacao.voluntario === false) {
@@ -370,4 +370,52 @@ function gerarModalVoluntario(indexDoacao) {
 
     $(`#modalVoluntario_${indexDoacao}`).modal('hide');
     location.reload();
+}
+function cancelarSolicitacao(tituloDoacao) {
+    const doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
+    const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+
+    const donatarioLogado = usuarioLogado.tipoUser === 'donatario_pf'
+        ? usuarioLogado.cpfUser
+        : usuarioLogado.cnpjUser;
+
+    let alterado = false;
+
+    doacoes.forEach(doacao => {
+        if (doacao.titulo === tituloDoacao && Array.isArray(doacao.pedidos)) {
+            const pedidosAnteriores = doacao.pedidos;
+
+            const houvePedidoDoUsuario = pedidosAnteriores.some(p =>
+                p.identificacaoSolicitante === donatarioLogado &&
+                (p.situacaoPedido === 'realizado' || p.situacaoPedido === 'aceito' || p.situacaoPedido === 'retirada')
+            );
+
+            if (houvePedidoDoUsuario) {
+                // Zera os pedidos
+                doacao.pedidos = [];
+
+                // Restaura o status da doação para tornar visível novamente
+                doacao.status = "Disponível para solicitações";
+                doacao.situacao = "ativa";
+
+                // Limpa possíveis marcadores
+                delete doacao.donatario;
+                delete doacao.confirmacaoDonatario;
+                delete doacao.confirmacaoDoador;
+                delete doacao.confirmacaoVoluntario;
+                delete doacao.voluntario;
+                delete doacao.codigoSeguranca;
+
+                alterado = true;
+            }
+        }
+    });
+
+    if (alterado) {
+        localStorage.setItem('doacoes', JSON.stringify(doacoes));
+        alert('Solicitação cancelada. A doação voltou a ficar disponível aos outros donatários.');
+        location.reload();
+    } else {
+        alert('Não foi possível cancelar a solicitação.');
+    }
 }
