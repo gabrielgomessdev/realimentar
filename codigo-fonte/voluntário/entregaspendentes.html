@@ -142,12 +142,12 @@
 
       const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
       const cpfVoluntarioLogado = usuarioLogado.cpfUser;
-      // Filtrar apenas doações que precisam de transporte
-      const doacoesParaEntrega = todasDoacoes.filter(doacoes =>
-        doacoes.voluntario === cpfVoluntarioLogado
-      );
+      // Filtrar apenas doações que estão sendo transportadas
+      const doacoesParaEntrega = todasDoacoes.filter(doacao =>
+    doacao.voluntario === cpfVoluntarioLogado && doacao.status !== "Doação finalizada"
+);
 
-      const existeDoacaoParaEntrega = todasDoacoes.some(doacoes => doacoes.voluntario === cpfVoluntarioLogado);
+      const existeDoacaoParaEntrega = todasDoacoes.some(doacoes => doacoes.voluntario === cpfVoluntarioLogado && doacoes.status !== "Doação finalizada");
 
       const container = document.getElementById('entrega-container');
       const aviso = document.getElementById('aviso-sem-entregas');
@@ -156,7 +156,7 @@
         aviso.style.display = 'block';
       } else {
         todasDoacoes.forEach((doacoes, index) => {
-          if (doacoes.voluntario === cpfVoluntarioLogado) {
+          if (doacoes.voluntario === cpfVoluntarioLogado && doacoes.status !== "Doação finalizada") {
             const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
             const idDonatario = doacoes.donatario;
             const idDoador = doacoes.doador;
