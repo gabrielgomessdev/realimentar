@@ -58,7 +58,10 @@ function limparFiltros() {
     document.getElementById("pesquisaInput").value = "";
     document.getElementById("pesquisaInputEntrega").value = "";
     document.getElementById("validadeSelect").value = "";
+    
     aplicarFiltros();
+
+    document.getElementById("aviso-sem-doacoes").style.display = "none";
 }
 
 window.addEventListener("DOMContentLoaded", () => {
