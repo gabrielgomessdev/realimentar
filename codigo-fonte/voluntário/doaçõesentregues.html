@@ -13,6 +13,9 @@
 
   <script defer src="/codigo-fonte/doador/script/avaliacao.js"></script>
 
+  <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+
+
 </head>
 
 <body style="background-color: #f0eded">
@@ -180,7 +183,9 @@
                 <br>
                 <h6>Doação entregue em:</h6>
                 <p>${infosDonatario.cidadeUser}, ${infosDonatario.ufUser}, Bairro ${infosDonatario.bairroUser}, ${infosDonatario.logradouroUser}, n${infosDonatario.numeroendUser}</p>
-              </div>
+             <button onclick="baixarComprovantePDF('popup-comprovante-${index}')">Baixar comprovante em PDF</button>
+
+                </div>
             </div>
             <button class="button" data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
             
@@ -232,6 +237,26 @@
     });
 
     window.onload = carregarDoacoesEntregues;
+
+    function baixarComprovantePDF(idPopup) {
+  const popup = document.querySelector(`#${idPopup} .popup-conteudo`);
+
+  if (!popup) {
+    alert("Comprovante não encontrado.");
+    return;
+  }
+
+  const opt = {
+    margin: 0.5,
+    filename: 'comprovante_entrega.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+  };
+
+  html2pdf().set(opt).from(popup).save();
+}
+
   </script>
 
   <!-- Bootstrap JS -->
