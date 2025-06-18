@@ -1,4 +1,4 @@
-    document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
         const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
         const donatarioLogado = usuarioLogado.tipoUser === 'donatario_pf'
             ? usuarioLogado.cpfUser
@@ -41,7 +41,7 @@
                         <div class="col-md-8">
                             <div class="card-body">
                                 <h5 class="card-title">${doacao.titulo}</h5>
-                                <p class="card-text">Status: ${statusTexto}</p>
+                                <p class="card-text">Status: ${doacao.status}</p>
                                 <p class="card-text1">
                                     <small class="text-body-secondary">
                                         Última atualização: ${ultimaAtualizacao}
@@ -74,7 +74,7 @@
                 return `
                     <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalEntrega_${indexDoacao}">Instruções de entrega</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#modalVoluntario_${indexDoacao}">Solicitar voluntário</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="confirmarRecebimento('${tituloDoacao}')">Confirmar recebimento</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="confirmarRecebimento2('${tituloDoacao}')">Confirmar recebimento</button>
                     <button type="button" class="btn btn-danger btn-sm" onclick="cancelarSolicitacao('${tituloDoacao}')">Cancelar solicitação</button>
         ${gerarModalEntrega(indexDoacao)}
         ${gerarModalVoluntario(indexDoacao)}
@@ -84,7 +84,7 @@
     return `
         <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalComprovante_${indexDoacao}">Comprovante de entrega</button>
         <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#modalProblema_${indexDoacao}">Relatar um problema</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalAvaliacao('${tituloDoacao}')">Avaliar</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalAvaliacao2('${tituloDoacao}')">Avaliar</button>
         ${gerarModalProblema(indexDoacao)}
         ${gerarModalComprovante(indexDoacao)}
     `;
@@ -92,6 +92,7 @@
                 return '';
         }
     }
+
 function gerarModalVoluntario(indexDoacao) {
     return `
     <div class="modal fade" id="modalVoluntario_${indexDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalVoluntarioLabel_${indexDoacao}" aria-hidden="true">
@@ -211,6 +212,7 @@ function gerarModalVoluntario(indexDoacao) {
     const uf = doacao.ufOrigem;
     const peso = doacao.peso;
     const categoria = doacao.categoria;
+    const statusAtual = doacao.status || 'Status não definido';
 
     return `
     <div class="modal fade" id="modalComprovante_${indexDoacao}" tabindex="-1" role="dialog" aria-labelledby="modalComprovanteLabel_${indexDoacao}" aria-hidden="true">
@@ -234,7 +236,7 @@ function gerarModalVoluntario(indexDoacao) {
               <li class="list-group-item"><strong>Cidade:</strong> ${cidade} / ${uf}</li>
               <li class="list-group-item"><strong>Doador:</strong> ${nomeDoador}</li>
               <li class="list-group-item"><strong>Donatário:</strong> ${nomeDonatario}</li>
-              <li class="list-group-item"><strong>Status:</strong> Doação finalizada</li>
+              <li class="list-group-item"><strong>Status:</strong> ${statusAtual}</li>
             </ul>
             <p class="text-muted text-center small">
               Este é um comprovante digital gerado automaticamente pelo sistema ReAlimentar. Obrigado por fazer parte dessa rede de solidariedade!
@@ -251,7 +253,7 @@ function gerarModalVoluntario(indexDoacao) {
 }
 
 
-    function confirmarRecebimento(tituloDoacao) {
+    function confirmarRecebimento2(tituloDoacao) {
         if (!confirm('Você confirma que recebeu essa doação?')) return;
 
         const usuarioLogado = JSON.parse(localStorage.getItem('userLogado'));
@@ -267,11 +269,11 @@ function gerarModalVoluntario(indexDoacao) {
         const pedido = pedidosArray.find(p => p.identificacaoSolicitante === donatarioLogado);
         if (!pedido) return;
 
-        pedido.situacaoPedido = 'aceito';
+        pedido.situacaoPedido = 'finalizada';
         doacao.confirmacaoDonatario = true;
-
+       
         if (doacao.confirmacaoDoador || doacao.voluntario === false) {
-            doacao.status = 'Doação finalizada';
+            doacao.status = 'Doação Finalizada';
             doacao.situacao = 'concluída';
         }
 
@@ -280,47 +282,144 @@ function gerarModalVoluntario(indexDoacao) {
         location.reload();
     }
 
-    // ====== AVALIAÇÃO ======
-    let doacaoEmAvaliacao = '';
 
-    function abrirModalAvaliacao(tituloDoacao) {
-        doacaoEmAvaliacao = tituloDoacao;
+// ====== AVALIAÇÃO (COM ESTRELAS) ======
+let doacaoEmAvaliacao = "";
 
-        const container = document.getElementById("avaliacoes-container");
-        container.innerHTML = `
-            <div class="form-group">
-                <label for="textoAvaliacao">Escreva sua avaliação sobre a doação <strong>${tituloDoacao}</strong>:</label>
-                <textarea class="form-control" id="textoAvaliacao" rows="4" required placeholder="Ex: Atendimento cordial, doação em bom estado..."></textarea>
-            </div>
-        `;
-
-        $('#ratingModal').modal('show');
+function abrirModalAvaliacao2(tituloDoacao) {
+    const doacoes = JSON.parse(localStorage.getItem("doacoes")) || [];
+    const doacao = doacoes.find(d => d.titulo === tituloDoacao);
+    if (!doacao || !doacao.confirmacaoDonatario || !doacao.confirmacaoDoador) {
+        alert("A avaliação só pode ser feita após a doação ser finalizada.");
+        return;
     }
 
-    document.getElementById("submitRating").addEventListener("click", () => {
-        const texto = document.getElementById("textoAvaliacao").value.trim();
-        const usuarioLogado = JSON.parse(localStorage.getItem("userLogado"));
+    const userLogado = JSON.parse(localStorage.getItem("userLogado"));
+    const idLogado = userLogado.cpfUser || userLogado.cnpjUser;
+    const tipoLogado = userLogado.tipoUser;
+    const avaliacoes = JSON.parse(localStorage.getItem("avaliacoes")) || [];
 
-        if (!texto || texto.length < 5) {
-            alert("Escreva uma avaliação válida (mínimo 5 caracteres).");
-            return;
+    // Permitir que donatário e doador possam avaliar separadamente
+    const jaAvaliou = avaliacoes.some(av => av.idDoacao === doacao.id && av.avaliador === idLogado && av.tipoAvaliador === tipoLogado);
+    if (jaAvaliou) {
+        alert("Você já avaliou essa doação. A ReAlimentar agradece!");
+        return;
+    }
+
+    doacaoEmAvaliacao = doacao.id;
+
+    const listaUsuario = JSON.parse(localStorage.getItem("listaUsuario")) || [];
+    const container = document.getElementById("avaliacoes-container");
+    container.innerHTML = "";
+
+    const perfis = [];
+
+    const doador = listaUsuario.find(u => u.cpfUser === doacao.doador || u.cnpjUser === doacao.doador);
+    if (doador && (doador.cpfUser !== idLogado && doador.cnpjUser !== idLogado)) {
+        perfis.push({ tipoUser: "doador", dados: doador });
+    }
+
+    if (doacao.voluntario && typeof doacao.voluntario === "string") {
+        const voluntario = listaUsuario.find(u => u.cpfUser === doacao.voluntario || u.cnpjUser === doacao.voluntario);
+        if (voluntario && (voluntario.cpfUser !== idLogado && voluntario.cnpjUser !== idLogado)) {
+            perfis.push({ tipoUser: "voluntário", dados: voluntario });
         }
+    }
 
-        const novaAvaliacao = {
-            nomeUser: usuarioLogado.nomeUser || usuarioLogado.nomefantasiaUser,
-            tipoUser: "Donatário",
-            textodepoimentoUser: texto,
-            tituloDoacao: doacaoEmAvaliacao,
-            data: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
-        };
+    perfis.forEach((perfil, index) => {
+        container.innerHTML += `
+            <div class="col-12 border p-3 rounded mb-2 bg-light">
+                <h6>Avaliar ${perfil.tipoUser.charAt(0).toUpperCase() + perfil.tipoUser.slice(1)}</h6>
+                <p><strong>Nome:</strong> ${perfil.dados.nomeExibicao || "Usuário"}</p>
+                <label>Nota:</label>
+                <div class="stars" data-tipo="${perfil.tipoUser}" data-id="${perfil.dados.cpfUser || perfil.dados.cnpjUser}">
+                    <span class="star" data-value="1">&#9734;</span>
+                    <span class="star" data-value="2">&#9734;</span>
+                    <span class="star" data-value="3">&#9734;</span>
+                    <span class="star" data-value="4">&#9734;</span>
+                    <span class="star" data-value="5">&#9734;</span>
+                </div><br>
+                <label>Comentário:</label>
+                <textarea class="form-control comentario-avaliacao" data-tipo="${perfil.tipoUser}" data-id="${perfil.dados.cpfUser || perfil.dados.cnpjUser}"></textarea>
+            </div>
+        `;
+    });
 
-        const avaliacoes = JSON.parse(localStorage.getItem("avaliacoes") || "[]");
-        avaliacoes.push(novaAvaliacao);
-        localStorage.setItem("avaliacoes", JSON.stringify(avaliacoes));
+    document.querySelectorAll(".stars").forEach(container => {
+        const stars = container.querySelectorAll(".star");
+        stars.forEach(star => {
+            star.addEventListener("click", () => {
+                const rating = parseInt(star.dataset.value);
+                container.dataset.rating = rating;
+                stars.forEach(s => {
+                    s.textContent = parseInt(s.dataset.value) <= rating ? "★" : "☆";
+                    s.style.color = parseInt(s.dataset.value) <= rating ? "gold" : "black";
+                });
+            });
+        });
+    });
 
-        alert("Obrigado pela sua avaliação! Isso ajuda muito nossa rede.");
-        $('#ratingModal').modal('hide');
-    }); 
+    $('#ratingModal').modal('show');
+}
+
+document.getElementById("submitRating").addEventListener("click", () => {
+    const userLogado = JSON.parse(localStorage.getItem("userLogado"));
+    const avaliadorId = userLogado.cpfUser || userLogado.cnpjUser;
+    const tipoAvaliador = userLogado.tipoUser;
+    const avaliacoes = JSON.parse(localStorage.getItem("avaliacoes")) || [];
+    const usuarios = JSON.parse(localStorage.getItem("listaUsuario")) || [];
+    const idDoacao = doacaoEmAvaliacao;
+
+    const jaAvaliou = avaliacoes.some(av => av.idDoacao === idDoacao && av.avaliador === avaliadorId && av.tipoAvaliador === tipoAvaliador);
+    if (jaAvaliou) {
+        alert("Você já avaliou essa doação.");
+        return;
+    }
+
+    let validou = false;
+
+    document.querySelectorAll(".stars").forEach((container, i) => {
+        const tipo = container.dataset.tipo;
+        const id = container.dataset.id;
+        const nota = parseInt(container.dataset.rating) || 0;
+        const comentario = document.querySelectorAll(".comentario-avaliacao")[i].value.trim();
+
+        if (nota >= 1 && nota <= 5) {
+            validou = true;
+            avaliacoes.push({
+                idDoacao,
+                avaliado: id,
+                tipoAvaliado: tipo,
+                nota,
+                comentario,
+                avaliador: avaliadorId,
+                tipoAvaliador
+            });
+
+            const user = usuarios.find(u => u.cpfUser === id || u.cnpjUser === id);
+            if (user) {
+                const avaliacoesDoUsuario = avaliacoes.filter(a => a.avaliado === id);
+                const media = (
+                    avaliacoesDoUsuario.reduce((acc, cur) => acc + cur.nota, 0) / avaliacoesDoUsuario.length
+                ).toFixed(1);
+                user.avaliacao = parseFloat(media);
+            }
+        }
+    });
+
+    if (!validou) {
+        alert("Dê uma nota de 1 a 5 para pelo menos um participante.");
+        return;
+    }
+
+    localStorage.setItem("avaliacoes", JSON.stringify(avaliacoes));
+    localStorage.setItem("listaUsuario", JSON.stringify(usuarios));
+
+    alert("Avaliação enviada com sucesso! A ReAlimentar agradece.");
+    $('#ratingModal').modal('hide');
+});
+
+
     function relatarProblemaDonatario(indexDoacao) {
         let doacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
         let problemasReportados = JSON.parse(localStorage.getItem('problemasReportados')) || [];
