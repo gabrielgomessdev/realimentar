@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="cssVoluntario/doaçõesentregues.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <script defer src="script/avaliacao.js"></script>
+  <script defer src="/codigo-fonte/doador/script/avaliacao.js"></script>
+
+  <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+
 
 </head>
 
@@ -19,7 +22,7 @@
   <header>
     <!-- Cabeçalho de navegação -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #538b57">
-      <a class="navbar-brand" href="/codigo-fonte/paginaInicial/index.html">
+      <a class="navbar-brand" href="/codigo-fonte/voluntário/index.html">
         <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150" height="auto" class="d-inline-block align-top"
           alt="">
       </a>
@@ -30,7 +33,7 @@
       <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav ml-auto">
           <!-- botão de inicio -->
-          <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/index.html">
+          <a class="nav-item nav-link" href="/codigo-fonte/voluntário/index.html">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house"
               viewBox="0 0 16 16" style="margin-top: -2px;">
               <path
@@ -67,7 +70,7 @@
           </div>
           <span class="sr-only">(Página atual)</span>
           <!-- botão de contato -->
-          <a class="nav-item nav-link" href="/codigo-fonte/paginaInicial/contato.html">
+          <a class="nav-item nav-link" href="/codigo-fonte/voluntário/contato.html">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
               class="bi bi-chat-left-dots" viewBox="0 0 16 16">
               <path
@@ -159,23 +162,35 @@
             </div>
           </div>
           <div class="info">
-            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
-            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
+            <p>Retirado em: ${doacoes.cidadeOrigem}</p>
+            <p>Entre em: ${infosDonatario.cidadeUser}</p>
             <p>Peso total: ${doacoes.peso} kg</p>
           </div>
           <div class="botoes">
-            <button onclick="abrirPopup('popup-comprovante-${index}')">Comprovante de entrega</button>
+            <button class="botoes2" onclick="abrirPopup('popup-comprovante-${index}')">Comprovante de entrega</button>
+            <button data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
+            <button type="button"  onclick='abrirModalAvaliacao(${JSON.stringify(doacoes)})'>Avaliar</button>
             <div id="popup-comprovante-${index}" class="popup-overlay">
               <div class="popup-conteudo">
                 <a href="#" class="fechar" onclick="fecharPopup('popup-comprovante-${index}')">&times;</a>
-                <h2>Entrega Finalizada</h2>
+                <h2>Comprovante de entrega</h2>
+                <br>
+                <h6>Titulo da doação: ${doacoes.titulo}</h6>
+                <p>Doação disponibillizada por: ${infosDoador.nomeUser}</p>
                 <p>Entrega realizada por: ${infosVoluntario.nomeUser}</p>
                 <p>Entrega recebida por: ${infosDonatario.nomeUser}</p>
-              </div>
+                <br>
+                <h6>Doação retirada em:</h6>
+                <p>${doacoes.cidadeOrigem}, ${infosDoador.ufUser}, Bairro ${infosDoador.bairroUser}, ${infosDoador.logradouroUser}, n${infosDoador.numeroendUser}</p>
+                <br>
+                <h6>Doação entregue em:</h6>
+                <p>${infosDonatario.cidadeUser}, ${infosDonatario.ufUser}, Bairro ${infosDonatario.bairroUser}, ${infosDonatario.logradouroUser}, n${infosDonatario.numeroendUser}</p>
+                <br>
+             <button onclick="baixarComprovantePDF('popup-comprovante-${index}')">Baixar comprovante em PDF</button>
+
+                </div>
             </div>
-            <button class="button" data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
             
-            <button type="button"  onclick='abrirModalAvaliacao(${JSON.stringify(doacoes)})'>Avaliar</button>
           </div>
         `;
             container.appendChild(painel);
@@ -223,6 +238,26 @@
     });
 
     window.onload = carregarDoacoesEntregues;
+
+    function baixarComprovantePDF(idPopup) {
+      const popup = document.querySelector(`#${idPopup} .popup-conteudo`);
+
+      if (!popup) {
+        alert("Comprovante não encontrado.");
+        return;
+      }
+
+      const opt = {
+        margin: 0.5,
+        filename: 'comprovante_entrega.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(popup).save();
+    }
+
   </script>
 
   <!-- Bootstrap JS -->
