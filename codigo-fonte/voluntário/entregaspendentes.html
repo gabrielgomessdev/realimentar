@@ -177,10 +177,11 @@
             <p>Retirar em: ${doacoes.cidadeOrigem}</p>
             <p>Entregar em: ${infosDonatario.cidadeUser}</p>
             <p>Peso total: ${doacoes.peso} kg</p>
+            <p class="exibicaoValidadeDoacao">Validade: ${doacoes.validadeExibicao}</p> 
           </div>
           <div class="botoes">
             <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
-            <button id="idbotao${index}" onclick="confirmarEntregaVoluntario(${index})">Confirmar entrega</button>
+            <button class="botoes2" id="idbotao${index}" onclick="confirmarEntregaVoluntario(${index})">Confirmar entrega</button>
           </div>
           <div id="popup-entrega-${index}" class="popup-overlay">
             <div class="popup-conteudo">

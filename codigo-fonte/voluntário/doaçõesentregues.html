@@ -162,12 +162,14 @@
             </div>
           </div>
           <div class="info">
-            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
-            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
+            <p>Retirado em: ${doacoes.cidadeOrigem}</p>
+            <p>Entre em: ${infosDonatario.cidadeUser}</p>
             <p>Peso total: ${doacoes.peso} kg</p>
           </div>
           <div class="botoes">
-            <button onclick="abrirPopup('popup-comprovante-${index}')">Comprovante de entrega</button>
+            <button class="botoes2" onclick="abrirPopup('popup-comprovante-${index}')">Comprovante de entrega</button>
+            <button data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
+            <button type="button"  onclick='abrirModalAvaliacao(${JSON.stringify(doacoes)})'>Avaliar</button>
             <div id="popup-comprovante-${index}" class="popup-overlay">
               <div class="popup-conteudo">
                 <a href="#" class="fechar" onclick="fecharPopup('popup-comprovante-${index}')">&times;</a>
@@ -183,13 +185,12 @@
                 <br>
                 <h6>Doação entregue em:</h6>
                 <p>${infosDonatario.cidadeUser}, ${infosDonatario.ufUser}, Bairro ${infosDonatario.bairroUser}, ${infosDonatario.logradouroUser}, n${infosDonatario.numeroendUser}</p>
+                <br>
              <button onclick="baixarComprovantePDF('popup-comprovante-${index}')">Baixar comprovante em PDF</button>
 
                 </div>
             </div>
-            <button class="button" data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
             
-            <button type="button"  onclick='abrirModalAvaliacao(${JSON.stringify(doacoes)})'>Avaliar</button>
           </div>
         `;
             container.appendChild(painel);
@@ -239,23 +240,23 @@
     window.onload = carregarDoacoesEntregues;
 
     function baixarComprovantePDF(idPopup) {
-  const popup = document.querySelector(`#${idPopup} .popup-conteudo`);
+      const popup = document.querySelector(`#${idPopup} .popup-conteudo`);
 
-  if (!popup) {
-    alert("Comprovante não encontrado.");
-    return;
-  }
+      if (!popup) {
+        alert("Comprovante não encontrado.");
+        return;
+      }
 
-  const opt = {
-    margin: 0.5,
-    filename: 'comprovante_entrega.pdf',
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2 },
-    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-  };
+      const opt = {
+        margin: 0.5,
+        filename: 'comprovante_entrega.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
 
-  html2pdf().set(opt).from(popup).save();
-}
+      html2pdf().set(opt).from(popup).save();
+    }
 
   </script>
 

@@ -63,35 +63,33 @@ h1 {
 }
 
 /* Painel de doação */
-.lista-painel {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding: 0 1rem;
-  color: #fff;
-}
 
 .painel {
-  max-width: 600px;
+  max-width: 1000px;
   width: 80%;
+  height: 275px;
   margin: 0 auto;
   border: 1px solid #538b57;
-  border-radius: 10px;
+  border-radius: 20px;
   padding: 2rem;
   background-color: #8cc7263a;
   box-sizing: border-box;
+  align-items: center;
+  margin-top: 1rem;
 }
 
 /* Imagem do painel */
 img.kit {
-  height: 100px;
-  width: 100px;
-  object-fit: cover;
-  border-radius: 8px;
+  height: 210px;
+  width: 260px;
+  border-radius: 20px;
+  grid-row: 1/5;
+  float: left;
 }
 
 .conteudokit {
   text-align: left;
+  margin-left: 330px;
 }
 
 /* Informações do conteúdo dentro do painel */
@@ -99,8 +97,9 @@ img.kit {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  margin: 1rem 0;
   font-size: 0.95rem;
+  margin-top: 10px;
+  margin-left: 330px;
 }
 
 .info p {
@@ -111,12 +110,7 @@ img.kit {
 }
 
 /* Agrupamento da imagem + título */
-.cabecalho-kit {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
+
 
 .painel strong {
   font-size: 1.5rem;
@@ -133,6 +127,7 @@ img.kit {
 .botoes {
   margin: 2rem 0 1rem;
 }
+
 
 .botoes button {
   background-color: #fff;
@@ -215,69 +210,6 @@ footer {
 }
 
 
-/* Responsividade */
-@media (max-width: 768px) {
-  .cabecalho-kit {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .conteudokit {
-    text-align: center;
-  }
-
-  .info {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .info p {
-    flex: none;
-    text-align: center;
-  }
-
-  .botoes {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .botoes button {
-    width: 100%;
-    max-width: 200px;
-    margin-bottom: 0.5rem;
-  }
-
-  header {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  main {
-    padding: 2rem 1rem;
-  }
-
-  .painel {
-    padding: 1rem;
-    width: 90%;
-    max-width: none;
-  }
-
-  .popup {
-    margin: 60px auto;
-    padding: 1rem;
-  }
-
-  .kit {
-    width: 80px;
-    height: 80px;
-  }
-}
-
 /* pop up das instruções */
 
 .popup-overlay {
@@ -325,4 +257,99 @@ footer {
 
 .popup-conteudo .fechar:hover {
   color: #000;
+}
+
+
+/* Responsividade geral */
+
+@media (max-width: 1200px) {
+  .painel {
+    padding: 1rem;
+    width: 95%;
+    height: 245px;
+  }
+
+  .conteudokit {
+    text-align: left;
+    margin-left: 305px;
+
+  }
+  .info{
+    margin-left: 305px;
+  }
+}
+
+@media (max-width: 768px) {
+  .painel {
+    padding: 1rem;
+    width: 95%;
+    height: 380px;
+    width: 470px;
+  }
+
+  .conteudokit {
+    text-align: left;
+    margin-top: 60px;
+  }
+
+  .kit {
+    margin-top: -60px;
+  }
+  .info{
+    margin-top: 75px;
+    margin-left: 1px;
+  }
+  .botoes {
+    margin-top: 15px;
+  }
+}
+
+
+
+/* Para telas muito pequenas */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .popup-conteudo h2 {
+    font-size: 1.25rem;
+  }
+
+  .painel strong {
+    font-size: 1.2rem;
+  }
+
+  .painel {
+    padding: 1rem;
+    width: 95%;
+    height: 490px;
+    width: 300px;
+    margin-top: 1rem;
+  }
+
+  .conteudokit {
+    text-align: left;
+    align-items: center;
+    margin-top: 230px;
+    margin-left: auto;
+  }
+
+  .kit {
+    margin-top: -230px;
+  }
+
+  .info{
+    margin-top: 15px;
+  }
+
+  .botoes {
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 320px) {
+  .painel{
+    margin-top: 1rem;
+  }
 }
