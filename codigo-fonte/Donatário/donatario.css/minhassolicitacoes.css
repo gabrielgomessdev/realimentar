@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
+
+
+html,body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Barlow Semi Condensed";
+}
+
+/* Alterações para o footer ficar fixo*/
+body {
+    display: flex;
+    flex-direction: column;
+    min-width: 100vh;
+    background-color: #f0eded70;
+}
+
+main {
+    flex-grow: 1;
+}
+
+  main {
+    display: flex;
+    grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+
+}
+.navbar-nav .nav-link.active {
+  color: white !important;
+  font-weight: bolder;
+}
+
+.navbar-nav .nav-link:hover{
+  color: #ff914d !important;
+}
+.text-center {
+  color: #538b57;
+  margin-bottom: 20px;
+}
+.card-title {
+  color: black
+}
+.card-text {
+  color:#ff8336;
+  font-style: italic;
+}
+.card-text1 {
+  color: black;
+}
+
+h1 {
+  padding: 3rem;
+  font-weight: bold;
+}
+  
+
+.container {
+  /* container do card */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.imagemCard {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  box-sizing: border-box;
+  border-radius: 20px;
+  margin-top: 2rem;
+  margin-bottom: 2rem ;
+  
+}
+
+.col-md-4 {
+  /* coluna do card */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+
+}
+
+.card.mb-3 {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 25px;
+  background-color: #8cc7263a;
+  align-items: center;
+  padding: 0;
+  border: solid 1px rgb(187, 187, 187);
+  border-radius: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+  
+  
+}
+.row.g-0 {
+  margin: 0;
+}
+
+.card-body .btn {
+  /* botão de doação */
+  width: auto;
+  text-align: center;
+  height: 50px;
+  border-radius: 10px;
+  font-size:medium ;
+  border: solid 1px rgb(187, 187, 187);
+  
+}
+
+.button-grid {
+  /* grid para os botões */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card-body {
+  /* corpo do card */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* mantém o botão no final */
+  height: 100%;
+  /* para usar o 100% da célula do grid */
+  border-radius: 5px;
+  padding: 20px;
+  text-align: justify;
+
+
+}
+
+.card-body button {
+  /* botão de doação */
+
+  background-color: #fff;
+  color: #000000;
+  border: 1px solid #202020;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 19px;
+  margin-top: 5px;
+}
+
+
+.card-body  button:hover {
+  background-color: #ff914d;
+  color: #fff;
+  border-color: #fd7019;
+}
+
+
+footer {
+  color: #fff;
+  text-align: center;
+  position: relative;
+  background-color: #538b57;
+  padding: 5px;
+  color: #fff;
+}
+
+@media screen and (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    /* uma coluna em telas menores */
+  }
+
+  .card.mb-3 {
+    max-width: 100%;
+    /* ocupa toda a largura da tela */
+  }
+
+  .col-md-4 img {
+    /* imagem do card */
+    margin-left: 0;
+    /* remove a margem esquerda */
+  }
+
+  .card-body {
+    /* corpo do card */
+    padding: 5px;
+    /* reduz o padding */
+  }
+
+  .card-body button {
+    /* botão de doação */
+    font-size: 10px;
+    /* reduz o tamanho da fonte */
+  }
+
+  .button-grid {
+    /* grid para os botões */
+    grid-template-columns: 1fr;
+    /* uma coluna em telas menores */
+  }
+  
+
+}
+#stars {
+        font-size: 2rem;
+        cursor: pointer;
+        color: #ccc;
+    }
+
+    .star {
+        display: inline-block;
+        transition: color 0.2s;
+    }
+
+    .highlighted {
+        color: #f1c40f;
+    }

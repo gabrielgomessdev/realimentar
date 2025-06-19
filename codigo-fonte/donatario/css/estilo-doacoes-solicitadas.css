@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900');
+
+/* GERAIS */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Barlow Semi Condensed";
+}
+/* Alterações para o footer ficar fixo*/
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: #f0eded70;
+    width: 100%;
+}
+
+main {
+    width: 100%;
+    flex-grow: 1;
+}
+
+/* NAVBAR */
+.navbar-nav .nav-link.active {
+    color: white;
+    font-weight: bolder;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ff914d !important;
+}
+
+.navbar-nav i{
+    padding-right: 5px;
+}
+
+b {
+  font-weight: 550;
+}
+
+
+/* DENTRO DO MAIN - Título da página*/
+.doacoesSolicitadas > h1 {
+    color: #538b57;
+    text-align: center;
+    padding: 80px 0px 20px;
+    margin: 0;
+    font-weight: bold;
+    font-size: 35px;
+}
+
+
+/* ESPAÇO DO FILTRO */
+
+.botoes {
+    padding-bottom: 20px;
+    text-align: right;
+    margin-right: 20%;
+}
+
+.filtro {
+    background-color: #f0eded70 !important;
+    color: #538b57 !important;
+    border: 1px solid #538b57 !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.filtro:hover {
+    background-color: #ff914d;
+    color: #fff;
+    border-color: #ff914d;
+}
+
+
+/* DENTRO DO MAIN - Containers de exibição das doações */
+.doacao {
+    width: 60%;
+    background-color: #8cc7263a;
+    padding: 25px 10px;
+    margin: 0 auto 50px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.mensagem-sem-doacao {
+    grid-column: span 4;
+    width: 60%;
+    background-color: #8cc7263a;
+    padding: 25px 10px;
+    margin: 0 auto 50px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 20px;
+}
+
+.sem-doacao {
+    text-align: center;
+    margin: auto;
+    font-size: 18px;
+    font-weight: 500;
+    grid-column: span 3;
+}
+
+.msg-sem-doacao {
+    text-align: center;
+    margin: auto;
+    font-size: 16px;
+    grid-column: span 3;
+}
+
+.texto-sem-doacao {
+    text-align: center;
+    margin: auto;
+    font-size: 16px;
+}
+
+.exibicaoFotoDoacao {
+    height: 210px;
+    width: 260px;
+    margin: auto;
+    border-radius: 20px;
+    grid-row: 1/5;
+}
+
+.exibicaoTituloDoacao {
+    font-weight: 700;
+    font-size: 19px;
+    text-align: left;
+    grid-column-start: 2;
+    margin: auto 0;
+}
+
+.exibicaoCategoriaDoacao {
+    color: #00000065;
+    text-align: center;
+    margin: auto 0;
+}
+
+.exibicaoStatusDoacao{
+    color: #ed5b01;
+    font-style: italic;
+    text-align: left;
+    font-weight: 500;
+    margin: auto 0;
+    grid-column: span 2;
+}
+
+.exibicaoValidadeDoacao, .exibicaoDonatario{
+    margin: auto 0;
+    text-align: left;
+}
+
+.exibicaoPesoDoacao, .exibicaoVoluntario {
+    margin: auto 0;
+    text-align: center;
+}
+
+.info-negrito {
+    font-weight: 600;
+}
+
+
+/* BOTÕES DE INTERAÇÃO COM A DOAÇÃO */
+.interacaoDoacao, .cancelarAcao {
+    background-color: white;
+    color: black;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    font-weight: 450;
+    cursor: pointer;
+}
+
+.interacaoDoacao:hover{
+    background-color: #ff914d;
+    border: solid 1px #ed5b01;
+}
+
+.cancelarAcao:hover {
+    background-color: red;
+    border: solid 1px #9c0d22;
+}
+
+
+/* MODAL VER DETALHES */
+.exibir-detalhes {
+    display: grid;
+    grid-template-columns: repeat(3 1fr);
+    gap: 15px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    padding-bottom: 10px;
+    align-items: center;
+    padding: 5px;
+}
+
+.exibir-detalhes > h6 {
+    grid-column: span 3;
+    color: #538b57;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 20px;
+    margin: auto;
+}
+
+.item-detalhe-doacao {
+    text-align: center;
+}
+
+.item-detalhe-doacao:first-of-type {
+    grid-column: span 3;
+}
+
+.item-detalhe-doacao > img {
+    border-radius: 10px;
+    margin: auto;
+}
+
+.item-detalhe-doacao:nth-of-type(2) {
+    grid-column: span 2;
+}
+
+.item-detalhe-doacao > .rotulo {
+    margin: 0;
+    font-weight: 500;
+    color: #538b57;
+}
+
+.item-detalhe-doacao > .conteudo {
+    margin: 0;
+}
+
+.item-detalhe-doacao:last-of-type {
+    grid-column: span 3;
+}
+
+
+/* MODAL CANCELAR PEDIDO */
+.corpo-modal-cancelar-pedido {
+    text-align: justify;
+}
+
+.corpo-modal-cancelar-pedido > h5 {
+    color: #538b57;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 20px;
+    margin: auto;
+}
+
+.corpo-modal-cancelar-pedido > p:first-of-type {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.info-destaque {
+    font-weight: 480;
+}
+
+.corpo-modal-cancelar-pedido > p:last-of-type {
+    text-align: center;
+    padding: 10px 5px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    background-color: #8cc7263a;
+}
+
+.btn-seguro {
+    background-color: #8cc726;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+.btn-seguro:hover {
+    background-color: #538b57;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+.btn-atencao {
+    background-color: #ed5b01;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+.btn-atencao:hover {
+    background-color: red;
+    border: solid 1px #9c0d22;
+}
+
+
+/* MODAL MAIS OPÇÕES */
+
+.cabecalho-doacao-receber > h5 {
+    color: #538b57;
+    text-align: center;
+    margin: 0 auto 16px;
+}
+
+.informacao-doacao-receber {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.exib-img-doacao {
+    grid-column: span 6;
+    text-align: center;
+    padding: 15px 0 0 0;
+    margin: 0;
+}
+
+.exib-img-doacao > img {
+    width: 200px;
+    border-radius: 10px;
+}
+
+.intro-doacao-receber {
+    grid-column: span 6;
+    margin: 0;
+    text-align: center;
+}
+
+.titulo-doacao {
+    grid-column: span 6;
+    font-weight: bold;
+    font-size: 17px;
+    text-align: center;
+    margin: 0;
+}
+
+.info-doador {
+    grid-column: span 2;
+    text-align: center;
+}
+
+.info-doador > .rotulo {
+    margin: 0;
+    color: #538b57;
+    font-weight: 500;
+}
+
+.info-doador > .conteudo {
+    margin: 0 0 10px 0;
+}
+
+.interacao-solicitacao-aceita {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding-bottom: 15px;
+}
+
+.interacao-solicitacao-aceita > button {
+    margin: auto;
+    width: 85%;
+    padding: 5px 0;
+}
+
+.interacao-solicitacao-aceita > button:last-of-type:hover {
+    background-color: red;
+    color: white;
+}
+
+.interacao-solicitacao-aceita > button:nth-of-type(3):hover {
+    background-color: #8cc726;
+    border: solid 1px #538b57;
+}
+
+.btn-centralizado {
+    grid-column: span 2;
+    width: 93% !important;
+    margin: auto !important;
+}
+
+.footer-com-logo {
+    padding: 0;
+}
+
+
+/* MODAL - Reportar um problema */
+.corpo-modal-problema > h5 {
+    color: #538b57;
+    text-align: center;
+    margin: 0 auto 5px;
+}
+
+.corpo-modal-problema > textarea {
+    width: 100%;
+    background-color: rgb(233, 233, 233);
+    border: solid 1px rgb(187, 187, 187);
+    color: black;
+}
+
+.corpo-modal-problema > select {
+    margin-bottom: 15px;
+    background-color: rgb(233, 233, 233);
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 5px;
+    text-align: center;
+    color: gray;
+    width: 100%;
+}
+
+.corpo-modal-problema > label {
+    margin: 0;
+}
+
+
+/* MODAL - Informações de entrega */
+.informacoes-doacao > h5 {
+    color: #538b57;
+    text-align: center;
+    margin: 0 auto 5px;
+}
+
+.informacoes-doacao {
+    text-align: center;
+}
+
+.infos-doador {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+}
+
+.infos-doador > h6 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    margin-bottom: 15px;
+}
+
+.dados-especificos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.item-info-entrega-pj:first-of-type {
+    grid-column: span 4;
+}
+
+.item-info-entrega-pj:nth-of-type(3), .item-info-entrega-pj:nth-of-type(4), .item-info-entrega-pj:nth-of-type(5), .item-info-entrega-pj:nth-of-type(6), .item-info-entrega-pj:nth-of-type(7), .item-info-entrega-pj:nth-of-type(8) {
+    grid-column: span 2;
+}
+
+.item-info-entrega-um-tel {
+    grid-column: span 3;
+}
+
+.item-info-entrega, .item-info-entrega-pj, .item-info-entrega-um-tel {
+    margin-bottom: 15px;
+}
+
+.item-info-entrega > .rotulo, .item-info-entrega-pj > .rotulo, .item-info-entrega-um-tel > .rotulo, .item-info-entrega-doisCtt > .rotulo, .item-info-entrega-vol > .rotulo {
+    font-weight: 500;
+    color: #538b57;
+    padding: 0;
+    margin: 0;
+}
+
+.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-doisCtt > .conteudo, .item-info-entrega-vol > .conteudo {
+    padding: 0;
+    margin: 0;
+}
+
+.item-info-entrega:first-of-type {
+    grid-column: span 4;
+}
+
+.item-info-entrega:nth-of-type(2), .item-info-entrega:nth-of-type(3), .item-info-entrega:nth-of-type(4), .item-info-entrega:nth-of-type(5) {
+    grid-column: span 2;
+}
+
+.item-info-entrega:last-of-type {
+    grid-column: span 6;
+}
+
+.item-info-entrega-doisCtt {
+    grid-column: span 3;
+}
+
+.link-wpp {
+    font-weight: 400;
+    cursor: pointer;
+    color: #212529;;
+}
+
+.link-wpp:hover {
+    color: #02bd37;
+    text-decoration: none;
+}
+
+.bi-whatsapp{
+    padding-left: 5px;
+    color: #02bd37;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.infos-voluntario {
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+}
+
+.infos-voluntario > h6 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    margin-bottom: 15px;
+}
+
+.dados-voluntario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.item-info-entrega-vol:first-of-type {
+    grid-column: span 2;
+}
+
+.item-info-entrega-vol:last-of-type {
+    margin-bottom: 15px;
+}
+
+.infos-voluntario > .item-inteiro {
+    grid-column: span 3;
+}
+
+.infos-voluntario > .item-inteiro > h6 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    padding-top: 10px;
+}
+
+.btn-cancela-voluntario {
+    grid-column: span 3;
+    width: 50%;
+    margin: auto;
+    padding: 5px;
+}
+
+
+
+/* RODAPÉ */
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background-color: #538b57;
+  color: #fff;
+  padding: 7px;
+}
+
+
+@media (max-width: 1000px) {
+
+    /* DENTRO DO MAIN - Título da página */
+    .doacoescadastradas > h1 {
+        padding: 45px;
+        font-family: 35px;
+    }
+
+    /* DENTRO DO MAIN - Containers de exibição das doações */
+    .doacao {
+        width: 80%;
+        margin: 0 auto 35px ;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 5px;
+    }
+
+    .sem-doacao {
+        grid-column: span 2;
+    }
+
+    .msg-sem-doacao {
+        grid-column: span 2;
+        font-size: 14px;
+    }
+
+    .exibicaoFotoDoacao {
+        width: 180px;
+        height: 130px;
+        grid-column: span 2;
+    }
+
+    .exibicaoTituloDoacao {
+        grid-column: span 2;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    .exibicaoCategoriaDoacao {
+        grid-column: span 2;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .exibicaoStatusDoacao {
+        grid-column: span 2;
+        text-align: center;
+        padding-bottom: 3px;
+    }
+
+    .exibicaoValidadeDoacao, .exibicaoValidadeDoacao {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .interacaoDoacao, .cancelarAcao {
+        padding: 7px 0;
+    }
+
+    .doacao > button {
+        margin-top: 10px;
+    }
+
+}
+
+
+.filtro {
+    /* botão de filtro */
+    background-color: #f0eded70 !important;
+    color: #538b57 !important;
+    border: 1px solid #538b57 !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 70%;
+    margin-bottom: 20px;
+  }
+    .filtro:hover {
+        background-color: #ff914d;
+        color: #fff;
+        border-color: #ff914d;
+    }
+  
+  
+  @media screen and (max-width: 768px) {
+    /* Estilos para telas menores */
+    .navbar-nav .nav-link {
+      font-size: 14px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .text-center {
+      font-size: 18px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-title {
+      font-size: 20px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-text {
+      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    .card-text1 {
+      font-size: 16px; /* Reduz o tamanho da fonte para telas menores */
+    }
+    
+  }
+
+
+  .filtros {
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+  }
+  
+  .filtros input,
+  .filtros select,
+  .filtros button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .filtros .filtro {
+    width: 48%;
+    margin-left: 0;
+  }
