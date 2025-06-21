@@ -281,53 +281,47 @@ Exibe a tela de realizar depoimentos.
     <figcaption>Figura 36 - Realizar depoimento voluntário
 </figure>
 
-### Tela "Realizar depoimento voluntário"
-Exibe a tela de realizar depoimentos.
-<figure> 
-  <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/realizar%20depoimento%20voluntario.png>
-    <figcaption>Figura 37 - Realizar depoimento voluntário
-</figure>
 
 ### Tela "Doações para transporte"
 Exibe a tela de "Doações para transporte" que consiste em doações de usuários que solicitaram um voluntário para realizar a logística. Essa tela exibe um painel com os botões "Aceitar" que aceita a solicitação enviada para o voluntário e o botão "instruções de entrega"
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Doa%C3%A7%C3%B5es%20para%20transporte.png>
-    <figcaption>Figura 38 - Doações para transporte
+    <figcaption>Figura 37 - Doações para transporte
 </figure>
 
 ### Tela "Doações para transporte" instruções de entrega
 Exibe as instruções de entrega dentro da tela "Doações para transporte", nela apresentam informações para contato entre os perfis a fim de realizar a entrega da doação.
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/instru%C3%A7%C3%B5es%20de%20entrega.png>
-    <figcaption>Figura 39 - Instruções de entrega
+    <figcaption>Figura 38 - Instruções de entrega
 </figure>
 
 ### Tela "Entregas pendentes" 
 Exibe a tela de "Entregas pendentes" que consiste em doações que o voluntário aceitou realizar a entrega. Essa tela da a possibilidade da confirmação da finalização da entrega por parte do voluntário
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/entregas%20pendentes.png>
-    <figcaption>Figura 40 - Entregas pendentes
+    <figcaption>Figura 39 - Entregas pendentes
 </figure>
 
 ### Tela "Doações Entregues" 
 Exibe a tela de "Doações entregues" que consiste em doações que o voluntário confirmou a entrega. Essa tela da a possibilidade do voluntário visualizar um comprovante da entrega, relatar um problema que ocorreu durante a logistica e por fim avaliar os outros usuários envolvidos na doação
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/doa%C3%A7%C3%B5es%20entregues%20.png>
-    <figcaption>Figura 41 - Doações Entregues
+    <figcaption>Figura 40 - Doações Entregues
 </figure>
 
 ### Tela "Doações Entregues" Comprovante
 Exibe o comprovante existente na tela de "Doações Entregues", que resume as informações pertinentes ao processo da entrega da doação 
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/comprovante%20de%20entrega%20voluntario.png>
-    <figcaption>Figura 42 - Comprovante
+    <figcaption>Figura 41 - Comprovante
 </figure>
 
 ### Tela "Doações Entregues" Relatar problemas
 Exibe uma caixa de texto para relatar problemas encontrados durante a logistica dentro da tela de "Doações Entregues",
 <figure> 
   <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/Telas%20volunt%C3%A1rio/Relatar%20problema%20voluntario.png>
-    <figcaption>Figura 43 - Relatar problemas voluntário
+    <figcaption>Figura 42 - Relatar problemas voluntário
 </figure>
 
 ### Tela "Doações Entregues" Avaliação 
