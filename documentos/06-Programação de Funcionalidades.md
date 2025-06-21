@@ -194,8 +194,7 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RNF-05: A aplicação deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo a privacidade e o tratamento seguro das informações dos usuários.<br>
-RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
+RF-16	A aplicação deve permitir que os usuários visualizem e atualizem suas informações pessoais, além de possibilitar a exclusão da conta de forma permanente.
 
 
 #### Artefatos da funcionalidade
