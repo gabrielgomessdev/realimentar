@@ -58,7 +58,7 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
+RF-02: A aplicação deve permitir deve permitir que os usuários façam login e logout en suas contas.
 
 
 #### Estrutura de dados
@@ -91,7 +91,7 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
+RF-15	A aplicação deve permitir que os usuários recuperem o acesso à conta por meio de redefinição de senha.	
 
 
 #### Artefatos da funcionalidade
@@ -114,7 +114,7 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
+RF-17	A aplicação deve permitir que qualquer visitante entre em contato com a plataforma por meio de um formulário de mensagem.
 
 ### Estrutura de dados
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/prints-prog-funcionalidades/fazer_contato.jpeg>
@@ -142,7 +142,7 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RF-02: A aplicação deve permitir aos usuários fazerem o login em suas contas.
+RF-16	A aplicação deve permitir que os usuários visualizem e atualizem suas informações pessoais, além de possibilitar a exclusão da conta de forma permanente.
 
 
 #### Artefatos da funcionalidade
@@ -166,7 +166,7 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
+RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 
 #### Estrutura de dados
@@ -194,7 +194,8 @@ Responsável: Gabriel
 
 #### Requisito atendido
 
-RNF-05: A aplicação deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo a privacidade e o tratamento seguro das informações dos usuários.
+RNF-05: A aplicação deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo a privacidade e o tratamento seguro das informações dos usuários.<br>
+RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 
 #### Artefatos da funcionalidade
@@ -221,7 +222,7 @@ Permite que um usuário do tipo doador insira uma doação sob sua responsabilid
 
 #### Requisito atendido
 
-RF-03: A aplicação deve permitir a criação de um post para a doação de alimentos, onde os doadores possam fornecer informações detalhadas, como: tipo de alimento, data de validade, quantidade e local de retirada dos alimentos;
+RF-03	A aplicação deve permitir a criação de um post para a doação, contendo informações detalhadas como tipo de alimento, data de validade, quantidade e local de retirada da doação, fornecidas pelo doador, assim como a exclusão dessa publicação, se necessário.
 
 
 #### Estrutura de dados
@@ -288,6 +289,7 @@ Permite que o doador visualize novamente os dados inseridos no cadastro da doaç
 
 #### Requisito atendido
 
+RF-03	A aplicação deve permitir a criação de um post para a doação, contendo informações detalhadas como tipo de alimento, data de validade, quantidade e local de retirada da doação, fornecidas pelo doador, assim como a exclusão dessa publicação, se necessário.<br>
 RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
 
 
@@ -326,6 +328,7 @@ Permite que o doador retire uma doação cadastrada por ele da plataforma, desde
 
 #### Requisito atendido
 
+RF-03	A aplicação deve permitir a criação de um post para a doação, contendo informações detalhadas como tipo de alimento, data de validade, quantidade e local de retirada da doação, fornecidas pelo doador, assim como a exclusão dessa publicação, se necessário.<br>
 RF-04: A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
 
 
@@ -361,7 +364,7 @@ Permite que o doador veja se e quais foram os donatários que se interessam em r
 
 #### Requisito atendido
 
-RF-06: A aplicação deve permitir que o doador confirme a solicitação de doação realizada por um donatário.
+RF-06	A aplicação deve permitir que o doador gerencie as solicitações recebidas a uma doação cadastrada sob sua reponsabilidade.
 
 
 ### Estrutura de dados
@@ -399,7 +402,7 @@ Para que seja possível que o doador entre em contato com o donatário para comb
 
 #### Requisito atendido
 
-RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário;<br>
+RF-10	A aplicação deve disponibilizar aos três perfis de usuário (doador, donatário e voluntário) os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação<br>
 RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 
@@ -430,7 +433,7 @@ Caso o doador e o donatário não consigam estabelecer sozinhos a logística de 
 
 #### Requisito atendido
 
-RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
+RF-07: A aplicação deve permitir que o usuário com perfil de voluntário visualize a lista de doações que necessitam de transporte e realizar o aceite para a execução da entrega.
 
 
 #### Estrutura de dados
@@ -502,8 +505,9 @@ Caso o doador esteja enfrentando algum problema que impeça ou dificulte a reali
 
 #### Requisito atendido
 
-RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário;<br>
-RF-14	A aplicação deve permitir que o doador entregue a doação.
+RF-10: A aplicação deve disponibilizar aos três perfis de usuário (doador, donatário e voluntário) os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação;<br>
+RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas;<br>
+RF-18:	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 
 #### Estrutura de dados
@@ -538,7 +542,7 @@ Permite que o doador confirme a conclusão da sua participação do processo de 
 
 #### Requisitos atendidos
 
-RF-08: A aplicação deve permitir que o voluntário confirme a finalização da entrega;<br>
+RF-08: A aplicação deve permitir que os três perfis de usuário (doador, donatário e voluntário) possam confirmar a finalização de uma doação após o processo de entrega;<br>
 RF-14: A aplicação deve permitir que o doador entregue a doação.
 
 
@@ -574,7 +578,8 @@ Permite que o doador avalie os demais envolvidos no processo da doação com uma
 
 #### Requisito atendido
 
-RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
+RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas;<br>
+RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 
 #### Estrutura de dados
@@ -669,8 +674,8 @@ Responsável: Igor
 #### Requisito atendido
 
 
-RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
-
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis; <br>
+RF-11	A aplicação deve permitir que usuários dos três perfis encontrem doações com base em critérios relevantes, como tipo de alimento e localização geográfica, de acordo com suas necessidades individuais.
 
 #### Estrutura de dados (caso haja)
 
@@ -702,8 +707,8 @@ Responsável: Igor
 
 #### Requisito atendido
 
-RF-05	A aplicação deve permitir que o donatário faça a solicitação de uma doação com base nos posts disponíveis.
-RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis; <br>
+RF-05	A aplicação deve permitir que o donatário gerencie pedidos feitos às doações disponíveis.
 
 
 #### Artefatos da funcionalidade
@@ -731,7 +736,7 @@ Responsável: Igor
 
 #### Requisito atendido
 
-RF-11	A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.
+RF-11	A aplicação deve permitir que usuários dos três perfis encontrem doações com base em critérios relevantes, como tipo de alimento e localização geográfica, de acordo com suas necessidades individuais.
 RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.
 
 
@@ -761,9 +766,9 @@ Responsável: Caio
 
 #### Requisito atendido
 
-RF-13	A aplicação deve permitir que o donatário realize a coleta da doação.
-
-
+RF-13	A aplicação deve permitir que o donatário realize a coleta da doação; <br>
+RF-10	A aplicação deve disponibilizar aos três perfis de usuário (doador, donatário e voluntário) os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação; <br>
+RF-08	A aplicação deve permitir que os três perfis de usuário (doador, donatário e voluntário) possam confirmar a finalização de uma doação após o processo de entrega.
 
 
 #### Artefatos da funcionalidade
@@ -790,7 +795,8 @@ Responsável: Caio
 
 #### Requisito atendido
 
-RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis.	
+RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis; <br>
+RF-09	A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.
 
 
 
@@ -818,8 +824,7 @@ Responsável: Igor
 
 #### Requisito atendido
 
-RF-07	A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
-
+RF-07	A aplicação deve permitir que o usuário com perfil de voluntário visualize a lista de doações que necessitam de transporte e realizar o aceite para a execução da entrega.
 
 
 
@@ -859,8 +864,8 @@ Responsável: Caio
 
 #### Requisito atendido
 
-RF-12	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.	
-
+RF-12	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas; <br>
+RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 
 #### Artefatos da funcionalidade
@@ -924,7 +929,7 @@ Responsável: Karolainy
 
 #### RF-07
 
-RF-07: A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.
+RF-07: A aplicação deve permitir que o usuário com perfil de voluntário visualize a lista de doações que necessitam de transporte e realizar o aceite para a execução da entrega.
 
 
 #### Artefatos da funcionalidade
@@ -958,7 +963,7 @@ Responsável: Henrique
 
 #### RF-08
 
-RF-08: A aplicação deve permitir que o voluntário confirme a finalização da entrega.
+RF-08: A aplicação deve permitir que os três perfis de usuário (doador, donatário e voluntário) possam confirmar a finalização de uma doação após o processo de entrega.	.
 
 
 #### Artefatos da funcionalidade
@@ -1067,7 +1072,7 @@ Responsável: Henrique
 
 #### RF-10
 
-RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.
+RF-10: A aplicação deve disponibilizar aos três perfis de usuário (doador, donatário e voluntário) os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação.
 
 
 #### Artefatos da funcionalidade
@@ -1158,7 +1163,8 @@ Responsável: Karolainy
 
 #### RF-12
 
-RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
+RF-12: A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas;<br>
+RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 
 #### Artefatos da funcionalidade
@@ -1193,8 +1199,8 @@ Responsável: Henrique
 
 #### RF-10
 
-RF-10: A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.
-
+RF-12	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas; <br>
+RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
 
 #### Artefatos da funcionalidade
 
