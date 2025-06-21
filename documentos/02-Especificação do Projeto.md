@@ -77,7 +77,7 @@
 
 |ID    | Descrição                | Prioridade |
 |-------|---------------------------------|----|
-| RF-01 | A aplicação deve permitir ocadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | ALTA   | 
+| RF-01 | A aplicação deve permitir o cadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | ALTA   | 
 | RF-02 | A aplicação deve permitir deve permitir que os usuários façam login e logout en suas contas.  | ALTA  |
 | RF-03 | A aplicação deve permitir a criação de um post para a doação, contendo informações detalhadas como tipo de alimento, data de validade, quantidade e local de retirada da doação, fornecidas pelo doador, assim como a exclusão dessa publicação, se necessário. | ALTA  |
 | RF-04 | A aplicação deve oferecer uma visualização dos posts de doação disponíveis.  | ALTA  |
@@ -91,6 +91,11 @@
 | RF-12 | A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.  | MÉDIA  |
 | RF-13 | A aplicação deve permitir que o donatário realize a coleta da doação.  | MÉDIA  |
 | RF-14 | A aplicação deve permitir que o doador entregue a doação.  | MÉDIA  |
+| RF-15 | A aplicação deve permitir que os usuários recuperem o acesso à conta por meio de redefinição de senha.  | ALTA  |
+| RF-16 | A aplicação deve permitir que os usuários visualizem e atualizem suas informações pessoais, além de possibilitar a exclusão da conta de forma permanente.  | MÉDIA  |
+| RF-17 | A aplicação deve permitir que qualquer visitante entre em contato com a plataforma por meio de um formulário de mensagem.  | BAIXA  |
+| RF-18 | A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.  | MÉDIA  |
+
 
 
 **Prioridade: Alta / Média / Baixa. 
