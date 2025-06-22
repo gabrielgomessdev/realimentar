@@ -342,8 +342,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 | Caso de Teste | CT-1: Verificar a exibição das doações que aguardam transporte. |
 |:---|:---|
-| Objetivo |  |
-| Resultados obtidos |  |
+| Objetivo | Verificar se estão sendo exibidas corretamente, na página “Doações para Transporte”, as doações cujo campo voluntario esteja definido como true (indicando que aguardam aceitação por parte de um voluntário).|
+| Resultados obtidos |As doações com valor true no campo voluntario foram exibidas corretamente como cards na interface, permitindo a visualização por parte do voluntário.|
 | Responsável pela execução | Henrique |
 
 ### Evidência
