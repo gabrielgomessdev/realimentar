@@ -39,8 +39,8 @@ let userLogado;
 window.onload = function () {
   userLogado = JSON.parse(localStorage.getItem("userLogado"));
   if (!userLogado) {
-    alert("Usuário não encontrado, faça o login!")
-    window.location.href = "../../index.html";
+    alert("ERRO!\nUsuário não encontrado, faça o login!")
+    window.location.href = "../index.html";
     return;
   }
 
@@ -196,7 +196,7 @@ function logout() {
 
   sessionStorage.clear();
 
-  window.location.href = '../../index.html';
+  window.location.href = '../index.html';
 }
 
 // Função para excluir o cadastro para o usuário e inativar no localStorage
@@ -228,7 +228,7 @@ function excluirCadastro() {
     sessionStorage.clear();
 
     alert("EXCLUSÃO REALIZADA COM SUCESSO!\nSeu cadastro foi excluído da ReAlimentar. Lamentamos que você tenha ido embora. Caso queira deixar uma mensagem ou informar algum erro ou problema no site, entre em contato conosco através da seção 'Contato' na página principal.");
-    window.location.href = "../../index.html";
+    window.location.href = "../index.html";
   } else {
     alert("EXCLUSÃO NÃO REALIZADA!\nNenhum usuário logado foi encontrado.");
   }

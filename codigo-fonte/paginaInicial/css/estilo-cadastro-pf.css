@@ -315,7 +315,7 @@ footer p{
     }
 
     .dados-registro .item-form:nth-of-type(14), .dados-registro .item-form:nth-of-type(15)  {
-        grid-column: span 1;
+        grid-column: span 2;
     }
 
     .dados-registro .item-form:nth-of-type(14) input::placeholder{

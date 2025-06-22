@@ -75,9 +75,9 @@ document.addEventListener("DOMContentLoaded", function () {
 /*Alterar imagem do carrossel para telas maiores*/
 function trocarImagensCarrossel() {
   const imagens = [
-    { id: "img1", pequena: "../img/carrossel1.jpg", grande: "../img/carrossel4.png" },
-    { id: "img2", pequena: "../img/carrossel2.jpg", grande: "../img/carrossel5.png" },
-    { id: "img3", pequena: "../img/carrossel3.jpg", grande: "../img/carrossel6.png" },
+    { id: "img1", pequena: "./img/carrossel1.jpg", grande: "./img/carrossel4.png" },
+    { id: "img2", pequena: "./img/carrossel2.jpg", grande: "./img/carrossel5.png" },
+    { id: "img3", pequena: "./img/carrossel3.jpg", grande: "./img/carrossel6.png" },
   ];
 
   const seTelaGrande = window.innerWidth >= 1024;
