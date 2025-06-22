@@ -671,7 +671,7 @@ Responsável: Igor
 RF-04	A aplicação deve oferecer uma visualização dos posts de doação disponíveis; <br>
 RF-11	A aplicação deve permitir que usuários dos três perfis encontrem doações com base em critérios relevantes, como tipo de alimento e localização geográfica, de acordo com suas necessidades individuais.
 
-#### Estrutura de dados (caso haja)
+
 
 
 
@@ -711,7 +711,9 @@ RF-05	A aplicação deve permitir que o donatário gerencie pedidos feitos às d
 • doacoesdisp.css<br>
 • doacoesdisp.js<br>
 • filtro.js
+#### Estrutura de dados
 
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/117bb083bb0267a500a5c19c601e62c7ba6f2f9d/documentos/img/telasDonatario/%5BDonatario%5D-pedido.png>
 
 #### Instruções de acesso
 
@@ -755,7 +757,7 @@ Caminho: Login > aba de Doações > Doações Disponíveis > Mostrar Filtros > F
 
 Responsável: Caio
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Instru%C3%A7%C3%B5es%20de%20Entrega%207.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/117bb083bb0267a500a5c19c601e62c7ba6f2f9d/documentos/img/telasDonatario/%5BDonatario%5D-instru%C3%A7%C3%B5es.png>
 
 
 #### Requisito atendido
@@ -767,9 +769,9 @@ RF-08	A aplicação deve permitir que os três perfis de usuário (doador, donat
 
 #### Artefatos da funcionalidade
 
-• MinhasSolicitacoes.html
-• minhasSolicitacoes.js
-• minhassolicitacoes.css
+• MinhasSolicitacoes.html<br>
+• minhasSolicitacoes.js<br>
+• minhassolicitacoes.css<br>
 
 
 #### Instruções de acesso
@@ -786,6 +788,7 @@ Responsável: Caio
 
 <img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Minhas%20Solicita%C3%A7%C3%B5es%205.png>
 
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/117bb083bb0267a500a5c19c601e62c7ba6f2f9d/documentos/img/telasDonatario/%5BDoanatario%5D-finalizada.png>
 
 #### Requisito atendido
 
@@ -797,9 +800,9 @@ RF-09	A aplicação deve gerar um histórico referente às doações finalizadas
 
 #### Artefatos da funcionalidade
 
-• MinhasSolicitacoes.html
-• minhasSolicitacoes.js
-• minhassolicitacoes.css
+• MinhasSolicitacoes.html<br>
+• minhasSolicitacoes.js<br>
+• minhassolicitacoes.css<br>
 
 
 #### Instruções de acesso
@@ -813,7 +816,7 @@ Caminho: Login > aba de Doações > Doações Disponíveis > clicar na doação 
 
 Responsável: Igor
 
-<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/main/documentos/img/telasDonatario/ReAlimentar%20-%20Solicitar%20volunt%C3%A1rio%208.png>
+<img src=https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/blob/117bb083bb0267a500a5c19c601e62c7ba6f2f9d/documentos/img/telasDonatario/%5BDonatario%5D-voluntario.png>
 
 
 #### Requisito atendido
@@ -867,8 +870,6 @@ RF-19	A aplicação deve permitir que usuários autenticados relatem problemas s
 • minhassolicitacoes.css<br>
 • avalicao.js
 
-#### Estrutura de Dados
-[Caso exista estrutura de dados, adicione aqui]
 
 #### Instruções de acesso
 
@@ -898,8 +899,7 @@ RF-09	A aplicação deve gerar um histórico referente às doações finalizadas
 • minhasSolicitacoes.js<br>
 • minhassolicitacoes.css
 
-#### Estrutura de Dados
-[Caso exista estrutura de dados, adicione aqui]
+
 
 #### Instruções de acesso
 
