@@ -37,3 +37,22 @@ function contato(){
     window.location.href = "../../index.html";
 
 }
+
+
+
+    // Funções de popup
+    function abrirPopup(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function fecharPopup(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    window.addEventListener('click', function (e) {
+      document.querySelectorAll('.popup-overlay').forEach(popup => {
+        if (e.target === popup) {
+          popup.style.display = 'none';
+        }
+      });
+    });
