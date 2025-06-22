@@ -95,6 +95,7 @@
 | RF-16 | A aplicação deve permitir que os usuários visualizem e atualizem suas informações pessoais, além de possibilitar a exclusão da conta de forma permanente.  | MÉDIA  |
 | RF-17 | A aplicação deve permitir que qualquer visitante entre em contato com a plataforma por meio de um formulário de mensagem.  | BAIXA  |
 | RF-18 | A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.  | MÉDIA  |
+| RF-19 | A aplicação deve permitir que usuários autenticados relatem problemas sobre uma doação ou sobre o processo.  | MÉDIA  |
 
 
 
