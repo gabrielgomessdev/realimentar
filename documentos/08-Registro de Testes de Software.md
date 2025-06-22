@@ -398,7 +398,23 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 <hr>
 
-| Caso de Teste | CT-5: Verificar exibição de instruções de entrega para o voluntário. |
+| Caso de Teste | CT-5: Realizar avaliação de uma doação. |
+|:---|:---|
+| Objetivo |  |
+| Resultados obtidos |  |
+| Responsável pela execução | Henrique |
+
+### Evidência
+
+<a href="https://drive.google.com/file/d/1mL0xZPS8NLB2IbUrehNVuQovrTzcEsgK/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
+<hr>
+
+<hr>
+
+| Caso de Teste | CT-6: Permitir que os usuários de perfil voluntário possam relatar algum problema durante o processo de comunicação com o doador ou donatário quando uma doação for entregue. |
 |:---|:---|
 | Objetivo |  |
 | Resultados obtidos |  |
@@ -406,10 +422,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 ### Evidência
 
-<a href="https://drive.google.com/file/d/15Htfyt1h2EF6vrLdR9YPUb2jFVQZEwbp/view"  target="_blank">
+<a href="https://drive.google.com/file/d/12IS-1Mt1cXrHkoQJvhaHaxBaEm0kOHPW/view"  target="_blank">
   <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo">
 </a>
-
-<hr>
 
 [Consolidado das Evidências dos Testes do Software ReAlimentar (Vídeos)](https://drive.google.com/drive/folders/1srC20M_H1Ucywiv-Xxkf5YaAb2IaIJx4?usp=sharing)
