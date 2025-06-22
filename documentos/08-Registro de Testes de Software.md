@@ -358,8 +358,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 | Caso de Teste | CT-2: Verificar a confirmação feita pelo voluntário. |
 |:---|:---|
-| Objetivo |  |
-| Resultados obtidos |  |
+| Objetivo |Verificar se o voluntário consegue confirmar que realizou a entrega de uma doação por meio da tela “Entregas Pendentes”.|
+| Resultados obtidos |Ao clicar no botão de confirmação, o status da doação foi corretamente atualizado para “Aguardando demais confirmações”, indicando que a ação do voluntário foi registrada com sucesso no sistema.|
 | Responsável pela execução | Karolainy |
 
 ### Evidência
