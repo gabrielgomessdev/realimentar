@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
     div.innerHTML = `
     <div class="card-deck">
       <div class="card">
-        <img class="card-img-top" src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada">
+        <img class="card-img-top" src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada">
         <div class="card-body">
           <a class="card-title" href="#"><h5>${doacao.titulo}</h5></a>
           <p class="card-text">Alimentos próprios para consumo até ${doacao.validadeExibicao}.</p>
