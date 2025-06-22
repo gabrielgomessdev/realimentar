@@ -46,7 +46,7 @@ function depoimentos(){
     nomeUser:  ehAnonimo ? userLogado.nomeExibicao : nome.value,
     tipoUser:  perfil,
     textodepoimentoUser: textodepoimento.value,
-    imagem:    ehAnonimo ? '/codigo-fonte/img/profile.png' : userLogado.fotoPerfil,
+    imagem:    ehAnonimo ? '../../img/profile.png' : userLogado.fotoPerfil,
     identificadorUser: identificador
     };
 
@@ -55,6 +55,6 @@ function depoimentos(){
 
     alert(`DEPOIMENTO REALIZADO COM SUCESSO!\n${nome.value}, a equipe ReAlimentar agradece pelo apoio!`);
     form.reset();
-    window.location.href = "minhaconta.html";
+    window.location.href = "../../minhaconta.html";
 
 } 
