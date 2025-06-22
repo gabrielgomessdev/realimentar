@@ -43,13 +43,27 @@
           <label id="emailLabel" for="email_login">E-mail, CPF ou CNPJ: <i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
           <input type="text" id="email_login" name="email_login" required placeholder="Insira seu e-mail, CPF ou CNPJ" />
           <script>
-            const cpfInput = document.getElementById('email_login');
-            IMask(cpfInput, {
-              mask: [
-                { mask: '000.000.000-00' },  // cpf
-                { mask: '00.000.000/0000-00' }  // cnpj
-              ]
-            });
+            document.getElementById('email_login').addEventListener('blur', function() {
+              const loginInserido = document.getElementById('email_login');
+              let entradaLogin = loginInserido.value;
+              let maskInstance = null;
+
+              if (entradaLogin.includes('@')) {
+                console.log('É email')
+                if (maskInstance) {
+                  maskInstance.destroy();
+                  maskInstance = null;
+                }
+
+              } else {
+                maskInstance = IMask(email_login, {
+                  mask: [
+                    { mask: '000.000.000-00' },  // cpf
+                    { mask: '00.000.000/0000-00' }  // cnpj
+                  ]
+                });
+              }
+            })
           </script>
 
           <label id="senhaLabel" for="senha_login">Senha: <i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
