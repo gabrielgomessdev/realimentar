@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
     div.innerHTML = `
     <div class="card-deck">
       <div class="card">
-        <img class="card-img-top" src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada">
+        <img class="card-img-top" src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada">
         <div class="card-body">
           <a class="card-title" href="doacoes_disponiveis.html"><h5>${doacao.titulo}</h5></a>
           <p class="card-text">Alimentos próprios para consumo até ${doacao.validadeExibicao}.</p>
@@ -75,9 +75,9 @@ document.addEventListener("DOMContentLoaded", function () {
 /*Alterar imagem do carrossel para telas maiores*/
 function trocarImagensCarrossel() {
   const imagens = [
-    { id: "img1", pequena: "/codigo-fonte/img/carrossel1.jpg", grande: "/codigo-fonte/img/carrossel4.png" },
-    { id: "img2", pequena: "/codigo-fonte/img/carrossel2.jpg", grande: "/codigo-fonte/img/carrossel5.png" },
-    { id: "img3", pequena: "/codigo-fonte/img/carrossel3.jpg", grande: "/codigo-fonte/img/carrossel6.png" },
+    { id: "img1", pequena: "../img/carrossel1.jpg", grande: "../img/carrossel4.png" },
+    { id: "img2", pequena: "../img/carrossel2.jpg", grande: "../img/carrossel5.png" },
+    { id: "img3", pequena: "../img/carrossel3.jpg", grande: "../img/carrossel6.png" },
   ];
 
   const seTelaGrande = window.innerWidth >= 1024;
