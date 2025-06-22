@@ -34,6 +34,6 @@ function contato(){
 
     alert(`MENSAGEM ENVIADA COM SUCESSO!\n${nome.value}, a equipe ReAlimentar recebeu seu contato e, em breve, retornará através do email principal cadastrado.`);
     form.reset();
-    window.location.href = "../index.html";
+    window.location.href = "./index.html";
 
 }
