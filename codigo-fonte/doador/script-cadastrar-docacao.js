@@ -125,14 +125,14 @@ function cadastrarDoacao(){
             console.log('Todas as doações: ', doacoes);
 
             alert('DOAÇÃO CADASTRADA COM SUCESSO!\nAgradecemos pela parceria.\n\nNão se esqueça de revisar e confirmar a publicação da doação para que ela se torne visível aos donatários da ReAlimentar');
-            window.location.href = 'doacoes_cadastradas.html';
+            window.location.href = './doacoes_cadastradas.html';
 
         }
     
     }
         // Se não tem imagem, usa a padrão
     if (!file) {
-        prosseguirComCadastro("/codigo-fonte/img/semimagem.jpg");
+        prosseguirComCadastro("../img/semimagem.jpg");
     } else {
         let reader = new FileReader();
         reader.onload = function (e) {
@@ -272,7 +272,7 @@ function exibirDoacoesCadastradas () {
 
                     if (doacao.status == "Aguardando confirmação do doador") {
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
@@ -423,7 +423,7 @@ function exibirDoacoesCadastradas () {
                                     <div class="doacao-a-excluir">
                                         <h6>Doação a ser excluída</h6>
                                         <div class="item-visualizacao-exclusao">
-                                            <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
+                                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
                                         </div>
                                         
                                         <div class="item-visualizacao-exclusao">
@@ -472,7 +472,7 @@ function exibirDoacoesCadastradas () {
                     } else if (doacao.status == "Disponível para solicitações") {
 
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
@@ -499,7 +499,7 @@ function exibirDoacoesCadastradas () {
                                             <div class="container-solicitacoes"></div>
                                         </div>
                                         <div class="modal-footer footer-com-logo">
-                                            <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                                            <img src="../img/ReAlimentar - Colorido.png" width= "200px">
                                         </div>
                                     </div>
                                 </div>
@@ -525,7 +525,7 @@ function exibirDoacoesCadastradas () {
                                     <div class="doacao-a-excluir">
                                         <h6>Doação a ser excluída</h6>
                                         <div class="item-visualizacao-exclusao">
-                                            <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" height="auto" width="200px">
+                                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" height="auto" width="200px">
                                         </div>
                                         
                                         <div class="item-visualizacao-exclusao">
@@ -609,7 +609,7 @@ function exibirDoacoesCadastradas () {
                                     divPedido.classList.add('solicitacao');
                                     divPedido.innerHTML = `
                                         <figure class="exib-padrao-donatario">
-                                            <img src="/codigo-fonte/img/profile.png">
+                                            <img src="../img/profile.png">
                                         </figure>
                                         <p class="nome-solicitante">${pedido.nome}</p>
                                         <p class= "intro-solicitante">solicitou essa doação!</p>
@@ -663,7 +663,7 @@ function exibirDoacoesCadastradas () {
                         let doadorLogado = JSON.parse(localStorage.getItem('userLogado'));
 
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
@@ -718,7 +718,7 @@ function exibirDoacoesCadastradas () {
                                         </div>
                                     </div>
                                     <div class="modal-footer footer-com-logo">
-                                        <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                                        <img src="../img/ReAlimentar - Colorido.png" width= "200px">
                                     </div>
                                 </div>
                             </div>
@@ -753,7 +753,7 @@ function exibirDoacoesCadastradas () {
                                         </div>
                                     </div>
                                     <div class="modal-footer footer-com-logo">
-                                        <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                                        <img src="../img/ReAlimentar - Colorido.png" width= "200px">
                                     </div>
                                 </div>
                             </div>
@@ -1038,7 +1038,7 @@ function exibirDoacoesCadastradas () {
                         }
 
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status === 'Doação finalizada' ? doacao.status : "Aguardando demais confirmações"}</p>
@@ -1528,7 +1528,7 @@ atualizarContador();
 
     // redireciona o usuário para o minhaconta 
     window.onafterprint = function () {
-    window.location.href = "minhaconta.html";
+    window.location.href = "./minhaconta.html";
     };
   }
 
