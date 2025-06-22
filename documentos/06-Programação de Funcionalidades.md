@@ -432,7 +432,7 @@ Caso o doador e o donatário não consigam estabelecer sozinhos a logística de 
 
 #### Requisito atendido
 
-RF-07: A aplicação deve permitir que o usuário com perfil de voluntário visualize a lista de doações que necessitam de transporte e realizar o aceite para a execução da entrega.
+RF-20: A aplicação deve permitir que usuários com perfil de doador e donatário solicitem o intermédio de um voluntário
 
 
 #### Estrutura de dados
@@ -504,10 +504,7 @@ Caso o doador esteja enfrentando algum problema que impeça ou dificulte a reali
 
 #### Requisito atendido
 
-RF-10: A aplicação deve disponibilizar aos três perfis de usuário (doador, donatário e voluntário) os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação;<br>
-RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas;<br>
-RF-18:	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
-
+RF-19: A aplicação deve permitir que usuários autenticados relatem problemas sobre uma doação ou sobre o processo.
 
 #### Estrutura de dados
 
@@ -577,9 +574,7 @@ Permite que o doador avalie os demais envolvidos no processo da doação com uma
 
 #### Requisito atendido
 
-RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas;<br>
-RF-18	A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.
-
+RF-12:	A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.
 
 #### Estrutura de dados
 
