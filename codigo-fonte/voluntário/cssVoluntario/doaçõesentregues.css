@@ -62,7 +62,7 @@ h1 {
   font-weight: bold;
 }
 
-/* Painel de doação */
+/* Painel de doação 
 
 .painel {
   max-width: 1000px;
@@ -78,7 +78,7 @@ h1 {
   margin-top: 1rem;
 }
 
-/* Imagem do painel */
+/* Imagem do painel 
 img.kit {
   height: 210px;
   width: 260px;
@@ -92,7 +92,7 @@ img.kit {
   margin-left: 330px;
 }
 
-/* Informações do conteúdo dentro do painel */
+/* Informações do conteúdo dentro do painel 
 .info {
   display: flex;
   flex-wrap: wrap;
@@ -109,7 +109,7 @@ img.kit {
   text-align: left;
 }
 
-/* Agrupamento da imagem + título */
+/* Agrupamento da imagem + título 
 
 
 .painel strong {
@@ -117,13 +117,13 @@ img.kit {
   color: #538b57;
 }
 
-.painel span {
+/*.painel span {
   font-style: italic;
   font-size: 0.95rem;
   color: #ff914d;
-}
+}*/
 
-/* Botões */
+/* Botões 
 .botoes {
   margin-top: 30px;
   align-items: center;
@@ -146,7 +146,7 @@ img.kit {
   border-color: #ff914d;
 }
 
-/* Overlay - início do popup do cabeçalho*/
+/* Overlay - início do popup do cabeçalho
 .overlay {
   position: fixed;
   top: 0;
@@ -159,13 +159,13 @@ img.kit {
   transition: opacity 0.3s ease;
 }
 
-/* Mostrar o popup ao clicar */
+/* Mostrar o popup ao clicar 
 .overlay:target {
   visibility: visible;
   opacity: 1;
 }
 
-/* Janela do popup */
+/* Janela do popup 
 .popup {
   background: #f0eded;
   width: 90%;
@@ -187,7 +187,7 @@ img.kit {
   text-decoration: none;
 }
 
-/* Botão de fechar */
+/* Botão de fechar 
 .fechar {
   position: absolute;
   top: 10px;
@@ -211,7 +211,7 @@ footer {
 }
 
 
-/* pop up das instruções */
+/* pop up das instruções 
 
 .popup-overlay {
   position: fixed;
@@ -260,8 +260,226 @@ footer {
   color: #000;
 }
 
+/* DENTRO DO MAIN - Containers de exibição das doações */
+.painel, #aviso-sem-entregues {
+    width: 60%;
+    background-color: #8cc7263a;
+    padding: 25px 10px;
+    margin: 0 auto 50px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    color: #000;
+}
 
-/* Responsividade geral */
+b {
+  font-weight: 550;
+}
+
+.sem-doacao {
+    text-align: center;
+    margin: auto;
+    font-size: 18px;
+    font-weight: 500;
+    grid-column: span 3;
+}
+
+.msg-sem-doacao {
+    text-align: center;
+    margin: auto;
+    font-size: 16px;
+    grid-column: span 3;
+}
+
+.exibicaoFotoDoacao {
+    height: 210px;
+    width: 260px;
+    margin: auto;
+    border-radius: 20px;
+    grid-row: 1/5;
+}
+
+.exibicaoTituloDoacao {
+    font-weight: 700;
+    font-size: 19px;
+    text-align: left;
+    grid-column-start: 2;
+    margin: auto 0;
+}
+
+.exibicaoCategoriaDoacao {
+    color: #00000065;
+    text-align: center;
+    margin: auto 0;
+}
+
+.exibicaoStatusDoacao{
+    color: #ed5b01;
+    font-style: italic;
+    text-align: left;
+    font-weight: 500;
+    margin: auto 0;
+    grid-column: span 2;
+}
+
+.exibicaoValidadeDoacao, .exibicaoDonatario{
+    margin: auto 0;
+    text-align: left;
+}
+
+.exibicaoPesoDoacao, .exibicaoVoluntario {
+    margin: auto 0;
+    text-align: center;
+}
+
+.info-negrito {
+    font-weight: 600;
+}
+
+/* Botões de interação */
+.interacaoDoacao, .excluirDoacao {
+    background-color: white;
+    color: black;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 10px;
+    font-weight: 450;
+    cursor: pointer;
+}
+
+.interacaoDoacao:hover, #maisOpcoes[aria-expanded="true"]{
+    background-color: #ff914d;
+    border: solid 1px #ed5b01;
+}
+
+.excluirDoacao:hover {
+    background-color: red;
+    border: solid 1px #9c0d22;
+}
+
+.dropdown-item:hover{
+  background-color: #8cc726;
+  color: #fff;
+  font-weight: 450;
+}
+
+/* MODAL - Gerais*/
+.btn-atencao {
+    background-color: #ed5b01;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+.btn-atencao:hover {
+    background-color: red;
+    border: solid 1px #9c0d22;
+}
+
+.btn-seguro {
+    background-color: #8cc726;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+.btn-seguro:hover {
+    background-color: #538b57;
+    border: solid 1px rgb(187, 187, 187);
+}
+
+/* MODAL - Reportar um problema */
+.corpo-modal-problema > h5 {
+    text-align: center;
+    font-size: 18px;
+    color: #538b57;
+    padding-top: 10px;
+}
+
+.corpo-modal-problema > textarea {
+    width: 100%;
+    background-color: rgb(233, 233, 233);
+    border: solid 1px rgb(187, 187, 187);
+    color: black;
+}
+
+.corpo-modal-problema > select {
+    margin-bottom: 15px;
+    background-color: rgb(233, 233, 233);
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 5px;
+    text-align: center;
+    color: gray;
+    width: 100%;
+}
+
+.corpo-modal-problema > label {
+    margin: 0;
+}
+
+
+
+@media (max-width: 1000px) {
+
+  /* DENTRO DO MAIN - Título da página */
+  .painel > h1 {
+    padding: 45px;
+    font-family: 35px;
+  }
+
+  /* DENTRO DO MAIN - Containers de exibição das doações */
+  .painel {
+    width: 80%;
+    margin: 0 auto 35px ;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .sem-doacao {
+    grid-column: span 2;
+  }
+
+    .msg-sem-doacao {
+        grid-column: span 2;
+        font-size: 14px;
+    }
+
+    .exibicaoFotoDoacao {
+        width: 180px;
+        height: 130px;
+        grid-column: span 2;
+    }
+
+    .exibicaoTituloDoacao {
+        grid-column: span 2;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    .exibicaoCategoriaDoacao {
+        grid-column: span 2;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .exibicaoStatusDoacao {
+        grid-column: span 2;
+        text-align: center;
+        padding-bottom: 3px;
+    }
+
+    .exibicaoValidadeDoacao, .exibicaoValidadeDoacao, .exibicaoCidadeOrigem, .exibicaoCidadeDestino {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .interacaoDoacao, .excluirDoacao {
+        padding: 7px 0;
+        height: 100%;
+    }
+
+}
+
+
+/* Responsividade geral
 
 @media (max-width: 1200px) {
   .painel {
@@ -315,7 +533,7 @@ footer {
 
 
 
-/* Para telas muito pequenas */
+/* Para telas muito pequenas
 @media (max-width: 480px) {
   h1 {
     font-size: 1.5rem;

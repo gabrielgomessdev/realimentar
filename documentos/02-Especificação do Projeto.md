@@ -77,20 +77,25 @@
 
 |ID    | Descrição                | Prioridade |
 |-------|---------------------------------|----|
-| RF-01 | A aplicação deve permitir ocadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | ALTA   | 
-| RF-02 | A aplicação deve permitir aos usuários fazerem o login em suas contas.  | ALTA  |
-| RF-03 | A aplicação deve permitir a criação de um post para a doação de alimentos, onde os doadores possam fornecer informações detalhadas, como: tipo de alimento, data de validade, quantidade e local de retirada dos alimentos. | ALTA  |
+| RF-01 | A aplicação deve permitir o cadastro de usuários em diferentes categorias, sendo necessário fornecer informações obrigatórias, como CPF ou CNPJ, garantindo a identificação adequada dos usuários. | ALTA   | 
+| RF-02 | A aplicação deve permitir deve permitir que os usuários façam login e logout en suas contas.  | ALTA  |
+| RF-03 | A aplicação deve permitir a criação de um post para a doação, contendo informações detalhadas como tipo de alimento, data de validade, quantidade e local de retirada da doação, fornecidas pelo doador, assim como a exclusão dessa publicação, se necessário. | ALTA  |
 | RF-04 | A aplicação deve oferecer uma visualização dos posts de doação disponíveis.  | ALTA  |
-| RF-05 | A aplicação deve permitir que o donatário faça a solicitação de uma doação com base nos posts disponíveis.  | ALTA  |
-| RF-06 | A aplicação deve permitir que o doador confirme a solicitação de doação realizada por um donatário.  | ALTA  |
-| RF-07 | A aplicação deve permitir que o voluntário visualize uma lista de doações que foram confirmadas.  | ALTA  |
-| RF-08 | A aplicação deve permitir que o voluntário confirme a finalização da entrega.  | BAIXA  |
+| RF-05 | A aplicação deve permitir que o donatário gerencie pedidos feitos às doações disponíveis.  | ALTA  |
+| RF-06 | A aplicação deve permitir que o doador gerencie as solicitações recebidas a uma doação cadastrada sob sua reponsabilidade.  | ALTA  |
+| RF-07 | A aplicação deve permitir que o usuário com perfil de voluntário visualize a lista de doações que necessitam de transporte e realizar o aceite para a execução da entrega.  | ALTA  |
+| RF-08 | A aplicação deve permitir que os três perfis de usuário (doador, donatário e voluntário) possam confirmar a finalização de uma doação após o processo de entrega.  | ALTA  |
 | RF-09 | A aplicação deve gerar um histórico referente às doações finalizadas, a fim de possibilitar a criação de relatórios externos.  | MÉDIA  |
-| RF-10 | A aplicação deve fornecer dados de contato e/ou local de encontro do donatário para o voluntário.  | MÉDIA  |
-| RF-11 | A aplicação deve fornecer ao donatário uma ferramenta de busca com filtros para melhorar a procura por tipos de alimentos e localidades.| MÉDIA  |
+| RF-10 | A aplicação deve disponibilizar aos três perfis de usuário (doador, donatário e voluntário) os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação | ALTA  |
+| RF-11 | A aplicação deve permitir que usuários dos três perfis encontrem doações com base em critérios relevantes, como tipo de alimento e localização geográfica, de acordo com suas necessidades individuais. | MÉDIA  |
 | RF-12 | A aplicação deve possuir a possibilidade de feedback para avaliar as etapas do processo por todas as partes envolvidas.  | MÉDIA  |
 | RF-13 | A aplicação deve permitir que o donatário realize a coleta da doação.  | MÉDIA  |
 | RF-14 | A aplicação deve permitir que o doador entregue a doação.  | MÉDIA  |
+| RF-15 | A aplicação deve permitir que os usuários recuperem o acesso à conta por meio de redefinição de senha.  | ALTA  |
+| RF-16 | A aplicação deve permitir que os usuários visualizem e atualizem suas informações pessoais, além de possibilitar a exclusão da conta de forma permanente.  | MÉDIA  |
+| RF-17 | A aplicação deve permitir que qualquer visitante entre em contato com a plataforma por meio de um formulário de mensagem.  | BAIXA  |
+| RF-18 | A aplicação deve permitir que usuários autenticados publiquem depoimentos sobre suas experiências na plataforma ou com as doações.  | MÉDIA  |
+
 
 
 **Prioridade: Alta / Média / Baixa. 

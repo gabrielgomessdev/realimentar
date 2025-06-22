@@ -266,6 +266,10 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 ### Evidência
 
+<a href="https://drive.google.com/file/d/13Qd4G3gIhG2rG3a2KxrRXc_-cguvyO8Q/view"  target="_blank">
+    <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(1)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+
+</a>
 <hr>
 
 | Caso de Teste | CT-02: Verificar se a aplicação mostra as doações disponíveis |
@@ -276,15 +280,27 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 ### Evidência
 
+<a href="https://drive.google.com/file/d/1OmYz59EYGNEg9qjnTYb5xtE690mIc8Vc/view"  target="_blank">
+    <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(1)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+
+</a>
 <hr>
 
-| Caso de Teste | CT-03: Verificar se a aplicação, exibe e permite a solicitação de doações. |
+| Caso de Teste | CT-03: Verifica o gerenciamento dos pedidos feitos pelo donatário. |
 |:---|:---|
-| Objetivo | Verifica se exibe as doações e permite que solicite com base nos posts disponíveis |
-| Resultados obtidos | Exibe as doações disponíveis na tela e ao clicar na doação é possível solicita-la. |
+| Objetivo | Permite ao Donatário o gerenciamento de seus pedidos. |
+| Resultados obtidos | Na aba de Minhas Solicitações, a cada etapa exibe um status diferente, podendo executar diversas ações e podendo filtrar de acordo. |
 | Responsável pela execução | Caio |
 
 ### Evidência
+
+<a href="https://drive.google.com/file/d/1PYHx8FyurqvY6YOkJ8e0UHaJIH3K12f-/view?usp=drive_link"  target="_blank">
+    <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(1)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+<a href="https://drive.google.com/file/d/1-cYtobio4BAKP2I-LsJWRHZiSngD6-IC/view?usp=drive_link" target="_blank">
+    <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(2)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
 
 <hr>
 
@@ -296,20 +312,104 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 ### Evidência
 
+<a href="https://drive.google.com/file/d/1awzz5gGArtgD0eLht_73SkMaJtOyJ6rx/view?usp=drive_link"  target="_blank">
+    <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(1)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+
+</a>
+
 <hr>
+
+| Caso de Teste | CT-05: Verificar confirmação de finalização da doação.  |
+|:---|:---|
+| Objetivo | Confirma finalização da uma doação após o processo de coleta ou entrega |
+| Resultados obtidos | Após o aceite do doador, a doação solicitada recebe o status de disponível para entrega ou retirada, em seguida é disponibilizado mas opções onde o Donatário escolhe a forma de coleta ou entrega , após o processo de coleta ou entrega o Donatário confirma a doção. |
+| Responsável pela execução | Igor |
+
+### Evidência
+
+<a href="https://drive.google.com/file/d/1WpxpAzAf0_VCC31yCOPMO0sGGiqRCwJR/view?usp=drive_link"  target="_blank">
+    <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(1)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+<a href="https://drive.google.com/file/d/1Oitq3S9Wssa4Z9YQ4zNkkXHv0cI10DlR/view?usp=drive_link"  target="_blank">
+   <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(2)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
+
+<hr> -->
 
 
 ## Testes das Funcionalidades do Voluntário
 
-<!-- MODELO
-| Caso de Teste |  |
+| Caso de Teste | CT-1: Verificar a exibição das doações que aguardam transporte. |
 |:---|:---|
 | Objetivo |  |
 | Resultados obtidos |  |
-| Responsável pela execução | |
+| Responsável pela execução | Henrique |
 
 ### Evidência
 
-<hr> -->
+<a href="https://drive.google.com/file/d/1nmFX8PcmdA-4tihPitdNdNf9hVMuWOMj/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo voluntário false">
+</a>
+<a href="https://drive.google.com/file/d/12AsgLy8qJjqa_zSo4JB2AZNHH9_xp-rY/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo voluntário true">
+</a>
+
+
+| Caso de Teste | CT-2: Verificar a confirmação feita pelo voluntário. |
+|:---|:---|
+| Objetivo |  |
+| Resultados obtidos |  |
+| Responsável pela execução | Karolainy |
+
+### Evidência
+
+<a href="https://drive.google.com/file/d/15MsFOg-govtI8rK3ZX43LGVZDCnfAjNb/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
+<hr>
+
+| Caso de Teste | CT-3: Verificar a geração de relatório/comprovante de entrega. |
+|:---|:---|
+| Objetivo |  |
+| Resultados obtidos |  |
+| Responsável pela execução | Henrique |
+
+### Evidência
+
+<a href="https://drive.google.com/file/d/1897rM1pZbQ44PrsZHwozfi2-93w-ikKk/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
+<hr>
+
+| Caso de Teste | CT-4: Verificar exibição de instruções de entrega para o voluntário. |
+|:---|:---|
+| Objetivo |  |
+| Resultados obtidos |  |
+| Responsável pela execução | Karolainy |
+
+### Evidência
+
+<a href="https://drive.google.com/file/d/15Htfyt1h2EF6vrLdR9YPUb2jFVQZEwbp/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
+<hr>
+
+| Caso de Teste | CT-5: Verificar exibição de instruções de entrega para o voluntário. |
+|:---|:---|
+| Objetivo |  |
+| Resultados obtidos |  |
+| Responsável pela execução | Karolainy |
+
+### Evidência
+
+<a href="https://drive.google.com/file/d/15Htfyt1h2EF6vrLdR9YPUb2jFVQZEwbp/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
+
+<hr>
 
 [Consolidado das Evidências dos Testes do Software ReAlimentar (Vídeos)](https://drive.google.com/drive/folders/1srC20M_H1Ucywiv-Xxkf5YaAb2IaIJx4?usp=sharing)

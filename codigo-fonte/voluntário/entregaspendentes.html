@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <title>Entregas Pendentes</title>
   <link rel="icon" href="/codigo-fonte/img/favicon.png" type="image/png">
-
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
     integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
   <link rel="stylesheet" href="cssVoluntario/entregaspendentes.css">
@@ -45,23 +45,23 @@
             </svg>
             Voluntário
           </a>
-          <!-- botão de entregas -->
-          <a class="nav-item nav-link active" href="#popup1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck"
-              viewBox="0 0 16 16" style="margin-top: -2px;">
-              <path
-                d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
-            </svg>
-            Entregas
-          </a>
-          <div id="popup1" class="overlay">
-            <div class="popup">
-              <p><a href="doaçõesParaTransporte.html">Doações para transporte</a></p>
-              <p><a href="entregaspendentes.html">Entregas pendentes</a></p>
-              <p><a href="doaçõesentregues.html">Doações entregues</a></p>
-              <a class="fechar" href="#">&times;</a>
+          <!-- Entregas (Dropdown) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink"
+              role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                class="bi bi-truck" viewBox="0 0 16 16" style="margin-top: -2px;">
+                <path
+                  d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
+              </svg>
+              Entregas
+            </a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <a class="dropdown-item" href="doaçõesParaTransporte.html">Para transporte</a>
+              <a class="dropdown-item" href="entregaspendentes.html">Pendentes</a>
+              <a class="dropdown-item" href="doaçõesentregues.html">Entregues</a>
             </div>
-          </div>
+          </li>
           <span class="sr-only">(Página atual)</span>
           <!-- botão de contato -->
           <a class="nav-item nav-link" href="/codigo-fonte/voluntário/contato.html">
@@ -84,58 +84,79 @@
     <br><br>
     <section class="lista-painel" id="entrega-container">
       <div id="aviso-sem-entregas" style="display: none;">
-        <p style="color: #ff914d;">Não há entregas pendentes no momento.</p>
+        <p class="msg-sem-doacao">
+        <span class="sem-doacao">Você ainda não se comprometeu com nenhuma doação.</span><br><br>
+        Para se tornar voluntário de uma doação, acesse o menu <b>"Entregas"</b> na barra de navegação e selecione a opção <b>"Para transporte"</b>. Essas são as doações que precisam de ajuda para chegar até seus donatários.<br>
+        Para facilitar a busca por uma doação a ser entregue por perto, você pode usar o filtro para limitar a localização ou alguma outra característica, como as que estão próximas da validade e serão perdidas.<br><br>
+        Sua ajuda faz a diferença na vida de outras pessoas!
+        </p>
       </div>
     </section>
   </main>
 
   <script>
-    function confirmarEntregaVoluntario(indexDoacao) {
-      let doacoes = JSON.parse(localStorage.getItem('doacoes'));
-      let usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
 
-      // Faz o processo básico: confirmar a doação pelo voluntário
+    //Confirmar entrega
+    function conferirConfirmacoes(indexDoacao){
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+    let usuarios = JSON.parse(localStorage.getItem('listaUsuario'));
 
-      doacoes[indexDoacao].confirmacaoVoluntario = true;
+    let idDoador = doacoes[indexDoacao].doador;
+    let idDonatario = doacoes[indexDoacao].donatario;
 
-      // Parâmetro para buscar os envolvidos na doação para acrescentar no contador
-
-      let idDoador = doacoes[indexDoacao].doador;
-      let idDonatario = doacoes[indexDoacao].donatario;
-      let idVoluntario = doacoes[indexDoacao].voluntario;
-      function buscarUsuario(identificacao) {
-        return usuarios.find(usuario =>
-          usuario.cpfUser === identificacao || usuario.cnpjUser === identificacao
-
+    function buscarIndexUsuario (identificacao) {
+        return usuarios.findIndex(usuario => 
+            usuario.cpfUser === identificacao || usuario.cnpjUser === identificacao
         );
-
-      }
-
-      let doadorDoacao = buscarUsuario(idDoador);
-      let donatarioDoacao = buscarUsuario(idDonatario);
-      let voluntarioDoacao = buscarUsuario(idVoluntario);
-
-      // verificar se já existem as confirmações do donatário e doador
-
-      if (doacoes[indexDoacao].confirmacaoDonatario === true && doacoes[indexDoacao].confirmacaoDoador === true) {
-        doacoes[indexDoacao].status = "Doação finalizada";
-        doacoes[indexDoacao].situacao = "concluída";
-        doadorDoacao.doacoesRealizadas = (doadorDoacao.doacoesRealizadas || 0) + 1;
-        donatarioDoacao.doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
-        voluntarioDoacao.doacoesEntregues = (voluntarioDoacao.doacoesEntregues || 0) + 1;
-        localStorage.setItem('doacoes', JSON.stringify(doacoes));
-        localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
-        location.reload();
-
-      } else {
-        doacoes[indexDoacao].status = "Aguardando demais confirmações";
-        localStorage.setItem('doacoes', JSON.stringify(doacoes));
-        location.reload();
-
-      };
-
     }
 
+    let doadorDoacao = buscarIndexUsuario(idDoador);
+    let donatarioDoacao = buscarIndexUsuario(idDonatario);
+
+    if (doacoes[indexDoacao].situacao === 'ativa') { // Para não sair somando 1 em todas as vezes que for disparado
+        if (doacoes[indexDoacao].voluntario === false) { // Checa se são necessárias duas ou três confirmações (há voluntário ou não no processo)
+            // verifica se já existem as duas confirmações
+            if (doacoes[indexDoacao].confirmacaoDonatario === true && doacoes[indexDoacao].confirmacaoDoador === true) {
+                doacoes[indexDoacao].status = "Doação finalizada";
+                doacoes[indexDoacao].situacao = "concluída";
+                usuarios[doadorDoacao].doacoesRealizadas = (doadorDoacao.doacoesRealizadas || 0) + 1;
+                usuarios[donatarioDoacao].doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
+                localStorage.setItem('doacoes', JSON.stringify(doacoes));
+                localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
+              }
+        
+        } else {
+          let idVoluntario = doacoes[indexDoacao].voluntario;
+          let voluntarioDoacao = buscarIndexUsuario(idVoluntario);
+          // verificar se já existem todas as três confirmações
+          if (doacoes[indexDoacao].confirmacaoDonatario === true && doacoes[indexDoacao].confirmacaoVoluntario === true && doacoes[indexDoacao].confirmacaoDoador === true) {
+              doacoes[indexDoacao].status = "Doação finalizada";
+              doacoes[indexDoacao].situacao = "concluída";
+              usuarios[doadorDoacao].doacoesRealizadas = (doadorDoacao.doacoesRealizadas || 0) + 1;
+              usuarios[donatarioDoacao].doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
+              usuarios[voluntarioDoacao].doacoesEntregues = (voluntarioDoacao.doacoesEntregues || 0) + 1;
+              localStorage.setItem('doacoes', JSON.stringify(doacoes));
+              localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
+          }
+      }
+  }
+} 
+
+function confirmarEntregaVoluntario(indexDoacao) {
+    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+
+    // Faz o processo básico: confirmar a doação pelo voluntário
+    doacoes[indexDoacao].confirmacaoVoluntario = true;
+    alert('ENTREGA CONFIRMADA!\nQuando os demais envolvidos confirmarem a entrega, essa doação ficará visível na página "Entregues" para que você faça a avaliação!');
+    localStorage.setItem('doacoes', JSON.stringify(doacoes));
+    location.reload();
+
+    conferirConfirmacoes(indexDoacao);
+    location.reload();
+
+}
+
+//Carregar as entregaas da tela
 
     function carregarEntregas() {
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
@@ -144,8 +165,7 @@
       const cpfVoluntarioLogado = usuarioLogado.cpfUser;
       // Filtrar apenas doações que estão sendo transportadas
       const doacoesParaEntrega = todasDoacoes.filter(doacao =>
-    doacao.voluntario === cpfVoluntarioLogado && doacao.status !== "Doação finalizada"
-);
+    doacao.voluntario === cpfVoluntarioLogado && doacao.status !== "Doação finalizada");
 
       const existeDoacaoParaEntrega = todasDoacoes.some(doacoes => doacoes.voluntario === cpfVoluntarioLogado && doacoes.status !== "Doação finalizada");
 
@@ -157,6 +177,28 @@
       } else {
         todasDoacoes.forEach((doacoes, index) => {
           if (doacoes.voluntario === cpfVoluntarioLogado && doacoes.status !== "Doação finalizada") {
+
+            /* Trata a informação da cateria de cada doação para exibir corretamente */
+                let nomeCategoria = '';
+
+                if (doacoes.categoria == "cereaisGraos") {
+                    nomeCategoria = 'Cereais e Grãos';
+                } else if (doacoes.categoria == "hortifruti") {
+                    nomeCategoria = "Hortifruti";
+                } else if (doacoes.categoria == "laticinios") {
+                    nomeCategoria = "Laticínios";
+                } else if (doacoes.categoria == "proteinas") {
+                    nomeCategoria = "Proteínas";
+                } else if (doacoes.categoria == "frios") {
+                    nomeCategoria = "Frios";
+                } else if (doacoes.categoria == "refeicoesProntas") {
+                    nomeCategoria = "Refeições Prontas";
+                } else if (doacoes.categoria == "outros") {
+                    nomeCategoria = "Outros";
+                } else if (doacoes.categoria == 'frios') {
+                    nomeCategoria = 'Frios';
+                }
+
             const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
             const idDonatario = doacoes.donatario;
             const idDoador = doacoes.doador;
@@ -166,63 +208,313 @@
             painel.classList.add('painel');
             painel.id = `painel${index}`;
             painel.innerHTML = `
-         <div class="cabecalho-kit">
-            <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
-            <div class="conteudokit">
-              <strong>${doacoes.titulo}</strong><br>
-              <span>Status: ${doacoes.status}</span>
+
+            <img src="${doacoes.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+            <p class="exibicaoTituloDoacao">${doacoes.titulo}</p>
+            <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
+            <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacoes.confirmacaoVoluntario === true ? "Aguardando demais confirmações" : doacoes.status}</p>
+            <p class="exibicaoValidadeDoacao"><span class="info-negrito">Validade:</span> ${doacoes.validadeExibicao}</p>
+            <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacoes.peso} kg</p>
+            <p class="exibicaoCidadeOrigem" style="display: none;">${doacoes.cidadeOrigem}</p>
+
+            <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalInformacoesEntrega_${index}">Instruções</button>
+            <button class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalConfirmarDoacao_${index}" >Confirmar entrega</button>
+
+
+            <!-- Modal confirmar doação -->
+            <div class="modal fade" id="modalConfirmarDoacao_${index}" tabindex="-1" role="dialog" aria-labelledby="modalConfirmarDoacao_${index}Label" aria-hidden="true">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="modalConfirmarDoacao_${index}Label">Confirmar entrega</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body corpo-modal-confirmacao">
+                    <h5>Confirmação</h5>
+                    <p>Ao confirmar entrega você declara que a doação de ${doacoes.titulo.toLowerCase()} cadastrada na ReAlimentar foi, sob sua responsabilidade, retirada por você com o donatário e devidamente entregue ao donatário.</p>
+
+                    <div class="mensagem-destaque">
+                      <p class="info-negrito subtitulo-modal-confirmacao">Esteja ciente das informações abaixo</p>
+                      <p>A doação só ganhará status definitivo de finalizada quando houver a confirmação de todos os envolvidos no processo.</p>
+                      <p>É muito importante para o gerenciamento e para a funcionalidade da plataforma que você realize a avaliação dos demais usuários e do processo de doação na ReAlimentar.</p>
+                    </div>
+                      <p>Nossa equipe agradece a ajuda na transformação da vida de outras pessoas!</p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-atencao" data-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary btn-seguro botoes2" onclick="confirmarEntregaVoluntario(${index})">Confirmar</button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="info">
-            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
-            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
-            <p>Peso total: ${doacoes.peso} kg</p>
-            <p class="exibicaoValidadeDoacao">Validade: ${doacoes.validadeExibicao}</p> 
-          </div>
-          <div class="botoes">
-            <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
-            <button class="botoes2" id="idbotao${index}" onclick="confirmarEntregaVoluntario(${index})">Confirmar entrega</button>
-          </div>
-          <div id="popup-entrega-${index}" class="popup-overlay">
-            <div class="popup-conteudo">
-              <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
-              <h2>Informações do doador:</h2>
-              <p>Nome: ${infosDoador.nomeUser || infosDoador.nomefantasiaUser}</p>
-              <p>Email: ${infosDoador.emailUser}</p>
-              <p>Telefone: ${infosDoador.telefone1User}</p>
-              
-              <br>
 
-              <h6>Endereço de coleta:</h6>
-                <p>
-                Cidade:${doacoes.cidadeOrigem}<br>
-                Estado: ${infosDoador.ufUser}<br>
-                Bairro: ${infosDoador.bairroUser}<br>
-                Logradouro: ${infosDoador.logradouroUser}<br>
-                Número: ${infosDoador.numeroendUser}<br>
-                </p>
- 
-                <br>
+            <!-- Modal informações de entrega -->
+              <div class="modal fade" id="modalInformacoesEntrega_${index}" tabindex="-1" role="dialog" aria-labelledby="modalInformacoesEntrega_${index}Label" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="modalInformacoesEntrega_${index}Label">Instruções para a doação de ${doacoes.titulo.toLowerCase()}</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="informacoes-doacao">
+                        <h5>Instruções</h5>
+                        <p>Abaixo estão as informações de contato e de entrega necessários para concluir essa doação. Para sua segurança, recomendamos que utilize o código gerado para confirmar a identidade dos demais envolvidos.</p>
+                        <div class="infos-doador">
+                          <h6>Informações de coleta</h6>  
 
-              <h2>Informações do donatário:</h2>
-              <p>Nome: ${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
-              <p>Email: ${infosDonatario.emailUser}</p>
-              <p>Telefone: ${infosDoador.telefone1User}</p>
+                          <div class='exibicao-doador'></div>
 
-              <br>
+                          <div class="item-info-entrega">
+                            <p class="rotulo">Endereço</p>
+                            <p class="conteudo">${infosDoador.logradouroUser}, nº ${infosDoador.numeroendUser}${infosDoador.complementoUser == ''? ', bairro ' + infosDoador.bairroUser + ' - ' + infosDoador.cidadeUser + '/' + infosDoador.ufUser + ' - ' + infosDoador.cepUser : ' - ' + infosDoador.complementoUser + ', bairro ' + infosDoador.bairroUser + ' - ' + infosDoador.cidadeUser + '/' + infosDoador.ufUser + ' - ' + infosDoador.cepUser}</p>
+                          </div>
 
-              <h6>Endereço de entrega:</h6>
-                <p>
-                Cidade:${infosDonatario.cidadeUser}<br>
-                Estado: ${infosDonatario.ufUser}<br>
-                Bairro: ${infosDonatario.bairroUser}<br>
-                Logradouro: ${infosDonatario.logradouroUser}<br>
-                Número: ${infosDonatario.numeroendUser}<br>
-                </p>
-            </div>
-          </div>
+                        </div>
+
+                        <div class="infos-donatario">
+                          <h6>Informações de entrega</h6>  
+
+                          <div class='exibicao-donatario'></div>
+
+                          <div class="item-info-entrega">
+                            <p class="rotulo">Endereço</p>
+                            <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}${infosDonatario.complementoUser == ''? ', bairro ' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser : ' - ' + infosDonatario.complementoUser + ', bairro ' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser}</p>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+                    <div class="modal-footer footer-com-logo">
+                      <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                    </div>
+                  </div>
+                </div>
+              </div>
         `;
             container.appendChild(painel);
+
+            // Controle da exibição das informações do doador
+            const modalRetirada = document.getElementById(`modalInformacoesEntrega_${index}`);
+            const espacoInfosDoador = modalRetirada.querySelector('.exibicao-doador');
+            let divDadosDoador = document.createElement('div');
+            divDadosDoador.classList.add('dados-especificos');
+
+            if (infosDoador.cpfUser) {
+              if (infosDoador.telefone2User === '') {
+                
+                let telefone = infosDoador.telefone1User;
+                let wpp = infosDoador.whatsapp1User;
+                let preenchimentoTel = preencherTelefone(telefone, wpp);
+
+                divDadosDoador.innerHTML = `
+                  <div class="item-info-entrega">
+                    <p class="rotulo">Nome</p>
+                    <p class="conteudo">${infosDoador.nomeUser}</p>
+                  </div>
+
+                  <div class="item-info-entrega">
+                    <p class="rotulo">Código</p>
+                    <p class="conteudo">${doacoes.codigoSeguranca}</p>
+                  </div>
+                  <div class="item-info-entrega-um-tel">
+                    <p class="rotulo">Telefone 01</p>
+                    <p class="conteudo">${preenchimentoTel}</p>
+                  </div>
+                  <div class="item-info-entrega-um-tel">
+                    <p class="rotulo">Email</p>
+                    <p class="conteudo">${infosDoador.emailUser}</p>
+                  </div>
+                `;
+                espacoInfosDoador.appendChild(divDadosDoador);
+
+              } else {
+                let telefone1 = infosDoador.telefone1User;
+                let wpp1 = infosDoador.whatsapp1User;
+                let preenchimentoTel1 = preencherTelefone(telefone1, wpp1);
+
+                let telefone2 = infosDoador.telefone2User;
+                let wpp2 = infosDoador.whatsapp1User;
+                let preenchimentoTel2 = preencherTelefone(telefone2, wpp2);
+                divDadosDoador.innerHTML = `
+                  <div class="item-info-entrega">
+                    <p class="rotulo">Nome</p>
+                    <p class="conteudo">${infosDoador.nomeUser}</p>
+                  </div>
+                  <div class="item-info-entrega">
+                    <p class="rotulo">Código</p>
+                    <p class="conteudo">${doacoes.codigoSeguranca}</p>
+                  </div>
+                  <div class="item-info-entrega-doisCtt">
+                    <p class="rotulo">Telefone 01</p>
+                    <p class="conteudo">${preenchimentoTel1}</p>
+                  </div>
+                  <div class="item-info-entrega-doisCtt">
+                    <p class="rotulo">Telefone 02</p>
+                    <p class="conteudo">${preenchimentoTel2}</p>
+                  </div>
+                  <div class="item-info-entrega">
+                    <p class="rotulo">Email</p>
+                    <p class="conteudo">${infosDoador.emailUser}</p>
+                  </div>
+                `;
+                espacoInfosDoador.appendChild(divDadosDoador);
+              }
+            } else {
+                            
+              divDadosDoador.innerHTML = `
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Nome</p>
+                  <p class="conteudo">${infosDoador.nomefantasiaUser}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Atuação</p>
+                  <p class="conteudo">${infosDoador.atuacaoUser}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Código</p>
+                  <p class="conteudo">${doacoes.codigoSeguranca}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Nome do responsável</p>
+                  <p class="conteudo">${infosDoador.nomeExibicao}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Cargo</p>
+                  <p class="conteudo">${infosDoador.cargoUser}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Principal</p>
+                  <p class="conteudo">${infosDoador.telefone1User}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Setor</p>
+                  <p class="conteudo">${infosDoador.telefone2User}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Responsável</p>
+                  <p class="conteudo">${infosDoador.telefone3User}</p>
+                </div>
+                <div class="item-info-entrega">
+                  <p class="rotulo">Email</p>
+                  <p class="conteudo">${infosDoador.emailUser}</p>
+                </div>
+              `;
+              espacoInfosDoador.appendChild(divDadosDador);
+            };
+
+            // Controle da exibição das informações do donatario
+            const modalEntrega = document.getElementById(`modalInformacoesEntrega_${index}`);
+            const espacoInfosDonatario = modalEntrega.querySelector('.exibicao-donatario');
+            let divDadosDonatario = document.createElement('div');
+            divDadosDonatario.classList.add('dados-especificos');
+
+            if (infosDonatario.cpfUser) {
+              if (infosDonatario.telefone2User === '') {
+                let telefone = infosDonatario.telefone1User;
+                let wpp = infosDonatario.whatsapp1User;
+                let preenchimentoTel = preencherTelefone(telefone, wpp);
+                divDadosDonatario.innerHTML = `
+
+                    <div class="item-info-entrega">
+                        <p class="rotulo">Nome</p>
+                        <p class="conteudo">${infosDonatario.nomeUser}</p>
+                    </div>
+
+                    <div class="item-info-entrega">
+                        <p class="rotulo">Código</p>
+                        <p class="conteudo">${doacoes.codigoSeguranca}</p>
+                    </div>
+                    <div class="item-info-entrega-um-tel">
+                        <p class="rotulo">Telefone 01</p>
+                        <p class="conteudo">${preenchimentoTel}</p>
+                    </div>
+                    <div class="item-info-entrega-um-tel">
+                        <p class="rotulo">Email</p>
+                        <p class="conteudo">${infosDonatario.emailUser}</p>
+                    </div>
+                `;
+                espacoInfosDonatario.appendChild(divDadosDonatario);
+
+              } else {
+                let telefone1 = infosDonatario.telefone1User;
+                let wpp1 = infosDonatario.whatsapp1User;
+                let preenchimentoTel1 = preencherTelefone(telefone1, wpp1);
+
+                let telefone2 = infosDonatario.telefone2User;
+                let wpp2 = infosDonatario.whatsapp1User;
+                let preenchimentoTel2 = preencherTelefone(telefone2, wpp2);
+                divDadosDonatario.innerHTML = `
+                    <div class="item-info-entrega">
+                        <p class="rotulo">Nome</p>
+                        <p class="conteudo">${infosDonatario.nomeUser}</p>
+                    </div>
+                    <div class="item-info-entrega">
+                        <p class="rotulo">Código</p>
+                        <p class="conteudo">${doacoes.codigoSeguranca}</p>
+                    </div>
+                    <div class="item-info-entrega-doisCtt">
+                        <p class="rotulo">Telefone 01</p>
+                        <p class="conteudo">${preenchimentoTel1}</p>
+                    </div>
+                    <div class="item-info-entrega-doisCtt">
+                        <p class="rotulo">Telefone 02</p>
+                        <p class="conteudo">${preenchimentoTel2}</p>
+                    </div>
+                    <div class="item-info-entrega">
+                        <p class="rotulo">Email</p>
+                        <p class="conteudo">${infosDonatario.emailUser}</p>
+                    </div>
+                `;
+                espacoInfosDonatario.appendChild(divDadosDonatario);
+              }
+            } else {
+                            
+              divDadosDonatario.innerHTML = `
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Nome</p>
+                  <p class="conteudo">${infosDonatario.nomefantasiaUser}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Atuação</p>
+                  <p class="conteudo">${infosDonatario.atuacaoUser}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Código</p>
+                  <p class="conteudo">${doacoes.codigoSeguranca}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Nome do responsável</p>
+                  <p class="conteudo">${infosDonatario.nomeExibicao}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Cargo</p>
+                  <p class="conteudo">${infosDonatario.cargoUser}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Principal</p>
+                  <p class="conteudo">${infosDonatario.telefone1User}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Setor</p>
+                  <p class="conteudo">${infosDonatario.telefone2User}</p>
+                </div>
+                <div class="item-info-entrega-pj">
+                  <p class="rotulo">Responsável</p>
+                  <p class="conteudo">${infosDonatario.telefone3User}</p>
+                </div>
+                <div class="item-info-entrega">
+                  <p class="rotulo">Email</p>
+                  <p class="conteudo">${infosDonatario.emailUser}</p>
+                </div>
+              `;
+              espacoInfosDonatario.appendChild(divDadosDonatario);
+            }
           }
         });
       }
@@ -234,7 +526,19 @@
 
 
 
-
+function preencherTelefone(telefone, wpp) {
+    let preenchimentoTel = '';
+    if (wpp === 'sim') {
+        let linkwpp = '';
+        linkwpp = telefone.replace(/\D/g, '');
+        preenchimentoTel = `
+            <a class = "link-wpp" href='https://wa.me/55${linkwpp}' target='_blank'>${telefone}<i class="bi bi-whatsapp"></i></a>
+        `;
+    } else {
+        preenchimentoTel = `${telefone}`;
+    }
+    return preenchimentoTel;
+}
 
     // Funções de popup
     function abrirPopup(id) {
