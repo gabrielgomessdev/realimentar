@@ -33,19 +33,19 @@ function entrar() {
 
     switch (userValid.tipoUser) {
       case "doador_pf":
-        window.location.href = "/codigo-fonte/doador/index.html";
+        window.location.href = "../../doador/index.html";
         break;
       case "doador_pj":
-        window.location.href = "/codigo-fonte/doador/index.html";
+        window.location.href = "../../doador/index.html";
         break;
       case "donatario_pf":
-        window.location.href = "/codigo-fonte/donatario/index.html";
+        window.location.href = "../../donatario/index.html";
         break;
       case "donatario_pj":
-        window.location.href = "/codigo-fonte/donatario/index.html";
+        window.location.href = "../../donatario/index.html";
         break;
       case "voluntario":
-        window.location.href = "/codigo-fonte/voluntário/index.html";
+        window.location.href = "../../voluntário/index.html";
         break;
       default:
         alert("Tipo de usuário não reconhecido.");
