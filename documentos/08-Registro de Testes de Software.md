@@ -372,8 +372,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 | Caso de Teste | CT-3: Verificar a geração de relatório/comprovante de entrega. |
 |:---|:---|
-| Objetivo |  |
-| Resultados obtidos |  |
+| Objetivo |Verificar se, após a confirmação da entrega por todas as partes envolvidas (doação finalizada), é possível gerar um comprovante contendo os dados do processo. Também é possível baixá-lo como PDF na máquina do usuário ou imprimi-lo.  |
+| Resultados obtidos |Após a finalização da doação, o comprovante é exibido em uma janela pop-up com todas as informações relevantes (doador, donatário, voluntário, local de retirada e entrega). O botão de exportação permite ao usuário baixar o comprovante em formato PDF ou imprimir o conteúdo diretamente.  |
 | Responsável pela execução | Henrique |
 
 ### Evidência
@@ -386,8 +386,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 | Caso de Teste | CT-4: Verificar exibição de instruções de entrega para o voluntário. |
 |:---|:---|
-| Objetivo |  |
-| Resultados obtidos |  |
+| Objetivo |Verificar se o voluntário consegue acessar as instruções de entrega, incluindo informações do doador e donatário, diretamente pela interface da aplicação.|
+| Resultados obtidos |Na tela de "entregas pendentes", é exibida uma pop-up contendo os dados de contato e localização relacionados tanto à origem (coleta) quanto ao destino (entrega) da doação.  |
 | Responsável pela execução | Karolainy |
 
 ### Evidência
@@ -400,8 +400,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 | Caso de Teste | CT-5: Realizar avaliação de uma doação. |
 |:---|:---|
-| Objetivo |  |
-| Resultados obtidos |  |
+| Objetivo | Verificar se os usuários envolvidos (doador, donatário e voluntário) conseguem avaliar uma doação finalizada. |
+| Resultados obtidos | Ao ter uma doação finalizada, ou seja, quando todos os envolvidos confirmarem a entrega da doação, é permitido o acesso ao modal de avaliação, no qual é obrigatória a atribuição de uma nota de 1 a 5 para cada um dos envolvidos na doação. Além desse campo também é possível acrescentar um comentário, se desejado. As avaliações são registradas numa lista independente do local storage e as notas atribuídas são computadas para integrar a avaliação de cada usuário. |
 | Responsável pela execução | Henrique |
 
 ### Evidência
@@ -416,8 +416,8 @@ Abaixo estão listados os relatórios de cada teste de funcionalidade realizado 
 
 | Caso de Teste | CT-6: Permitir que os usuários de perfil voluntário possam relatar algum problema durante o processo de comunicação com o doador ou donatário quando uma doação for entregue. |
 |:---|:---|
-| Objetivo |  |
-| Resultados obtidos |  |
+| Objetivo |Verificar se há um canal acessível para o voluntário informar à plataforma possíveis problemas enfrentados durante a comunicação com as partes envolvidas ou no processo de entrega.|
+| Resultados obtidos |Ao finalizar uma doação, na tela "doações entregues", é possível acessar um formulário para relatar problemas. Os problemas relatados são armazenados numa lista independente no local storage. |
 | Responsável pela execução | Karolainy |
 
 ### Evidência
