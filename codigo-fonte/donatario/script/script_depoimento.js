@@ -55,6 +55,6 @@ function depoimentos(){
 
     alert(`DEPOIMENTO REALIZADO COM SUCESSO!\n${nome.value}, a equipe ReAlimentar agradece pelo apoio!`);
     form.reset();
-    window.location.href = "minha_conta.html";
+    window.location.href = "../minha_conta.html";
 
 } 
