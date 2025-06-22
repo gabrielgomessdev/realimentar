@@ -57,6 +57,8 @@ function entrar() {
     email_login.setAttribute("style", "border-color: red");
     senhaLabel.setAttribute("style", "color: red");
     senha_login.setAttribute("style", "border-color: red");
+    alert('LOGIN NÃO REALIZADO!\n Usuário e/ou senha inseridos estão incorretos.');
+    location.reload();
   }
 }
 
