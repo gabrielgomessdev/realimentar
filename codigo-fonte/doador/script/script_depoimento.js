@@ -1,7 +1,19 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const userLogado = JSON.parse(localStorage.getItem('userLogado')) || {};
+  const nomeInput  = document.getElementById('nome');    
+  
+  if (nomeInput) {
+    nomeInput.value =
+      userLogado.nomeUser        ||   
+      userLogado.nomefantasiaUser ||  
+      "";                         
+  }
+});
+
 function depoimentos(){
     const form = document.forms["formulario"];
 
-    const nome = form["nome"];
+    // const nome = form["nome"];
     const perfil = form["perfil"].value;
     const textodepoimento = form["textodepoimento"];
    
@@ -16,7 +28,6 @@ function depoimentos(){
         return;
     }
 
-    const userLogado = JSON.parse(localStorage.getItem("userLogado")) || {};
     const identificador = userLogado.cpfUser || userLogado.cnpjUser || "";
     
     let depoimentos = JSON.parse(localStorage.getItem('depoimentos') || '[]');
@@ -28,13 +39,19 @@ function depoimentos(){
         return;
     }
 
-    depoimentos.push({
-    nomeUser: nome.value,
-    tipoUser: perfil,
-    textodepoimentoUser: textodepoimento.value,
-    });
+    const checkbox   = document.getElementById('checkboxdep');
+    const ehAnonimo  = checkbox?.checked; 
 
-    localStorage.setItem("depoimentos", JSON.stringify(depoimentos));
+    const novoDepoimento = {
+    nomeUser:  ehAnonimo ? userLogado.nomeExibicao : nome.value,
+    tipoUser:  perfil,
+    textodepoimentoUser: textodepoimento.value,
+    imagem:    ehAnonimo ? '/codigo-fonte/img/profile.png' : userLogado.fotoPerfil,
+    identificadorUser: identificador
+    };
+
+    depoimentos.push(novoDepoimento);
+    localStorage.setItem('depoimentos', JSON.stringify(depoimentos));
 
     alert(`DEPOIMENTO REALIZADO COM SUCESSO!\n${nome.value}, a equipe ReAlimentar agradece pelo apoio!`);
     form.reset();

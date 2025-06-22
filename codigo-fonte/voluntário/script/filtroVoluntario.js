@@ -37,11 +37,11 @@ function aplicarFiltros() {
                 case "21":
                     correspondeValidade = diasRestantes <= 21;
                     break;
-                case "27":
+                case '27':
                     correspondeValidade = diasRestantes <= 27;
                     break;
                 case "28":
-                    correspondeValidade = diasRestantes > 28;
+                    correspondeValidade = diasRestantes >= 28;
                     break;
             }
         }

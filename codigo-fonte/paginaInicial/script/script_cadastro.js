@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const cep = cepInput.value.replace(/\D/g, "");
 
       if (cep.length !== 8) {
-        alert("CEP inválido!");
+        alert("CADASTRO NÃO REALIZADO!\nCEP inválido!");
         return;
       }
 
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .then((data) => {
           if (data.erro) {
-            alert("CEP não encontrado!");
+            alert("CADASTRO NÃO REALIZADO!\nCEP não encontrado!");
             return;
           }
 
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch((error) => {
           console.error("Erro ao buscar o CEP:", error);
-          alert("Erro ao buscar o CEP.");
+          alert("CADASTRO NÃO REALIZADO!\nErro ao buscar o CEP.");
         });
     });
   });
@@ -95,52 +95,52 @@ function cadastrar() {
 
   
   if (email.value === "") {
-    alert("Preencha o e-mail corretamente!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha o e-mail corretamente.");
     email.focus();
     return;
   }
   if (telefone1.value === "") {
-    alert("Preencha o telefone 01 corretamente!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha o telefone 01 corretamente.");
     telefone1.focus();
     return;
   }
   if (logradouro.value === "" || logradouro.value.length < 3) {
-    alert("Preencha o logradouro corretamente!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha o logradouro corretamente.");
     logradouro.focus();
     return;
   }
   if (numeroend.value === "") {
-    alert("Preencha o número do endereço!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha o número do endereço.");
     numeroend.focus();
     return;
   }
   if (bairro.value === "" || bairro.value.length < 3) {
-    alert("Preencha o bairro corretamente!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha o bairro corretamente.");
     bairro.focus();
     return;
   }
   if (cidade.value === "" || cidade.value.length < 3) {
-    alert("Preencha a cidade corretamente!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha a cidade corretamente.");
     cidade.focus();
     return;
   }
   if (uf.value === "") {
-    alert("Selecione o estado (UF)!");
+    alert("CADASTRO NÃO REALIZADO!\nSelecione o estado (UF).");
     uf.focus();
     return;
   }
   if (cep.value === "" || cep.value.length < 8) {
-    alert("Preencha o CEP corretamente!");
+    alert("CADASTRO NÃO REALIZADO!\nPreencha o CEP corretamente.");
     cep.focus();
     return;
   }
   if (senha.value.length < 6) {
-    alert("A senha deve ter no mínimo 6 caracteres!");
+    alert("CADASTRO NÃO REALIZADO!\nA senha deve ter no mínimo 6 caracteres.");
     senha.focus();
     return;
   }
   if (senha.value !== senha2.value) {
-    alert("As senhas não coincidem!");
+    alert("CADASTRO NÃO REALIZADO!\nAs senhas não coincidem.");
     senha2.focus();
     return;
   }
@@ -172,20 +172,32 @@ function cadastrar() {
     const nome = form["nome"];
     const ocupacao = form["ocupacao"];
     const anonimo = document.querySelector('input[name="anonimo"]:checked');
-    const whatsapp = document.querySelector('input[name="whatsapp"]:checked');
+    const whatsapp1 = document.querySelector('input[name="whatsapp1"]:checked');
+    const whatsapp2 = document.querySelector('input[name="whatsapp2"]:checked');
+    const telefone2 = form["telefone2"];
+
 
     if (nome.value === "" || nome.value.length < 4) {
-      alert("Preencha o nome corretamente!");
+      alert("CADASTRO NÃO REALIZADO!\nPreencha o nome corretamente.");
       nome.focus();
       return;
     }
     if (ocupacao.value === "") {
-      alert("Preencha a ocupação corretamente!");
+      alert("CADASTRO NÃO REALIZADO!\nPreencha a ocupação corretamente.");
       ocupacao.focus();
       return;
     }
+    if (!whatsapp1) {
+      alert('CADASTRO NÃO REALIZADO!\nSelecione se o telefone de contato nº 1 possui WhatsApp.');
+      return;
+    }
+    if (telefone2.value !== '' && !whatsapp2) {
+      alert('CADASTRO NÃO REALIZADO!\nSelecione se o telefone de contato nº 2 possui WhatsApp.');
+      return;
+    }
+
     if (!validarCPF(cpf.value)) {
-      alert("Preencha um CPF válido!");
+      alert("CADASTRO NÃO REALIZADO!\nPreencha um CPF válido.");
       cpf.focus();
       return;
     }
@@ -203,8 +215,9 @@ function cadastrar() {
       cpfUser: cpf.value,
       nomeUser: nome.value,
       ocupacaoUser: ocupacao.value,
-      anonimoUser: anonimo?.value || "",
-      whatsappUser: whatsapp?.value || "",
+      anonimoUser: anonimo.value,
+      whatsapp1User: whatsapp1.value,
+      whatsapp2User: whatsapp2?.value || "",
     });
 
     if (anonimo?.value === "sim") {
@@ -274,9 +287,11 @@ function cadastrar() {
     const cpf = form["cpf"];
     const nome = form["nome"];
     const ocupacao = form["ocupacao"];
-    const whatsapp = document.querySelector('input[name="whatsapp"]:checked');
+    const whatsapp1 = document.querySelector('input[name="whatsapp1"]:checked');
+    const whatsapp2 = document.querySelector('input[name="whatsapp2"]:checked');
     const frios = document.querySelector('input[name="frios"]:checked');
     const veiculo = form["veiculo"];
+    const telefone2 = form["telefone2"];
 
     if (nome.value === "" || nome.value.length < 4) {
       alert("Preencha o nome corretamente!");
@@ -286,6 +301,15 @@ function cadastrar() {
     if (ocupacao.value === "") {
       alert("Preencha a ocupação corretamente!");
       ocupacao.focus();
+      return;
+    }
+    if (!whatsapp1) {
+      console.log(whatsapp1);
+      alert('CADASTRO NÃO REALIZADO!\nSelecione se o telefone de contato nº 1 possui WhatsApp.');
+      return;
+    }
+    if (telefone2.value !== '' && !whatsapp2) {
+      alert('CADASTRO NÃO REALIZADO!\nSelecione se o telefone de contato nº 2 possui WhatsApp.');
       return;
     }
     if (!validarCPF(cpf.value)) {
@@ -309,7 +333,8 @@ function cadastrar() {
       cpfUser: cpf.value,
       nomeUser: nome.value,
       ocupacaoUser: ocupacao.value,
-      whatsappUser: whatsapp?.value || "",
+      whatsapp1User: whatsapp1.value,
+      whatsapp2User: whatsapp2?.value || '',
       veiculoUser: veiculo.value,
       friosUser: frios.value,
     });

@@ -242,7 +242,7 @@ main {
 }
 
 .item-visualizacao-exclusao:first-of-type {
-    grid-column: span 3;
+    grid-column: span 4;
 }
 
 .item-visualizacao-exclusao > img {
@@ -264,8 +264,8 @@ main {
     margin: 0;
 }
 
-.item-visualizacao-exclusao:last-of-type {
-    grid-column: span 3;
+.item-visualizacao-exclusao:nth-of-type(4), .item-visualizacao-exclusao:nth-of-type(5) {
+     grid-column: span 2;
 }
 
 .form-exclusao {
@@ -491,7 +491,7 @@ main {
     margin: 0;
 }
 
-.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-doisCtt > .conteudo, .item-info-entrega-vol > .conteudo {
+.item-info-entrega > .conteudo, .item-info-entrega-pj > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-um-tel > .conteudo, .item-info-entrega-doisCtt > .conteudo, .item-info-entrega-vol > .conteudo {
     padding: 0;
     margin: 0;
 }

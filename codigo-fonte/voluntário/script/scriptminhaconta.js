@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const cep = cepInput.value.replace(/\D/g, "");
 
       if (cep.length !== 8) {
-        alert("CEP inválido!");
+        alert("CADASTRO NÃO REALIZADO!\nO CEP inserido é inválido!");
         return;
       }
 
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .then((data) => {
           if (data.erro) {
-            alert("CEP não encontrado!");
+            alert("CADASTRO NÃO REALIZADO!\nO CEP inserido não foi encontrado!");
             return;
           }
 
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch((error) => {
           console.error("Erro ao buscar o CEP:", error);
-          alert("Erro ao buscar o CEP.");
+          alert("CADASTRO NÃO REALIZADO!\nErro ao buscar o CEP informado.");
         });
     });
   });
@@ -39,8 +39,8 @@ let userLogado;
 window.onload = function () {
   userLogado = JSON.parse(localStorage.getItem("userLogado"));
   if (!userLogado) {
-    alert("Usuário não encontrado, faça o login!")
-    window.location.href = "/codigo-fonte/paginaInicial/index.html";
+    alert("ERRO!\nUsuário não encontrado, faça o login!")
+    window.location.href = "/codigo-fonte/index.html";
     return;
   }
 
@@ -153,17 +153,17 @@ function salvarAlteracoes() {
 
     if (senhaAtual || senhaNova || senhaNova2) {
       if (btoa(senhaAtual) !== userLogado.senhaUser) {
-        alert("Senha atual incorreta.");
+        alert("ATUALIZAÇÃO NÃO REALIZADA!\nA senha atual está incorreta.");
         return;
       }
 
       if (senhaNova !== senhaNova2) {
-        alert("A nova senha e a confirmação não coincidem.");
+        alert("ATUALIZAÇÃO NÃO REALIZADA!\nA nova senha e sua confirmação não coincidem.");
         return;
       }
 
       if (senhaNova.length < 6) {
-        alert("A nova senha deve ter pelo menos 6 caracteres.");
+        alert("ATUALIZAÇÃO NÃO REALIZADA!\nA nova senha deve ter pelo menos 6 caracteres.");
         return;
       }
 
@@ -180,10 +180,10 @@ function salvarAlteracoes() {
 
     localStorage.setItem("listaUsuario", JSON.stringify(listaUsuario));
 
-    alert("Dados atualizados com sucesso!");
+    alert("ATUALIZAÇÃO FEITA COM SUCESSO!\nOs dados do seu perfil foram atualizados.");
     window.location.reload();
   } else {
-    alert("Erro: nenhum usuário logado encontrado.");
+    alert("ERRO!\nNenhum usuário logado encontrado.");
   }
 }
 
@@ -196,7 +196,7 @@ function logout() {
 
   sessionStorage.clear();
 
-  window.location.href = '/codigo-fonte/paginaInicial/';
+  window.location.href = '/codigo-fonte/index.html';
 }
 
 // Função para excluir o cadastro para o usuário e inativar no localStorage
@@ -227,9 +227,9 @@ function excluirCadastro() {
     localStorage.removeItem("user");
     sessionStorage.clear();
 
-    alert("Cadastro excluído com sucesso!");
-    window.location.href = "/codigo-fonte/paginaInicial/index.html";
+    alert("EXCLUSÃO REALIZADA COM SUCESSO!\nSeu cadastro foi excluído da ReAlimentar. Lamentamos que você tenha ido embora. Caso queira deixar uma mensagem ou informar algum erro ou problema no site, entre em contato conosco através da seção 'Contato' na página principal.");
+    window.location.href = "/codigo-fonte/index.html";
   } else {
-    alert("Nenhum usuário logado foi encontrado.");
+    alert("EXCLUSÃO NÃO REALIZADA!\nNenhum usuário logado foi encontrado.");
   }
 }

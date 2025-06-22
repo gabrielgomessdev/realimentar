@@ -6,17 +6,17 @@ function contato(){
     const mensagem = form["mensagem"];
 
     if (nome.value === "") {
-        alert("Preencha o nome corretamente!");
+        alert("MENSAGEM NÃO ENVIADA!\nPreencha o nome corretamente!");
         nome.focus();
         return;
     }
     if (email.value === "") {
-        alert("Preencha o e-mail corretamente!");
+        alert("MENSAGEM NÃO ENVIADA!\nPreencha o e-mail corretamente!");
         email.focus();
         return;
     }
     if (mensagem.value === "") {
-        alert("Preencha a mensagem corretamente!");
+        alert("MENSAGEM NÃO ENVIADA!\nPreencha a mensagem corretamente!");
         mensagem.focus();
         return;
     }
@@ -32,7 +32,7 @@ function contato(){
 
     localStorage.setItem("contato", JSON.stringify(contato));
 
-    alert(nome.value + ", mensagem enviada com sucesso! Aguarde nosso retorno.");
+    alert(`MENSAGEM ENVIADA COM SUCESSO!\n${nome.value}, a equipe ReAlimentar recebeu seu contato e, em breve, retornará através do email principal cadastrado.`);
     form.reset();
     window.location.href = "index.html";
 

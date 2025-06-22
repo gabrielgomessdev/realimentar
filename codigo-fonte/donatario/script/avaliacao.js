@@ -72,7 +72,7 @@ function abrirModalAvaliacao(doacao) {
     container.innerHTML += `
       <div class="col-12 border p-3 rounded mb-2 bg-light">
         <h6>Avaliar ${perfil.tipoUser.charAt(0).toUpperCase() + perfil.tipoUser.slice(1)}</h6>
-        <p><strong>Nome:</strong> ${perfil.dados.nomeExibicao || "Usuário"}</p>
+        <p><strong>Nome:</strong> ${perfil.dados.nomeUser}</p>
         <label>Nota: <i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
         <div class="stars" data-tipo="${perfil.tipoUser}" data-id="${perfil.dados.cpfUser || perfil.dados.cnpjUser}">
           <span class="star" data-value="1">&#9734;</span>

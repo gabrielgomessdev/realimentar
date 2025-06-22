@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     div.innerHTML = `
       <div class="img-depoimento">
-        <img src="/codigo-fonte/img/profile.png" width="120px" height="120px" class="img">
+        <img src="${dep.imagem}" width="120px" height="120px" class="img">
         <div class="info">
           <strong>${dep.nomeUser}</strong><br>
           <span>${dep.tipoUser}</span>

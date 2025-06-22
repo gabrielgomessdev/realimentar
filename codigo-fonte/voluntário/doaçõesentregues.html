@@ -12,7 +12,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <script defer src="/codigo-fonte/doador/script/avaliacao.js"></script>
-  
 
   <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
 
@@ -53,23 +52,22 @@
             Voluntário
           </a>
           <!-- botão de entregas -->
-          <!-- Entregas (Dropdown) -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownMenuLink"
-              role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                class="bi bi-truck" viewBox="0 0 16 16" style="margin-top: -2px;">
-                <path
-                  d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
-              </svg>
-              Entregas
-            </a>
-            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-              <a class="dropdown-item" href="doaçõesParaTransporte.html">Para transporte</a>
-              <a class="dropdown-item" href="entregaspendentes.html">Pendentes</a>
-              <a class="dropdown-item" href="doaçõesentregues.html">Entregues</a>
+          <a class="nav-item nav-link active" href="#popup1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck"
+              viewBox="0 0 16 16" style="margin-top: -2px;">
+              <path
+                d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
+            </svg>
+            Entregas
+          </a>
+          <div id="popup1" class="overlay">
+            <div class="popup">
+              <p><a href="doaçõesParaTransporte.html">Doações para transporte</a></p>
+              <p><a href="entregaspendentes.html">Entregas pendentes</a></p>
+              <p><a href="doaçõesentregues.html">Doações entregues</a></p>
+              <a class="fechar" href="#">&times;</a>
             </div>
-          </li>
+          </div>
           <span class="sr-only">(Página atual)</span>
           <!-- botão de contato -->
           <a class="nav-item nav-link" href="/codigo-fonte/voluntário/contato.html">
@@ -92,13 +90,7 @@
     <br><br>
     <section class="lista-painel" id="entregues-container">
       <div id="aviso-sem-entregues" style="display: none;">
-        <p class="msg-sem-doacao">
-        <span class="sem-doacao">Você ainda não concluiu nenhuma entrega.</span><br><br>
-        Para se tornar voluntário de uma doação, acesse o menu <b>"Entregas"</b> na barra de navegação e selecione a opção <b>"Para transporte"</b>. Essas são as doações que precisam de ajuda para chegar até seus donatários.<br>
-        Para facilitar a busca por uma doação a ser entregue por perto, você pode usar o filtro para limitar a localização ou alguma outra característica, como as que estão próximas da validade e serão perdidas.<br><br>
-        Caso já tenha entregado alguma doação, ela só será finalizada quando todos os envolvidos confirmarem a conclusão.<br><br>
-        Sua ajuda faz a diferença na vida de outras pessoas!
-        </p>
+        <p style="color: #ff914d;">Não há doações entregues no momento.</p>
       </div>
     </section>
   </main>
@@ -136,14 +128,10 @@
     function carregarDoacoesEntregues() {
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
-      const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
-
-      const voluntarioLogado = JSON.parse(localStorage.getItem('userLogado'));
-      const idVoluntarioLogado = voluntarioLogado.cpfUser;
-
       //Filtra doações finallizadas
       const entregues = todasDoacoes.filter(doacoes => doacoes.status === 'Doação finalizada');
-      const existeDoacaoEntregue = entregues.some(doacoes => doacoes.voluntario === idVoluntarioLogado);
+
+      const existeDoacaoEntregue = todasDoacoes.some(doacoes => doacoes.status === 'Doação finalizada');
 
       const container = document.getElementById('entregues-container');
       const aviso = document.getElementById('aviso-sem-entregues');
@@ -152,29 +140,8 @@
         aviso.style.display = 'block';
       } else {
         todasDoacoes.forEach((doacoes, index) => {
-          if (doacoes.status === 'Doação finalizada' && doacoes.voluntario === idVoluntarioLogado) {
-
-            // Tratamento do nome da categoria para exibição
-            let nomeCategoria = '';
-
-            if (doacoes.categoria == "cereaisGraos") {
-              nomeCategoria = 'Cereais e Grãos';
-            } else if (doacoes.categoria == "hortifruti") {
-              nomeCategoria = "Hortifruti";
-            } else if (doacoes.categoria == "laticinios") {
-              nomeCategoria = "Laticínios";
-            } else if (doacoes.categoria == "proteinas") {
-              nomeCategoria = "Proteínas";
-            } else if (doacoes.categoria == "frios") {
-              nomeCategoria = "Frios";
-            } else if (doacoes.categoria == "refeicoesProntas") {
-              nomeCategoria = "Refeições Prontas";
-            } else if (doacoes.categoria == "outros") {
-              nomeCategoria = "Outros";
-            } else if (doacoes.categoria == 'frios') {
-              nomeCategoria = 'Frios';
-            }
-
+          if (doacoes.status === 'Doação finalizada') {
+            const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
             const idDonatario = doacoes.donatario;
             const idDoador = doacoes.doador;
             const idVoluntario = doacoes.voluntario;
@@ -232,40 +199,27 @@
       }
     }
 
-    
-function enviarProblema(index) {
-  let doacoes = JSON.parse(localStorage.getItem('doacoes'));
-    let problemasReportados = JSON.parse(localStorage.getItem('problemasReportados')) || [];
-    let naturezaProblema = document.getElementById('naturezaProblema');
-    let descricaoSituacao = document.getElementById('descrSituacao');
+    function prepararRelato(index) {
+      document.getElementById('indexProblema').value = index;
+      document.getElementById('descricaoProblema').value = '';
+    }
 
-    // Confere o preenchimento do formulário
-    if (naturezaProblema.value === '') {
-        alert('PROBLEMA NÃO REPORTADO!\nSelecione a natureza do problema enfrentado.');
-        naturezaProblema.focus();
+    function enviarProblema() {
+      const index = document.getElementById('indexProblema').value;
+      const descricao = document.getElementById('descricaoProblema').value.trim();
 
-    } else if (descricaoSituacao.value === '' || descricaoSituacao.value.length < 10) {
-        alert('PROBLEMA NÃO REPORTADO!\nDescreva o problema enfrentado.');
-        descrSituacao.focus();
-    } else {
-        let novoProblema = {
-            idDoacao: doacoes[index].id,
-            relator: 'voluntário',
-            natureza: document.getElementById('naturezaProblema').value,
-            descricao: document.getElementById('descrSituacao').value,
-            doador: doacoes[index].doador,
-            donatario: doacoes[index].donatario,
-            voluntario: doacoes[index].voluntario,
-        };
-        problemasReportados.push(novoProblema);
-        localStorage.setItem('problemasReportados', JSON.stringify(problemasReportados));
-
-        alert('PROBLEMA REPORTADO COM SUCESSO!\nSua notificação foi enviada à equipe ReAlimentar, que em breve retornará através do email principal cadastrado. Fique atento.');
-        location.reload();
-    };
-    
-}
-      
+      if (descricao !== '') {
+        let problemas = JSON.parse(localStorage.getItem('problemasEntregas')) || [];
+        problemas.push({
+          doacaoIndex: index,
+          mensagem: descricao,
+          data: new Date().toLocaleString()
+        });
+        localStorage.setItem('problemasEntregas', JSON.stringify(problemas));
+        $('#modalProblema').modal('hide');
+        alert('Problema registrado com sucesso!');
+      }
+    }
 
     function abrirPopup(id) {
       document.getElementById(id).style.display = 'flex';
@@ -287,24 +241,12 @@ function enviarProblema(index) {
 
     function baixarComprovantePDF(idPopup) {
       const popup = document.querySelector(`#${idPopup} .popup-conteudo`);
-      const popup = document.querySelector(`#${idPopup} .popup-conteudo`);
 
       if (!popup) {
         alert("Comprovante não encontrado.");
         return;
       }
-      if (!popup) {
-        alert("Comprovante não encontrado.");
-        return;
-      }
 
-      const opt = {
-        margin: 0.5,
-        filename: 'comprovante_entrega.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-      };
       const opt = {
         margin: 0.5,
         filename: 'comprovante_entrega.pdf',
@@ -317,8 +259,6 @@ function enviarProblema(index) {
     }
 
   </script>
-  <!-- js comprovante -->
-  <script defer src="/codigo-fonte/voluntário/script/comprovante.js"></script
 
   <!-- Bootstrap JS -->
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"

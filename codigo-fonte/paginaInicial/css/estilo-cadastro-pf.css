@@ -231,14 +231,16 @@ input::placeholder{
 /* Botão de envio do formulário */
 
 .enviar{
-  display: block;
-  padding: 0.3rem 5rem;
+  display: flex;       
+  justify-content: center;   
+  align-items: center;  
+  padding: 0.3rem clamp(1.5rem, 6vw, 4.5rem);
   border-radius: 10px;
   border: 1px solid #90ee90;
   color: #fff;
   background-color: #407a44;
   text-decoration: none;
-  margin: auto;
+  margin: 0 auto;
 }
 
 .enviar:hover{

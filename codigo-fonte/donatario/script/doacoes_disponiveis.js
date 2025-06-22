@@ -75,7 +75,7 @@ function exibirDoacoesDisponiveis () {
                 });
             }
 
-            if (exibirDoacao) {
+            if (exibirDoacao && doacao.status === 'Disponível para solicitações') {
             
                 const cardDoacao = document.createElement('div');
                 cardDoacao.classList.add('card', 'h-100');

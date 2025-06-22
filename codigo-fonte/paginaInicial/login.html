@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/login.css">
     <script defer src="script/script_login.js"></script>
+    <script src="https://unpkg.com/imask"></script>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900%27">
     <link rel="icon" type="image/x-icon" href="/codigo-fonte/img/favicon.png"> <!--adicionar favicon/icone site aqui-->
 
@@ -16,7 +17,7 @@
     <header>
         <!--menu-->
         <nav class="navbar navbar-expand-lg navbar-dark " style="background-color: #538b57"> 
-            <a class="navbar-brand" href="index.html">
+            <a class="navbar-brand" href="/codigo-fonte/index.html">
               <img src="/codigo-fonte/img/ReAlimentar_Branco.png" width="150px" height="auto" class="d-inline-block align-top" alt="">
               
             </a>
@@ -26,7 +27,7 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
               <div class="navbar-nav ml-auto">
-                <a class="nav-item nav-link" href="index.html">Início</a>
+                <a class="nav-item nav-link" href="/codigo-fonte/index.html">Início</a>
                 <a class="nav-item nav-link active" href="login.html">Acessar conta</a>
                 <a class="nav-item nav-link" href="contato.html">Contato</a>
               </div>
@@ -39,8 +40,17 @@
       <!-- Login -->
       <div class="grid-item">
         <h2>Login</h2>        
-          <label id="emailLabel" for="email_login">E-mail: <i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
+          <label id="emailLabel" for="email_login">E-mail, CPF ou CNPJ: <i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
           <input type="text" id="email_login" name="email_login" required placeholder="Insira seu e-mail, CPF ou CNPJ" />
+          <script>
+            const cpfInput = document.getElementById('email_login');
+            IMask(cpfInput, {
+              mask: [
+                { mask: '000.000.000-00' },  // cpf
+                { mask: '00.000.000/0000-00' }  // cnpj
+              ]
+            });
+          </script>
 
           <label id="senhaLabel" for="senha_login">Senha: <i class="bi bi-asterisk" style="vertical-align: super; font-size: 0.5em; color: #ed5b01"></i></label>
           <input type="password" id="senha_login" name="senha_login" required placeholder="Insira sua senha" />
@@ -74,6 +84,15 @@
                 <h6>Confirmar dados e alterar senha</h6>
                 <label>CPF ou CNPJ:</label>
                 <input type="text" id="cpfoucnpj" name="cpfoucnpj" placeholder="Digite seu CPF ou CNPJ cadastrado" required>
+                <script>
+                  const cpfecnpjInput = document.getElementById('cpfoucnpj');
+                  IMask(cpfecnpjInput, {
+                    mask: [
+                      { mask: '000.000.000-00' },  // cpf
+                      { mask: '00.000.000/0000-00' }  // cnpj
+                    ]
+                  });
+                </script>
 
                 <label>Digite seu e-mail:</label>
                 <input type="email" id="email" name="email" placeholder="Digite seu e-mail cadastrado" required>

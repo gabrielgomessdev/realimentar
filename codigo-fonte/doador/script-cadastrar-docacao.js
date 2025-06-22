@@ -779,9 +779,9 @@ function exibirDoacoesCadastradas () {
                                             <option value="contato-donatario">Contato com o donatário</option>
                                             <option value="contato-voluntario">Contato com o voluntário</option>
                                             <option value="entrega-donatario">Entrega da doação ao donatário</option>
-                                            <option value="retirada-voluntario">Retirada da doação pelo donatário</option>
-                                            <option value="">Retirada da doação pelo voluntário</option>
-                                            <option value="">Outra</option>
+                                            <option value="retirada-donatario">Retirada da doação pelo donatário</option>
+                                            <option value="retirada-voluntario">Retirada da doação pelo voluntário</option>
+                                            <option value="outra">Outra</option>
                                         </select>
 
                                         <label for="descrSituacao">Descrição da situação</label>
@@ -835,6 +835,9 @@ function exibirDoacoesCadastradas () {
 
                         if (infosDonatario.cpfUser) {
                             if (infosDonatario.telefone2User === '') {
+                                let telefone = infosDonatario.telefone1User;
+                                let wpp = infosDonatario.whatsapp1User;
+                                let preenchimentoTel = preencherTelefone(telefone, wpp);
                                 divDadosDonatario.innerHTML = `
 
                                     <div class="item-info-entrega">
@@ -848,7 +851,7 @@ function exibirDoacoesCadastradas () {
                                     </div>
                                     <div class="item-info-entrega-um-tel">
                                         <p class="rotulo">Telefone 01</p>
-                                        <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
+                                        <p class="conteudo">${preenchimentoTel}</p>
                                     </div>
                                     <div class="item-info-entrega-um-tel">
                                         <p class="rotulo">Email</p>
@@ -858,6 +861,13 @@ function exibirDoacoesCadastradas () {
                                 espacoInfosDonatario.appendChild(divDadosDonatario);
 
                             } else {
+                                let telefone1 = infosDonatario.telefone1User;
+                                let wpp1 = infosDonatario.whatsapp1User;
+                                let preenchimentoTel1 = preencherTelefone(telefone1, wpp1);
+
+                                let telefone2 = infosDonatario.telefone2User;
+                                let wpp2 = infosDonatario.whatsapp1User;
+                                let preenchimentoTel2 = preencherTelefone(telefone2, wpp2);
                                 divDadosDonatario.innerHTML = `
                                     <div class="item-info-entrega">
                                         <p class="rotulo">Nome</p>
@@ -869,11 +879,11 @@ function exibirDoacoesCadastradas () {
                                     </div>
                                     <div class="item-info-entrega-doisCtt">
                                         <p class="rotulo">Telefone 01</p>
-                                        <p class="conteudo"><a class="link-wpp wpp1" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone1User}<i class="bi bi-whatsapp"></i></a></p>
+                                        <p class="conteudo">${preenchimentoTel1}</p>
                                     </div>
                                     <div class="item-info-entrega-doisCtt">
                                         <p class="rotulo">Telefone 02</p>
-                                        <p class="conteudo"><a class="link-wpp wpp2" href="https://wa.me/553133194444" target="_blank">${infosDonatario.telefone2User}<i class="bi bi-whatsapp"></i></a></p>
+                                        <p class="conteudo">${preenchimentoTel2}</p>
                                     </div>
                                     <div class="item-info-entrega">
                                         <p class="rotulo">Email</p>
@@ -946,9 +956,14 @@ function exibirDoacoesCadastradas () {
                             }
                         } else {
                             const idVoluntario = doacao.voluntario;
-                            const infosVoluntario = listaUsuarios.find(usuario => usuario.cpfUser === idVoluntario || usuario.cnpjUser === idVoluntario); // Para pegar os dados sensíveis do doador
+                            const infosVoluntario = listaUsuarios.find(usuario => usuario.cpfUser === idVoluntario || usuario.cnpjUser === idVoluntario); // Para pegar os dados sensíveis do voluntario
 
-                            divVoluntario.innerHTML = `
+                            if (infosVoluntario.telefone2User === '') {
+                                let telefone = infosVoluntario.telefone1User;
+                                let wpp = infosVoluntario.whatsapp1User;
+                                let preenchimentoTel = preencherTelefone(telefone, wpp);
+
+                                divVoluntario.innerHTML = `
                                 <h6>Voluntário</h6>
                                 <div class="dados-voluntario">
                                     <div class="item-info-entrega-vol">
@@ -957,7 +972,7 @@ function exibirDoacoesCadastradas () {
                                     </div>
                                     <div class="item-info-entrega-vol">
                                         <p class="rotulo">Telefone 01</p>
-                                        <p class="conteudo">${infosVoluntario.telefone1User}</p>
+                                        <p class="conteudo">${preenchimentoTel}</p>
                                     </div>
                                     <div class="item-info-entrega-vol">
                                         <p class="rotulo">Email</p>
@@ -966,6 +981,41 @@ function exibirDoacoesCadastradas () {
                                 </div>
                             `
                             infosEntrega.appendChild(divVoluntario);
+
+                            } else {
+
+                                let telefone1 = infosVoluntario.telefone1User;
+                                let wpp1 = infosVoluntario.whatsapp1User;
+                                let preenchimentoTel1 = preencherTelefone(telefone1, wpp1);
+
+                                let telefone2 = infosVoluntario.telefone2User;
+                                let wpp2 = infosVoluntario.whatsapp2User;
+                                let preenchimentoTel2 = preencherTelefone(telefone2, wpp2);
+
+
+                                divVoluntario.innerHTML = `
+                                    <h6>Voluntário</h6>
+                                    <div class="dados-voluntario">
+                                        <div class="item-info-entrega-vol">
+                                            <p class="rotulo">Nome</p>
+                                            <p class="conteudo">${infosVoluntario.nomeUser}</p>
+                                        </div>
+                                        <div class="item-info-entrega-vol">
+                                            <p class="rotulo">Telefone 01</p>
+                                            <p class="conteudo">${preenchimentoTel1}</p>
+                                        </div>
+                                        <div class="item-info-entrega-vol">
+                                            <p class="rotulo">Telefone 02</p>
+                                            <p class="conteudo">${preenchimentoTel2}</p>
+                                        </div>
+                                        <div class="item-info-entrega-vol" style="grid-column: span 2">
+                                            <p class="rotulo">Email</p>
+                                            <p class="conteudo">${infosVoluntario.emailUser}</p>
+                                        </div>
+                                    </div>
+                                `
+                                infosEntrega.appendChild(divVoluntario);
+                            }
                         }
 
                     } else if (doacao.status == "Doação finalizada" || doacao.confirmacaoDoador === true) {
@@ -1208,6 +1258,20 @@ function aceitarSolicitacao(indexDoacao, indexPedido) {
     location.reload(); /* ATENÇÃO - Tentar outra alternativa */
 }
 
+function preencherTelefone(telefone, wpp) {
+    let preenchimentoTel = '';
+    if (wpp === 'sim') {
+        let linkwpp = '';
+        linkwpp = telefone.replace(/\D/g, '');
+        preenchimentoTel = `
+            <a class = "link-wpp" href='https://wa.me/55${linkwpp}' target='_blank'>${telefone}<i class="bi bi-whatsapp"></i></a>
+        `;
+    } else {
+        preenchimentoTel = `${telefone}`;
+    }
+    return preenchimentoTel;
+}
+
 function solicitarVoluntario(indexDoacao) {
 
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
@@ -1263,10 +1327,11 @@ function conferirConfirmacoes(indexDoacao){
                 usuarios[donatarioDoacao].doacoesRecebidas = (donatarioDoacao.doacoesRecebidas || 0) + 1;
                 localStorage.setItem('doacoes', JSON.stringify(doacoes));
                 localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
+            }
         
-            } else {
-                let idVoluntario = doacoes[indexDoacao].voluntario;
-                let voluntarioDoacao = buscarIndexUsuario(idVoluntario);
+        } else {
+            let idVoluntario = doacoes[indexDoacao].voluntario;
+            let voluntarioDoacao = buscarIndexUsuario(idVoluntario);
                 // verificar se já existem todas as três confirmações
                 if (doacoes[indexDoacao].confirmacaoDonatario === true && doacoes[indexDoacao].confirmacaoVoluntario === true && doacoes[indexDoacao].confirmacaoDoador === true) {
                     doacoes[indexDoacao].status = "Doação finalizada";
@@ -1277,11 +1342,10 @@ function conferirConfirmacoes(indexDoacao){
                     localStorage.setItem('doacoes', JSON.stringify(doacoes));
                     localStorage.setItem('listaUsuario', JSON.stringify(usuarios));
                 }
-            }
         }
     }
-
-} 
+}
+ 
 
 function confirmarEntregaDoador(indexDoacao) {
     let doacoes = JSON.parse(localStorage.getItem('doacoes'));
@@ -1297,16 +1361,18 @@ function confirmarEntregaDoador(indexDoacao) {
 
 }
 
-function reportarProblema (indexDoacao) {
-    let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+function reportarProblema(indexDoacao) {
+  let doacoes = JSON.parse(localStorage.getItem('doacoes'));
     let problemasReportados = JSON.parse(localStorage.getItem('problemasReportados')) || [];
-
+    let naturezaProblema = document.getElementById('naturezaProblema');
+    let descricaoSituacao = document.getElementById('descrSituacao');
+    
     // Confere o preenchimento do formulário
     if (naturezaProblema.value === '') {
         alert('PROBLEMA NÃO REPORTADO!\nSelecione a natureza do problema enfrentado.');
         naturezaProblema.focus();
 
-    } else if (descrSituacao.value === '' || descrSituacao.value.length < 10) {
+    } else if (descricaoSituacao.value === '' || descricaoSituacao.value.length < 10) {
         alert('PROBLEMA NÃO REPORTADO!\nDescreva o problema enfrentado.');
         descrSituacao.focus();
     } else {
@@ -1323,8 +1389,8 @@ function reportarProblema (indexDoacao) {
         localStorage.setItem('problemasReportados', JSON.stringify(problemasReportados));
 
         alert('PROBLEMA REPORTADO COM SUCESSO!\nSua notificação foi enviada à equipe ReAlimentar, que em breve retornará através do email principal cadastrado. Fique atento.');
+        location.reload();
     };
-    location.reload();
 
 }
 
