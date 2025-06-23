@@ -9,7 +9,7 @@ A apresentação do projeto consiste na geração de um conjunto de slides em um
 > - Solução Implementada (funcionalidades de software)
 > - Conclusão da elaboração do projeto (pontos positivos, desafios, aprendizado).
 
-<a href="documentos/img/Apresentação SEMPEX (1).pdf">Apresentação</a>
+<a href="documentos/apresentacao/Apresentação SEMPEX (1).pdf">Apresentação</a>
 
 ## Vídeo de apresentação
 
@@ -20,4 +20,4 @@ A apresentação do projeto consiste na geração de um conjunto de slides em um
 
 ## Hospedagem
 
-<a href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/">GitHub Pages</a>
+<a href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t12-pmv-ads-2025-1-e1-proj-realimentar/codigo-fonte">GitHub Pages</a>
