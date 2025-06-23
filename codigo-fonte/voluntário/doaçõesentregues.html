@@ -3,15 +3,20 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Doações Entregues</title>
-  <link rel="icon" type="image/x-icon" href="../img/favicon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <title>Doações entregues</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
     integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-  <link rel="stylesheet" href="./cssVoluntario/styletransporte.css">
+  <link rel="stylesheet" href="cssVoluntario/doaçõesentregues.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <script defer src="../doador/script/avaliacao.js"></script>
+  
+
   <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+
+
 </head>
 
 <body style="background-color: #f0eded">
@@ -29,7 +34,7 @@
       <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav ml-auto">
           <!-- botão de inicio -->
-          <a class="nav-item nav-link" href="../voluntário/index.html">
+          <a class="nav-item nav-link" href="/codigo-fonte/voluntário/index.html">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house"
               viewBox="0 0 16 16" style="margin-top: -2px;">
               <path
@@ -39,7 +44,7 @@
           </a>
           <!-- <a class="nav-item nav-link disabled" href="#">Doações</a> -->
           <!-- botão de acesso a minha conta -->
-          <a class="nav-item nav-link" href="minhaconta.html">
+          <a class="nav-item nav-link" href="./minhaconta.html">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person"
               viewBox="0 0 16 16" style="margin-top: -2px;">
               <path
@@ -47,9 +52,10 @@
             </svg>
             Voluntário
           </a>
+          <!-- botão de entregas -->
           <!-- Entregas (Dropdown) -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink"
+            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownMenuLink"
               role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                 class="bi bi-truck" viewBox="0 0 16 16" style="margin-top: -2px;">
@@ -66,7 +72,7 @@
           </li>
           <span class="sr-only">(Página atual)</span>
           <!-- botão de contato -->
-          <a class="nav-item nav-link" href="./contato.html">
+          <a class="nav-item nav-link" href="../voluntário/contato.html">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
               class="bi bi-chat-left-dots" viewBox="0 0 16 16">
               <path
@@ -86,7 +92,13 @@
     <br><br>
     <section class="lista-painel" id="entregues-container">
       <div id="aviso-sem-entregues" style="display: none;">
-        <p style="color: #ff914d;">Não há doações entregues no momento.</p>
+        <p class="msg-sem-doacao">
+        <span class="sem-doacao">Você ainda não concluiu nenhuma entrega.</span><br><br>
+        Para se tornar voluntário de uma doação, acesse o menu <b>"Entregas"</b> na barra de navegação e selecione a opção <b>"Para transporte"</b>. Essas são as doações que precisam de ajuda para chegar até seus donatários.<br>
+        Para facilitar a busca por uma doação a ser entregue por perto, você pode usar o filtro para limitar a localização ou alguma outra característica, como as que estão próximas da validade e serão perdidas.<br><br>
+        Caso já tenha entregado alguma doação, ela só será finalizada quando todos os envolvidos confirmarem a conclusão.<br><br>
+        Sua ajuda faz a diferença na vida de outras pessoas!
+        </p>
       </div>
     </section>
   </main>
@@ -124,10 +136,14 @@
     function carregarDoacoesEntregues() {
       const todasDoacoes = JSON.parse(localStorage.getItem('doacoes')) || [];
 
+      const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+
+      const voluntarioLogado = JSON.parse(localStorage.getItem('userLogado'));
+      const idVoluntarioLogado = voluntarioLogado.cpfUser;
+
       //Filtra doações finallizadas
       const entregues = todasDoacoes.filter(doacoes => doacoes.status === 'Doação finalizada');
-
-      const existeDoacaoEntregue = todasDoacoes.some(doacoes => doacoes.status === 'Doação finalizada');
+      const existeDoacaoEntregue = entregues.some(doacoes => doacoes.voluntario === idVoluntarioLogado);
 
       const container = document.getElementById('entregues-container');
       const aviso = document.getElementById('aviso-sem-entregues');
@@ -136,8 +152,29 @@
         aviso.style.display = 'block';
       } else {
         todasDoacoes.forEach((doacoes, index) => {
-          if (doacoes.status === 'Doação finalizada') {
-            const listaUsuarios = JSON.parse(localStorage.getItem('listaUsuario'));
+          if (doacoes.status === 'Doação finalizada' && doacoes.voluntario === idVoluntarioLogado) {
+
+            // Tratamento do nome da categoria para exibição
+            let nomeCategoria = '';
+
+            if (doacoes.categoria == "cereaisGraos") {
+              nomeCategoria = 'Cereais e Grãos';
+            } else if (doacoes.categoria == "hortifruti") {
+              nomeCategoria = "Hortifruti";
+            } else if (doacoes.categoria == "laticinios") {
+              nomeCategoria = "Laticínios";
+            } else if (doacoes.categoria == "proteinas") {
+              nomeCategoria = "Proteínas";
+            } else if (doacoes.categoria == "frios") {
+              nomeCategoria = "Frios";
+            } else if (doacoes.categoria == "refeicoesProntas") {
+              nomeCategoria = "Refeições Prontas";
+            } else if (doacoes.categoria == "outros") {
+              nomeCategoria = "Outros";
+            } else if (doacoes.categoria == 'frios') {
+              nomeCategoria = 'Frios';
+            }
+
             const idDonatario = doacoes.donatario;
             const idDoador = doacoes.doador;
             const idVoluntario = doacoes.voluntario;
@@ -150,72 +187,96 @@
             painel.classList.add('painel');
             painel.id = `painel${index}`;
             painel.innerHTML = `
-          <div class="cabecalho-kit">
-            <img class="kit" src="${doacoes.imagem}" alt="Imagem do kit">
-            <div class="conteudokit">
-              <strong>${doacoes.titulo}</strong><br>
-              <span>Status: ${doacoes.status}</span>
-            </div>
-          </div>
-          <div class="info">
-            <p>Retirado em: ${doacoes.cidadeOrigem}</p>
-            <p>Entre em: ${infosDonatario.cidadeUser}</p>
-            <p>Peso total: ${doacoes.peso} kg</p>
-          </div>
-          <div class="botoes">
-            <button class="botoes2" onclick="abrirPopup('popup-comprovante-${index}')">Comprovante de entrega</button>
-            <button data-toggle="modal" data-target="#modalProblema" onclick="prepararRelato(${index})">Relatar problema</button>
-            <button type="button"  onclick='abrirModalAvaliacao(${JSON.stringify(doacoes)})'>Avaliar</button>
-            <div id="popup-comprovante-${index}" class="popup-overlay">
-              <div class="popup-conteudo">
-                <a href="#" class="fechar" onclick="fecharPopup('popup-comprovante-${index}')">&times;</a>
-                <h2>Comprovante de entrega</h2>
-                <br>
-                <h6>Titulo da doação: ${doacoes.titulo}</h6>
-                <p>Doação disponibillizada por: ${infosDoador.nomeUser}</p>
-                <p>Entrega realizada por: ${infosVoluntario.nomeUser}</p>
-                <p>Entrega recebida por: ${infosDonatario.nomeUser}</p>
-                <br>
-                <h6>Doação retirada em:</h6>
-                <p>${doacoes.cidadeOrigem}, ${infosDoador.ufUser}, Bairro ${infosDoador.bairroUser}, ${infosDoador.logradouroUser}, n${infosDoador.numeroendUser}</p>
-                <br>
-                <h6>Doação entregue em:</h6>
-                <p>${infosDonatario.cidadeUser}, ${infosDonatario.ufUser}, Bairro ${infosDonatario.bairroUser}, ${infosDonatario.logradouroUser}, n${infosDonatario.numeroendUser}</p>
-                <br>
-             <button onclick="baixarComprovantePDF('popup-comprovante-${index}')">Baixar comprovante em PDF</button>
+              <img src="${doacoes.imagem || "../img/imgteste.png"}" alt="Imagem da doação" class="exibicaoFotoDoacao">
+              <p class="exibicaoTituloDoacao">${doacoes.titulo}</p>
+              <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
+              <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacoes.status}</p>
+              <p class="exibicaoValidadeDoacao"><span class="info-negrito">Localização:</span> ${doacoes.cidadeOrigem}</p>
+              <p class="exibicaoPesoDoacao"><span class="info-negrito">Peso:</span> ${doacoes.peso} kg</p>
 
+              <button class="btn btn-secondary dropdown-toggle interacaoDoacao" id='maisOpcoes' type="button" data-toggle="dropdown" aria-expanded="false">
+                Mais opções
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#" role="button" onclick="gerarComprovante('${doacoes.id}')">Comprovante de entrega</a></li>
+                <li><a class="dropdown-item" href="#" data-toggle="modal" data-target="#modalReportarProblema_${index}">Relatar problema</a></li>
+              </ul>
+              <button type="button" class="btn btn-primary interacaoDoacao" onclick='abrirModalAvaliacao(${JSON.stringify(doacoes)})'>Avaliar</button>
+
+              <!-- Modal reportar um problema -->
+                <div class="modal fade" id="modalReportarProblema_${index}" tabindex="-1" role="dialog"        aria-labelledby="modalReportarProblema_${index}Label" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="modalReportarProblema_${index}Label">Informe um problema</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body corpo-modal-problema">
+                        <h5>Comunicar um problema</h5>
+                        <p>Caso você esteja enfrentando algum tipo de problema com essa doação, descreva a situação abaixo.</p>
+                        <label for="naturezaProblema">Natureza do problema</label>
+                        <select id="naturezaProblema">
+                          <option value="">Selecione uma opção</option>
+                          <option value="contato-doador">Contato com o doador</option>
+                          <option value="contato-donatario">Contato com o donatário</option>
+                          <option value="retirada-doador">Retirada da doação com o doador</option>
+                          <option value="entrega-donatario">Retirada da doação pelo voluntário</option>
+                          <option value="outra">Outra</option>
+                        </select>
+
+                        <label for="descrSituacao">Descrição da situação</label>
+                        <textarea id="descrSituacao" placeholder="Detalhe ao máximo possível o problema enfrentado"></textarea>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-atencao" data-dismiss="modal">Fechar</button>
+                        <button type="button" class="btn btn-primary btn-seguro" onclick="enviarProblema(${index})">Enviar mensagem</button>
+                      </div>
+                  </div>
                 </div>
-            </div>
-            
-          </div>
-        `;
+              </div>
+            `;
             container.appendChild(painel);
           }
         });
       }
     }
 
-    function prepararRelato(index) {
-      document.getElementById('indexProblema').value = index;
-      document.getElementById('descricaoProblema').value = '';
-    }
+    
+function enviarProblema(index) {
+  let doacoes = JSON.parse(localStorage.getItem('doacoes'));
+    let problemasReportados = JSON.parse(localStorage.getItem('problemasReportados')) || [];
+    let naturezaProblema = document.getElementById('naturezaProblema');
+    let descricaoSituacao = document.getElementById('descrSituacao');
 
-    function enviarProblema() {
-      const index = document.getElementById('indexProblema').value;
-      const descricao = document.getElementById('descricaoProblema').value.trim();
+    // Confere o preenchimento do formulário
+    if (naturezaProblema.value === '') {
+        alert('PROBLEMA NÃO REPORTADO!\nSelecione a natureza do problema enfrentado.');
+        naturezaProblema.focus();
 
-      if (descricao !== '') {
-        let problemas = JSON.parse(localStorage.getItem('problemasEntregas')) || [];
-        problemas.push({
-          doacaoIndex: index,
-          mensagem: descricao,
-          data: new Date().toLocaleString()
-        });
-        localStorage.setItem('problemasEntregas', JSON.stringify(problemas));
-        $('#modalProblema').modal('hide');
-        alert('Problema registrado com sucesso!');
-      }
-    }
+    } else if (descricaoSituacao.value === '' || descricaoSituacao.value.length < 10) {
+        alert('PROBLEMA NÃO REPORTADO!\nDescreva o problema enfrentado.');
+        descrSituacao.focus();
+    } else {
+        let novoProblema = {
+            idDoacao: doacoes[index].id,
+            relator: 'voluntário',
+            natureza: document.getElementById('naturezaProblema').value,
+            descricao: document.getElementById('descrSituacao').value,
+            doador: doacoes[index].doador,
+            donatario: doacoes[index].donatario,
+            voluntario: doacoes[index].voluntario,
+        };
+        problemasReportados.push(novoProblema);
+        localStorage.setItem('problemasReportados', JSON.stringify(problemasReportados));
+
+        alert('PROBLEMA REPORTADO COM SUCESSO!\nSua notificação foi enviada à equipe ReAlimentar, que em breve retornará através do email principal cadastrado. Fique atento.');
+        location.reload();
+    };
+    
+}
+      
 
     function abrirPopup(id) {
       document.getElementById(id).style.display = 'flex';
@@ -254,7 +315,11 @@
       html2pdf().set(opt).from(popup).save();
     }
 
+
+    
   </script>
+  <!-- js comprovante -->
+  <script defer src="../voluntário/script/comprovante.js"></script
 
   <!-- Bootstrap JS -->
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
