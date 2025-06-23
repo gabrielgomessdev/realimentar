@@ -272,7 +272,7 @@ function exibirDoacoesCadastradas () {
 
                     if (doacao.status == "Aguardando confirmação do doador") {
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
@@ -423,7 +423,7 @@ function exibirDoacoesCadastradas () {
                                     <div class="doacao-a-excluir">
                                         <h6>Doação a ser excluída</h6>
                                         <div class="item-visualizacao-exclusao">
-                                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
+                                            <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao"> 
                                         </div>
                                         
                                         <div class="item-visualizacao-exclusao">
@@ -472,7 +472,7 @@ function exibirDoacoesCadastradas () {
                     } else if (doacao.status == "Disponível para solicitações") {
 
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
@@ -525,7 +525,7 @@ function exibirDoacoesCadastradas () {
                                     <div class="doacao-a-excluir">
                                         <h6>Doação a ser excluída</h6>
                                         <div class="item-visualizacao-exclusao">
-                                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" height="auto" width="200px">
+                                            <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" height="auto" width="200px">
                                         </div>
                                         
                                         <div class="item-visualizacao-exclusao">
@@ -663,7 +663,7 @@ function exibirDoacoesCadastradas () {
                         let doadorLogado = JSON.parse(localStorage.getItem('userLogado'));
 
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status}</p>
@@ -1038,7 +1038,7 @@ function exibirDoacoesCadastradas () {
                         }
 
                         div.innerHTML = `
-                            <img src="${doacao.imagem || "../img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                            <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                             <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                             <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                             <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status === 'Doação finalizada' ? doacao.status : "Aguardando demais confirmações"}</p>
