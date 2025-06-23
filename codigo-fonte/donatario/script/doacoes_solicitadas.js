@@ -87,7 +87,7 @@ function exibirDoacoesSolicitadas () {
                 let infosDoador = usuarios.find(usuario => usuario.cpfUser === idDoador || usuario.cnpjUser === idDoador);
 
                 div.innerHTML = `
-                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                     <p class="exibicaoStatusDoacao"><span class="info-negrito">Status: </span>${doacao.status}</p>
@@ -177,7 +177,7 @@ function exibirDoacoesSolicitadas () {
                                 </div>
                             </div>
                             <div class="modal-footer footer-com-logo">
-                                <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                                <img src="../img/ReAlimentar - Colorido.png" width= "200px">
                             </div>
                         </div>
                     </div>
@@ -211,7 +211,7 @@ function exibirDoacoesSolicitadas () {
                                     </div>
                                 </div>
                                 <div class="modal-footer footer-com-logo">
-                                    <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                                    <img src="../img/ReAlimentar - Colorido.png" width= "200px">
                                 </div>
                             </div>
                         </div>
@@ -469,7 +469,7 @@ function exibirDoacoesSolicitadas () {
                 }
 
                 div.innerHTML = `
-                    <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                    <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                     <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                     <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                     <p class="exibicaoStatusDoacao"><span class="info-negrito">Status:</span> ${doacao.status === 'Doação finalizada' ? doacao.status : 'Aguardando demais confirmações'}</p>
@@ -514,7 +514,7 @@ function exibirDoacoesSolicitadas () {
             doacao.pedidos.forEach(pedido => {
                 if (pedido.identificacaoSolicitante === idDonatarioLogado && pedido.situacaoPedido === 'realizado') {
                     div.innerHTML = `
-                        <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
+                        <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação cadastrada" class="exibicaoFotoDoacao">
                         <p class="exibicaoTituloDoacao">${doacao.titulo}</p>
                         <p class="exibicaoCategoriaDoacao">${nomeCategoria}</p>
                         <p class="exibicaoStatusDoacao"><span class="info-negrito">Status: </span>Sob análise do doador</p>
@@ -538,7 +538,7 @@ function exibirDoacoesSolicitadas () {
                                         <div class="exibir-detalhes">
                                             <h6>Detalhes da doação</h6>
                                             <div class="item-detalhe-doacao">
-                                                <img src="${doacao.imagem || "/codigo-fonte/img/imgteste.png"}" alt="Imagem da doação" class="exibicaoFotoDoacao" height = "200px">
+                                                <img src="${doacao.imagem || "../img/semimagem.jpg"}" alt="Imagem da doação" class="exibicaoFotoDoacao" height = "200px">
                                             </div>
                                             <div class="item-detalhe-doacao">
                                                 <p class="rotulo">Título:</p>
@@ -567,7 +567,7 @@ function exibirDoacoesSolicitadas () {
                                         </div>
                                     </div>
                                     <div class="modal-footer">
-                                        <img src="/codigo-fonte/img/ReAlimentar - Colorido.png" width= "200px">
+                                        <img src="../img/ReAlimentar - Colorido.png" width= "200px">
                                     </div>
                                 </div>
                             </div>
