@@ -22,3 +22,7 @@ O site em HTML/CSS/JS é um projeto estático, logo pode ser utilizado tanto em 
 ### [0.1.1] - 21/06/2025
 #### Correção de bugs
 - Todos arquivos: arquivos HTML, CSS, JS e imagens.
+
+### [0.1.2] - 22/06/2025
+#### Correção de bugs
+- Todos arquivos: arquivos HTML, CSS, JS e imagens.
