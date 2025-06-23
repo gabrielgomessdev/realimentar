@@ -18,14 +18,10 @@ A apresentação do projeto consiste na geração de um conjunto de slides em um
 
 ## Vídeo de apresentação
 
-A equipe também deverá gravar um vídeo de, no máximo, três minutos, com a apresentação da solução. Vocês deverão abrir a aplicação hospedada e apresentar o seu funcionamento.  Poderão ser utilizados quaisquer recursos na montagem do vídeo, mas não se esqueçam de mostrar as funcionalidades da aplicação. Seguem as especificações técnicas que devem ser obedecidas na geração do vídeo:
+<a href="https://drive.google.com/file/d/1KDm9sHinfOXDdmXw6Thnb4n-siWuI_0D/view"  target="_blank">
+  <img src="https://img.shields.io/badge/▶️ Assistir%20ao%20vídeo%20de%20teste%20(1)-blue?style=for-the-badge" alt="Assistir ao vídeo">
+</a>
 
-> - tamanho do arquivo limitado a 90Mb
-> - taxa de FPS limitada a 30 quadros por segundo
-> - resolução HD (720p) ou Full HD (1080p)
-> - formato mp4.
-
-[Adicione vídeo de apresentação.]
 
 ## Hospedagem
 
