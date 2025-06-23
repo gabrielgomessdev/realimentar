@@ -229,7 +229,7 @@ main {
 }
 
 .doacao-a-excluir > h6 {
-    grid-column: span 3;
+    grid-column: span 4;
     color: #538b57;
     padding-top: 15px;
     text-align: center;
@@ -265,7 +265,12 @@ main {
 }
 
 .item-visualizacao-exclusao:nth-of-type(4), .item-visualizacao-exclusao:nth-of-type(5) {
-     grid-column: span 2;
+    grid-column: span 2;
+}
+
+.item-visualizacao-exclusao:last-of-type {
+    grid-column: span 4;
+    padding-bottom: 10px;
 }
 
 .form-exclusao {

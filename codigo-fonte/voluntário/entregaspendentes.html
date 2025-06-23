@@ -220,6 +220,56 @@ function confirmarEntregaVoluntario(indexDoacao) {
             <button type="button" class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalInformacoesEntrega_${index}">Instruções</button>
             <button class="btn btn-primary interacaoDoacao" data-toggle="modal" data-target="#modalConfirmarDoacao_${index}" >Confirmar entrega</button>
 
+            <!-- Modal informações de entrega -->
+              <div class="modal fade" id="modalInformacoesEntrega_${index}" tabindex="-1" role="dialog" aria-labelledby="modalInformacoesEntrega_${index}Label" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="modalInformacoesEntrega_${index}Label">Instruções para a doação de ${doacoes.titulo.toLowerCase()}</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="informacoes-doacao">
+                        <h5>Instruções</h5>
+                        <p>Abaixo estão as informações de contato e de entrega necessários para concluir essa doação. Para sua segurança, recomendamos que utilize o código gerado para confirmar a identidade dos demais envolvidos.</p>
+                        <div class="infos-donatario" style='margin-bottom: 15px'>
+                          <h6>Informações do doador</h6>
+                                                
+                            <!-- INSERIR AQUI -->
+                            <div class='exibicao-doador'></div>
+
+                              <div class="item-info-entrega">
+                                <p class="rotulo">Endereço</p>
+                                <p class="conteudo">${infosDoador.logradouroUser}, nº ${infosDoador.numeroendUser}${infosDoador.complementoUser == ''? ', bairro ' + infosDoador.bairroUser + ' - ' + infosDoador.cidadeUser + '/' + infosDoador.ufUser + ' - ' + infosDoador.cepUser : ' - ' + infosDoador.complementoUser + ', bairro ' + infosDoador.bairroUser + ' - ' + infosDoador.cidadeUser + '/' + infosDoador.ufUser + ' - ' + infosDoador.cepUser}</p>
+                              </div>
+
+                            </div>
+                        </div>
+
+                        <div class="infos-donatario">
+                          <h6>Informações do donatário</h6>
+                                                
+                            <!-- INSERIR AQUI -->
+                            <div class='exibicao-donatario'></div>
+
+                              <div class="item-info-entrega">
+                                <p class="rotulo">Endereço</p>
+                                <p class="conteudo">${infosDonatario.logradouroUser}, nº ${infosDonatario.numeroendUser}${infosDonatario.complementoUser == ''? ', bairro ' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser : ' - ' + infosDonatario.complementoUser + ', bairro ' + infosDonatario.bairroUser + ' - ' + infosDonatario.cidadeUser + '/' + infosDonatario.ufUser + ' - ' + infosDonatario.cepUser}</p>
+                              </div>
+
+                            </div>
+                        </div>
+
+
+                      </div>
+                      <div class="modal-footer footer-com-logo">
+                        <img src="../img/ReAlimentar - Colorido.png" width= "200px">
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
             <!-- Modal confirmar doação -->
             <div class="modal fade" id="modalConfirmarDoacao_${index}" tabindex="-1" role="dialog" aria-labelledby="modalConfirmarDoacao_${index}Label" aria-hidden="true">
@@ -248,54 +298,6 @@ function confirmarEntregaVoluntario(indexDoacao) {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="info">
-            <p>Retirar em: ${doacoes.cidadeOrigem}</p>
-            <p>Entregar em: ${infosDonatario.cidadeUser}</p>
-            <p>Peso total: ${doacoes.peso} kg</p>
-            <p class="exibicaoValidadeDoacao">Validade: ${doacoes.validadeExibicao}</p> 
-          </div>
-          <div class="botoes">
-            <button onclick="abrirPopup('popup-entrega-${index}')">Instruções de entrega</button>
-            <button class="botoes2" id="idbotao${index}" onclick="confirmarEntregaVoluntario(${index})">Confirmar entrega</button>
-          </div>
-          <div id="popup-entrega-${index}" class="popup-overlay">
-            <div class="popup-conteudo">
-              <a href="#" class="fechar" onclick="fecharPopup('popup-entrega-${index}')">&times;</a>
-              <h2>Informações do doador:</h2>
-              <p>Nome: ${infosDoador.nomeUser || infosDoador.nomefantasiaUser}</p>
-              <p>Email: ${infosDoador.emailUser}</p>
-              <p>Telefone: ${infosDoador.telefone1User}</p>
-              
-              <br>
-
-              <h6>Endereço de coleta:</h6>
-                <p>
-                Cidade:${doacoes.cidadeOrigem}<br>
-                Estado: ${infosDoador.ufUser}<br>
-                Bairro: ${infosDoador.bairroUser}<br>
-                Logradouro: ${infosDoador.logradouroUser}<br>
-                Número: ${infosDoador.numeroendUser}<br>
-                </p>
- 
-                <br>
-
-              <h2>Informações do donatário:</h2>
-              <p>Nome: ${infosDonatario.nomeUser || infosDonatario.nomefantasiaUser}</p>
-              <p>Email: ${infosDonatario.emailUser}</p>
-              <p>Telefone: ${infosDoador.telefone1User}</p>
-
-              <br>
-
-              <h6>Endereço de entrega:</h6>
-                <p>
-                Cidade:${infosDonatario.cidadeUser}<br>
-                Estado: ${infosDonatario.ufUser}<br>
-                Bairro: ${infosDonatario.bairroUser}<br>
-                Logradouro: ${infosDonatario.logradouroUser}<br>
-                Número: ${infosDonatario.numeroendUser}<br>
-                </p>
             </div>
           </div>
         `;
