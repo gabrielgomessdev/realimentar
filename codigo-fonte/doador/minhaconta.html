@@ -264,7 +264,11 @@
           const inicio = document.getElementById("dataInicio").value;
           const fim = document.getElementById("dataFim").value;
 
-          const url = new URL("/codigo-fonte/doador/doacoes_cadastradas.html", window.location.origin);
+          const currentPath = window.location.pathname;
+          const basePath = currentPath.substring(0, currentPath.lastIndexOf("/") + 1);
+          const url = new URL(basePath + "doacoes_cadastradas.html", window.location.origin);
+
+          // const url = new URL("/codigo-fonte/doador/doacoes_cadastradas.html", window.location.origin);
           url.searchParams.set("imprimir", "1");
           if (inicio) url.searchParams.set("inicio", inicio);
           if (fim) url.searchParams.set("fim", fim);
